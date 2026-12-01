@@ -1,9 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import { BrandFlower } from "@/components/BrandFlower";
 import { ExploreSheet } from "@/components/ExploreSheet";
 import { TransitionLink } from "@/components/TransitionLink";
+import { playTactileClick } from "@/lib/tactile-sound";
 
 export function SiteHeader({
   className = "",
@@ -13,6 +16,9 @@ export function SiteHeader({
   position?: "sticky" | "fixed";
 }) {
   const [isScrolled, setIsScrolled] = React.useState(false);
+  const [pulseCount, setPulseCount] = React.useState(0);
+  const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +29,14 @@ export function SiteHeader({
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleFlowerPress = () => {
+    playTactileClick();
+    setPulseCount((c) => c + 1);
+    if (pathname === "/" && window.scrollY > 24) {
+      window.scrollTo({ top: 0, behavior: shouldReduceMotion ? "auto" : "smooth" });
+    }
+  };
 
   return (
     <header
@@ -43,10 +57,40 @@ export function SiteHeader({
       <div className="relative z-10 w-full px-6 sm:px-8 md:px-12 lg:px-14 flex items-center justify-between">
         <TransitionLink
           href="/"
-          className="inline-flex items-center group transition-transform duration-300 hover:scale-105"
+          onClick={handleFlowerPress}
+          className="relative inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="kohl.design home"
         >
-          <BrandFlower className="text-emblem size-10 sm:size-11 md:size-12" />
+          {/* Subtle botanical pulse ring on press */}
+          {pulseCount > 0 && !shouldReduceMotion && (
+            <motion.span
+              key={pulseCount}
+              aria-hidden="true"
+              initial={{ scale: 0.75, opacity: 0.55 }}
+              animate={{ scale: 1.55, opacity: 0 }}
+              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-0 rounded-full border border-emblem/50"
+            />
+          )}
+
+          <motion.span
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.06, rotate: 8 }}
+            whileTap={shouldReduceMotion ? { scale: 0.94 } : { scale: 0.88, rotate: -14 }}
+            animate={
+              pulseCount > 0 && !shouldReduceMotion
+                ? { rotate: pulseCount * 45 }
+                : undefined
+            }
+            transition={{
+              type: "spring",
+              stiffness: 440,
+              damping: 22,
+              mass: 0.65,
+            }}
+            className="inline-flex items-center justify-center"
+          >
+            <BrandFlower className="text-emblem size-10 sm:size-11 md:size-12" />
+          </motion.span>
         </TransitionLink>
         <div className="flex items-center gap-3">
           <ExploreSheet />
