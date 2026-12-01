@@ -60,51 +60,6 @@ export default function ProjectsPage() {
             </p>
           </div>
 
-          {/* Playground Experiments */}
-          <section className="space-y-4">
-            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
-              Playground
-            </h2>
-            <Card variant="default" className="p-0 overflow-hidden gap-0">
-              <div className="divide-y divide-border/60">
-                {PLAYGROUND_EXPERIMENTS.map((experiment) => (
-                  <Link
-                    key={experiment.slug}
-                    href={experiment.href}
-                    className="group flex items-start justify-between gap-4 p-5 sm:p-6 transition-colors hover:bg-pine-50/50 dark:hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="size-10 rounded-xl bg-background border border-border/70 dark:border-pine-400/25 shadow-2xs flex items-center justify-center shrink-0 mt-0.5 text-emblem">
-                        {experiment.slug === "type-sandbox" ? (
-                          <Type className="size-5 stroke-[1.5]" />
-                        ) : experiment.slug === "branching-critique" ? (
-                          <GitBranch className="size-5 stroke-[1.5]" />
-                        ) : experiment.slug === "research-artifacts" ? (
-                          <Layers className="size-5 stroke-[1.5]" />
-                        ) : (
-                          <Gavel className="size-5 stroke-[1.5]" />
-                        )}
-                      </div>
-                      <div className="space-y-1">
-                        <div className="flex items-baseline gap-2.5 flex-wrap">
-                          <span className="text-base font-semibold text-foreground group-hover:text-primary dark:group-hover:text-emblem transition-colors">
-                            {experiment.title}
-                          </span>
-                          <span className="text-xs text-muted-foreground">
-                            {experiment.status}
-                          </span>
-                        </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
-                          {experiment.summary}
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </Card>
-          </section>
-
           {/* Projects & Tools */}
           <section className="space-y-4">
             <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
@@ -164,6 +119,51 @@ export default function ProjectsPage() {
                 );
               })}
             </div>
+          </section>
+
+          {/* Playground Experiments */}
+          <section className="space-y-4">
+            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+              Playground
+            </h2>
+            <Card variant="default" className="p-0 overflow-hidden gap-0">
+              <div className="divide-y divide-border/60">
+                {PLAYGROUND_EXPERIMENTS.map((experiment) => (
+                  <Link
+                    key={experiment.slug}
+                    href={experiment.href}
+                    className="group flex items-start justify-between gap-4 p-5 sm:p-6 transition-colors hover:bg-pine-50/50 dark:hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="size-10 rounded-xl bg-background border border-border/70 dark:border-pine-400/25 shadow-2xs flex items-center justify-center shrink-0 mt-0.5 text-emblem">
+                        {experiment.slug === "type-sandbox" ? (
+                          <Type className="size-5 stroke-[1.5]" />
+                        ) : experiment.slug === "branching-critique" ? (
+                          <GitBranch className="size-5 stroke-[1.5]" />
+                        ) : experiment.slug === "research-artifacts" ? (
+                          <Layers className="size-5 stroke-[1.5]" />
+                        ) : (
+                          <Gavel className="size-5 stroke-[1.5]" />
+                        )}
+                      </div>
+                      <div className="space-y-1">
+                        <div className="flex items-baseline gap-2.5 flex-wrap">
+                          <span className="text-base font-semibold text-foreground group-hover:text-primary dark:group-hover:text-emblem transition-colors">
+                            {experiment.title}
+                          </span>
+                          <span className="text-xs text-muted-foreground">
+                            {experiment.status}
+                          </span>
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
+                          {experiment.summary}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </Card>
           </section>
         </div>
 
