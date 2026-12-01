@@ -76,6 +76,8 @@ export default function Home() {
     <div ref={containerRef} className="relative z-10 w-full min-h-dvh flex flex-col">
       <SiteHeader position="fixed" />
 
+      <main className="flex-1">
+
       {/* 
         ========================================================================
         1. HERO SECTION: EXCEED EXPECTATIONS & CTA (WITH SHADER BACKGROUND)
@@ -308,9 +310,9 @@ export default function Home() {
       >
         <div className="w-full max-w-5xl mx-auto space-y-6">
           <div className="flex items-center justify-between">
-            <h3 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
               Notes
-            </h3>
+            </h2>
           </div>
 
           <div className="border-t border-border/80 dark:border-pine-500/30 divide-y divide-border/60 dark:divide-pine-500/20">
@@ -320,9 +322,9 @@ export default function Home() {
                 href={note.href}
                 className="group flex items-baseline justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
               >
-                <h4 className={`${cooper.className} text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}>
+                <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}>
                   {note.title}
-                </h4>
+                </h3>
 
                 <span className="shrink-0 font-mono text-xs text-pine-600 dark:text-[#8AD0BE]">
                   {note.date}
@@ -334,9 +336,9 @@ export default function Home() {
 
         <div className="w-full max-w-5xl mx-auto space-y-8">
           <div className="flex items-center justify-between">
-            <h3 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
               More
-            </h3>
+            </h2>
           </div>
 
           <div className="border-t border-border/80 dark:border-pine-500/30 divide-y divide-border/60 dark:divide-pine-500/20">
@@ -347,9 +349,9 @@ export default function Home() {
                 className="group flex items-center justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
               >
                 <div>
-                  <h4 className={`${cooper.className} text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}>
+                  <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}>
                     {item.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs sm:text-sm text-pine-700 dark:text-[#8AD0BE] mt-0.5">
                     {item.subtitle}
                   </p>
@@ -364,6 +366,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* 
         ========================================================================
@@ -384,30 +387,66 @@ export default function Home() {
               </span>
             </div>
 
-          <div className="flex items-center gap-6 font-medium">
-            <a
-              href="https://linkedin.com/in/henrikkohl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-pine-900 dark:text-white hover:underline transition-colors"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              href="https://github.com/bergets"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-            >
-              GitHub ↗
-            </a>
-            <Link
-              href="/design-system"
-              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-            >
-              Design System ↗
-            </Link>
-            </div>
+            <nav aria-label="Site navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
+              <Link
+                href="/work"
+                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+              >
+                Work
+              </Link>
+              <Link
+                href="/projects"
+                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+              >
+                Projects
+              </Link>
+              <Link
+                href="/skills"
+                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+              >
+                Skills
+              </Link>
+              <Link
+                href="/notes"
+                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+              >
+                Notes
+              </Link>
+              <Link
+                href="/about"
+                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+              >
+                About
+              </Link>
+              <Link
+                href="/design-system"
+                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+              >
+                Design System
+              </Link>
+              <a
+                href="/llms.txt"
+                className="font-mono text-pine-600/80 dark:text-[#8AD0BE]/80 hover:text-primary dark:hover:text-white transition-colors"
+              >
+                llms.txt
+              </a>
+              <a
+                href="https://linkedin.com/in/henrikkohl"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-pine-900 dark:text-white hover:underline transition-colors"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://github.com/bergets"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+              >
+                GitHub ↗
+              </a>
+            </nav>
           </div>
         </div>
       </footer>

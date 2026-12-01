@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowUpRight } from "lucide-react";
@@ -315,30 +315,8 @@ export default function WorkPage() {
           </section>
         </div>
 
-        {/* Footer */}
-        <footer className="w-full max-w-5xl mx-auto pt-6 text-xs text-pine-600/70 dark:text-pine-400/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <span>kohl.design · 2026</span>
-          <div className="flex items-center gap-4">
-            <Link href="/" className="hover:text-primary dark:hover:text-[#A8E3D2] transition-colors">
-              Home
-            </Link>
-            <Link href="/projects" className="hover:text-primary dark:hover:text-[#A8E3D2] transition-colors">
-              Projects
-            </Link>
-            <Link href="/about" className="hover:text-primary dark:hover:text-[#A8E3D2] transition-colors">
-              About
-            </Link>
-            <a
-              href="https://linkedin.com/in/henrikkohl"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-primary dark:hover:text-[#A8E3D2] transition-colors"
-            >
-              LinkedIn ↗
-            </a>
-          </div>
-        </footer>
       </main>
+      <SiteFooter />
     </div>
   );
 }

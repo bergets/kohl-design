@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -83,11 +84,8 @@ export default function AboutPage() {
         </section>
       </div>
 
-      {/* Footer */}
-      <footer className="w-full max-w-5xl mx-auto pt-6 text-xs text-pine-600/70 dark:text-pine-400/50">
-        <span>kohl.design · 2026</span>
-      </footer>
       </main>
+      <SiteFooter />
     </div>
   );
 }

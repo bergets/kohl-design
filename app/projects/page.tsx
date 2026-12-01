@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BrandFlower } from "@/components/BrandFlower";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Card } from "@/components/ui/card";
 import { PLAYGROUND_EXPERIMENTS } from "@/app/playground/experiments";
 import { ArrowUpRight, Gavel, GitBranch, Layers, Type } from "lucide-react";
@@ -166,11 +167,8 @@ export default function ProjectsPage() {
           </section>
         </div>
 
-        {/* Footer */}
-        <footer className="w-full max-w-5xl mx-auto pt-6 text-xs text-pine-600/70 dark:text-pine-400/50">
-          <span>kohl.design · 2026</span>
-        </footer>
       </main>
+      <SiteFooter />
     </div>
   );
 }
