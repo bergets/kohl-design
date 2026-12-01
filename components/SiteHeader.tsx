@@ -27,9 +27,7 @@ export function SiteHeader({
 
   return (
     <header
-      className={`${position} top-0 left-0 right-0 z-50 w-full transition-all duration-300 ease-out ${
-        isScrolled ? "py-2 sm:py-2.5" : "py-4 sm:py-5"
-      } ${className}`}
+      className={`${position} top-0 left-0 right-0 z-50 w-full py-4 sm:py-5 ${className}`}
     >
       {/* Soft gradient mask backdrop:
           Only applied/visible when scrolling starts (isScrolled).
@@ -48,13 +46,7 @@ export function SiteHeader({
           className="inline-flex items-center group transition-transform duration-300 hover:scale-105"
           aria-label="kohl.design home"
         >
-          <BrandFlower
-            className={`text-emblem transition-all duration-300 ${
-              isScrolled
-                ? "size-8 sm:size-9 md:size-9"
-                : "size-10 sm:size-11 md:size-12"
-            }`}
-          />
+          <BrandFlower className="text-emblem size-10 sm:size-11 md:size-12" />
         </Link>
         <div className="flex items-center gap-3">
           <ExploreSheet />
