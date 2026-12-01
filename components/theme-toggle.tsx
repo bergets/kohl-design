@@ -7,6 +7,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 
 import { Button } from "@/components/ui/button"
 
+let clientHydrated = false
+
 export function ThemeToggle({
     className = "",
     size = "default",
@@ -17,10 +19,11 @@ export function ThemeToggle({
     variant?: "tactile" | "ghost";
 }) {
     const { resolvedTheme, setTheme } = useTheme()
-    const [mounted, setMounted] = React.useState(false)
+    const [mounted, setMounted] = React.useState(clientHydrated)
     const shouldReduceMotion = useReducedMotion()
 
     React.useEffect(() => {
+        clientHydrated = true
         setMounted(true)
     }, [])
 
@@ -46,40 +49,44 @@ export function ThemeToggle({
             className={`group relative overflow-hidden ${className}`}
             aria-label="Toggle color theme"
         >
-            <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                    key={isDark ? "moon" : "sun"}
-                    initial={
-                        shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, filter: "blur(6px)", scale: 0.82 }
-                    }
-                    animate={
-                        shouldReduceMotion
-                            ? { opacity: 1 }
-                            : { opacity: 1, filter: "blur(0px)", scale: 1 }
-                    }
-                    exit={
-                        shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, filter: "blur(6px)", scale: 0.82 }
-                    }
-                    transition={{ duration: 0.16, ease: "easeInOut" }}
-                    className="inline-flex items-center justify-center"
-                >
-                    {isDark ? (
-                        <Moon
-                            className={`${iconSizeClass} text-pine-900 dark:text-emblem group-hover:text-primary dark:group-hover:text-white transition-colors`}
-                            strokeWidth={1.5}
-                        />
-                    ) : (
-                        <Sun
-                            className={`${iconSizeClass} text-pine-900 dark:text-emblem group-hover:text-primary dark:group-hover:text-white transition-colors`}
-                            strokeWidth={1.5}
-                        />
-                    )}
-                </motion.span>
-            </AnimatePresence>
+            {mounted ? (
+                <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                        key={isDark ? "moon" : "sun"}
+                        initial={
+                            shouldReduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, filter: "blur(6px)", scale: 0.82 }
+                        }
+                        animate={
+                            shouldReduceMotion
+                                ? { opacity: 1 }
+                                : { opacity: 1, filter: "blur(0px)", scale: 1 }
+                        }
+                        exit={
+                            shouldReduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, filter: "blur(6px)", scale: 0.82 }
+                        }
+                        transition={{ duration: 0.16, ease: "easeInOut" }}
+                        className="inline-flex items-center justify-center"
+                    >
+                        {isDark ? (
+                            <Moon
+                                className={`${iconSizeClass} text-pine-900 dark:text-emblem group-hover:text-primary dark:group-hover:text-white transition-colors`}
+                                strokeWidth={1.5}
+                            />
+                        ) : (
+                            <Sun
+                                className={`${iconSizeClass} text-pine-900 dark:text-emblem group-hover:text-primary dark:group-hover:text-white transition-colors`}
+                                strokeWidth={1.5}
+                            />
+                        )}
+                    </motion.span>
+                </AnimatePresence>
+            ) : (
+                <span className={iconSizeClass} aria-hidden="true" />
+            )}
             <span className="sr-only">Toggle theme</span>
         </Button>
     )
