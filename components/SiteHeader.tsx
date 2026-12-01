@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { BrandFlower } from "@/components/BrandFlower";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { ExploreSheet } from "@/components/ExploreSheet";
 import { TransitionLink } from "@/components/TransitionLink";
 
@@ -51,7 +50,6 @@ export function SiteHeader({
         </TransitionLink>
         <div className="flex items-center gap-3">
           <ExploreSheet />
-          <ThemeToggle />
         </div>
       </div>
     </header>

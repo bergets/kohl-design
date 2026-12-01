@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X, Volume2, VolumeX } from "lucide-react";
 import { cooper } from "@/app/fonts";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   isTactileSoundEnabled,
@@ -208,6 +209,8 @@ export function ExploreSheet() {
                 </span>
 
                 <div className="flex items-center gap-1">
+                  <ThemeToggle variant="ghost" />
+
                   <Button
                     type="button"
                     variant="ghost"

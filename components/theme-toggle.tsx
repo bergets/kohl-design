@@ -10,9 +10,11 @@ import { Button } from "@/components/ui/button"
 export function ThemeToggle({
     className = "",
     size = "default",
+    variant = "tactile",
 }: {
     className?: string;
     size?: "sm" | "default" | "lg";
+    variant?: "tactile" | "ghost";
 }) {
     const { resolvedTheme, setTheme } = useTheme()
     const [mounted, setMounted] = React.useState(false)
@@ -38,7 +40,7 @@ export function ThemeToggle({
 
     return (
         <Button
-            variant="tactile"
+            variant={variant}
             size={buttonSize}
             onClick={() => setTheme(isDark ? "light" : "dark")}
             className={`group relative overflow-hidden ${className}`}
