@@ -56,7 +56,7 @@ function renderSvgToPngBlob(svgMarkup: string, size: number): Promise<Blob> {
 }
 
 export default function IconStudioPage() {
-  const [specimenId, setSpecimenId] = React.useState<string>("olive-sprig");
+  const [specimenId, setSpecimenId] = React.useState<string>("olive-blossom");
   const [paletteId, setPaletteId] = React.useState<string>("deep-pine-blush");
   const [rounded, setRounded] = React.useState<boolean>(true);
   const [previewWall, setPreviewWall] = React.useState<"light" | "dark">("light");

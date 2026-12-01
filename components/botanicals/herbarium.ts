@@ -18,7 +18,7 @@ export interface BotanicalSpecimen {
   assignedTo?: string;
   defaultPaletteId: string;
   notes: string;
-  /** Canonical engraved botanical artwork (512x512 viewBox) used across all icon sizes */
+  /** Canonical stemless top-down engraved flower artwork (512x512 viewBox) */
   svg: (fg: string) => string;
 }
 
@@ -98,6 +98,13 @@ export const ICON_PALETTES: IconPalette[] = [
   },
 ];
 
+function radial(count: number, offsetDeg: number, renderItem: (angle: number, index: number) => string): string {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = offsetDeg + (360 / count) * i;
+    return `<g transform="rotate(${angle} 256 256)">${renderItem(angle, i)}</g>`;
+  }).join("");
+}
+
 export const HERBARIUM: BotanicalSpecimen[] = [
   {
     id: "chrysanthemum",
@@ -114,24 +121,23 @@ export const HERBARIUM: BotanicalSpecimen[] = [
     `,
   },
   {
-    id: "olive-sprig",
-    name: "Olive Sprig",
+    id: "olive-blossom",
+    name: "Olive Blossom",
     latinName: "Olea europaea",
     assignedTo: "Köhlisar",
     defaultPaletteId: "deep-pine-blush",
-    notes: "Culinary botanical sprig with paired leaves and central veins.",
+    notes: "Top-down 4-petal culinary olive bloom with delicate diagonal sepals and centered stamen ring.",
     svg: (fg) => `
       <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M164 402C206 318 266 232 348 114" stroke-width="10"/>
-        <path d="M222 314C164 302 140 252 158 210C204 216 236 258 222 314Z" stroke-width="9"/>
-        <path d="M248 272C308 276 348 242 354 196C306 188 264 220 248 272Z" stroke-width="9"/>
-        <path d="M286 204C234 186 218 140 240 102C282 114 306 156 286 204Z" stroke-width="9"/>
-        <path d="M318 156C360 156 388 130 390 96C352 94 324 118 318 156Z" stroke-width="9"/>
-        <path d="M194 352C250 358 288 332 298 288C250 282 212 306 194 352Z" stroke-width="9"/>
-        <line x1="222" y1="314" x2="170" y2="228" stroke-width="5" opacity="0.65"/>
-        <line x1="248" y1="272" x2="334" y2="210" stroke-width="5" opacity="0.65"/>
-        <line x1="286" y1="204" x2="250" y2="120" stroke-width="5" opacity="0.65"/>
-        <line x1="194" y1="352" x2="278" y2="302" stroke-width="5" opacity="0.65"/>
+        ${radial(4, 45, () => `
+          <path d="M256 210C240 162 242 126 256 102C270 126 272 162 256 210Z" stroke-width="6.5" opacity="0.62"/>
+        `)}
+        ${radial(4, 0, () => `
+          <path d="M256 214C204 196 196 112 256 76C316 112 308 196 256 214Z" stroke-width="9"/>
+          <path d="M256 214V112" stroke-width="4.5" opacity="0.62"/>
+        `)}
+        <circle cx="256" cy="256" r="42" stroke-width="8.5"/>
+        <circle cx="256" cy="256" r="14" stroke-width="6" opacity="0.75"/>
       </g>
     `,
   },
@@ -141,18 +147,15 @@ export const HERBARIUM: BotanicalSpecimen[] = [
     latinName: "Papaver somniferum",
     assignedTo: "Kohlala",
     defaultPaletteId: "blush-crimson",
-    notes: "Soft symmetrical evening blossom suited for calm sleep and family tools.",
+    notes: "Side-profile evening poppy blossom without a stem, centered cleanly for calm sleep and family tools.",
     svg: (fg) => `
-      <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M256 414V274" stroke-width="10"/>
-        <path d="M256 274C190 270 160 214 178 152C212 174 234 206 256 242" stroke-width="9"/>
-        <path d="M256 274C322 270 352 214 334 152C300 174 278 206 256 242" stroke-width="9"/>
-        <path d="M256 274C210 246 210 152 256 102C302 152 302 246 256 274Z" stroke-width="9"/>
-        <path d="M256 274C172 284 118 252 108 202C156 206 202 228 256 274Z" stroke-width="8" opacity="0.75"/>
-        <path d="M256 274C340 284 394 252 404 202C356 206 310 228 256 274Z" stroke-width="8" opacity="0.75"/>
+      <g transform="translate(256 256) scale(1.12) translate(-256 -192)" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M256 274C190 270 160 214 178 152C212 174 234 206 256 242" stroke-width="8.5"/>
+        <path d="M256 274C322 270 352 214 334 152C300 174 278 206 256 242" stroke-width="8.5"/>
+        <path d="M256 274C210 246 210 152 256 102C302 152 302 246 256 274Z" stroke-width="8.5"/>
+        <path d="M256 274C172 284 118 252 108 202C156 206 202 228 256 274Z" stroke-width="7.5" opacity="0.75"/>
+        <path d="M256 274C340 284 394 252 404 202C356 206 310 228 256 274Z" stroke-width="7.5" opacity="0.75"/>
         <path d="M256 266V138" stroke-width="4.5" opacity="0.55"/>
-        <path d="M256 354C226 338 204 344 190 362" stroke-width="8"/>
-        <path d="M256 336C286 320 308 326 322 344" stroke-width="8"/>
       </g>
     `,
   },
@@ -162,7 +165,7 @@ export const HERBARIUM: BotanicalSpecimen[] = [
     latinName: "Pteridium aquilinum",
     assignedTo: "Kohl Quotes",
     defaultPaletteId: "crimson-blush",
-    notes: "Editorial feather-leaf silhouette bridging writing, reading, and botanical craft.",
+    notes: "Editorial feather-leaf with a short quill nib bridging writing, reading, and botanical craft.",
     svg: (fg) => `
       <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
         <path d="M134 390C196 312 278 214 378 114" stroke-width="10"/>
@@ -178,120 +181,109 @@ export const HERBARIUM: BotanicalSpecimen[] = [
     `,
   },
   {
-    id: "ginkgo-fan",
-    name: "Ginkgo Fan",
-    latinName: "Ginkgo biloba",
+    id: "water-lily",
+    name: "Water Lily",
+    latinName: "Nymphaea alba",
     assignedTo: "kohl-canvas",
     defaultPaletteId: "cream-pine",
-    notes: "Architectural twin-lobed fan leaf with radial venation.",
+    notes: "Architectural top-down 8-petal layered lotus bloom with crisp geometric symmetry.",
     svg: (fg) => `
       <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M256 410V284" stroke-width="10"/>
-        <path d="M256 284C172 284 114 226 116 142C164 128 214 142 246 178L256 120L266 178C298 142 348 128 396 142C398 226 340 284 256 284Z" stroke-width="9"/>
-        <path d="M256 284L154 168" stroke-width="5" opacity="0.7"/>
-        <path d="M256 284L194 152" stroke-width="5" opacity="0.7"/>
-        <path d="M256 284L228 164" stroke-width="5" opacity="0.7"/>
-        <path d="M256 284L284 164" stroke-width="5" opacity="0.7"/>
-        <path d="M256 284L318 152" stroke-width="5" opacity="0.7"/>
-        <path d="M256 284L358 168" stroke-width="5" opacity="0.7"/>
+        ${radial(8, 22.5, () => `
+          <path d="M232 206C216 154 228 106 256 80C284 106 296 154 280 206" stroke-width="7.5" opacity="0.68"/>
+        `)}
+        ${radial(8, 0, () => `
+          <path d="M256 212C222 178 224 122 256 86C288 122 290 178 256 212Z" stroke-width="8.5"/>
+          <path d="M256 206V122" stroke-width="4" opacity="0.55"/>
+        `)}
+        <circle cx="256" cy="256" r="44" stroke-width="8.5"/>
+        <circle cx="256" cy="256" r="18" stroke-width="5.5" opacity="0.72"/>
       </g>
     `,
   },
   {
-    id: "fig-leaf",
-    name: "Fig Leaf",
-    latinName: "Ficus carica",
+    id: "wood-anemone",
+    name: "Wood Anemone",
+    latinName: "Anemone nemorosa",
     defaultPaletteId: "deep-pine-ochre",
-    notes: "Sculpted five-lobed leaf with bold botanical geometry. Unclaimed specimen.",
+    notes: "Scandinavian 6-petal vitsippa bloom with gentle oval petals and fine stamen rays. Unclaimed specimen.",
     svg: (fg) => `
       <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M256 414V142" stroke-width="9"/>
-        <path d="M256 342C210 346 164 334 154 294C146 264 170 250 184 244C144 236 122 204 134 170C146 138 182 138 206 160C202 124 222 96 256 96C290 96 310 124 306 160C330 138 366 138 378 170C390 204 368 236 328 244C342 250 366 264 358 294C348 334 302 346 256 342Z" stroke-width="9"/>
-        <path d="M256 286L172 190" stroke-width="5.5" opacity="0.7"/>
-        <path d="M256 286L340 190" stroke-width="5.5" opacity="0.7"/>
-        <path d="M256 318L192 296" stroke-width="5.5" opacity="0.7"/>
-        <path d="M256 318L320 296" stroke-width="5.5" opacity="0.7"/>
+        ${radial(6, 0, () => `
+          <path d="M226 210C194 166 206 86 256 78C306 86 318 166 286 210" stroke-width="8.5"/>
+          <path d="M256 204V112" stroke-width="4.5" opacity="0.6"/>
+        `)}
+        <circle cx="256" cy="256" r="48" stroke-width="8"/>
+        ${radial(12, 15, () => `<line x1="256" y1="218" x2="256" y2="236" stroke-width="4.5" opacity="0.7"/>`)}
+        <circle cx="256" cy="256" r="16" stroke-width="6"/>
       </g>
     `,
   },
   {
-    id: "fern-frond",
-    name: "Fern Frond",
-    latinName: "Dryopteris filix-mas",
+    id: "wild-rose",
+    name: "Wild Rose",
+    latinName: "Rosa canina",
     defaultPaletteId: "pine-mint",
-    notes: "Tapering symmetrical woodland frond. Unclaimed specimen.",
+    notes: "Nordic 5-petal dog-rose with heart-notched petals and delicate center crown. Unclaimed specimen.",
     svg: (fg) => `
       <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M256 414C254 316 254 214 256 102" stroke-width="9"/>
-        <path d="M256 348C204 348 162 332 148 312C174 298 214 304 256 322" stroke-width="8"/>
-        <path d="M256 348C308 348 350 332 364 312C338 298 298 304 256 322" stroke-width="8"/>
-        <path d="M256 290C208 290 170 274 158 254C184 242 218 248 256 266" stroke-width="8"/>
-        <path d="M256 290C304 290 342 274 354 254C328 242 294 248 256 266" stroke-width="8"/>
-        <path d="M256 234C214 234 182 220 174 202C196 192 224 198 256 214" stroke-width="8"/>
-        <path d="M256 234C298 234 330 220 338 202C316 192 288 198 256 214" stroke-width="8"/>
-        <path d="M256 182C224 182 200 170 194 156C212 148 232 152 256 166" stroke-width="7.5"/>
-        <path d="M256 182C288 182 312 170 318 156C300 148 280 152 256 166" stroke-width="7.5"/>
-        <path d="M256 138C236 136 224 126 222 114C236 108 246 112 256 122C266 112 276 108 290 114C288 126 276 136 256 138Z" stroke-width="7"/>
+        ${radial(5, 0, () => `
+          <path d="M222 214C178 176 178 102 224 84C240 78 250 92 256 102C262 92 272 78 288 84C334 102 334 176 290 214" stroke-width="8.5"/>
+          <path d="M256 206V122" stroke-width="4.5" opacity="0.6"/>
+        `)}
+        <circle cx="256" cy="256" r="46" stroke-width="8.5"/>
+        <circle cx="256" cy="256" r="22" stroke-width="5" opacity="0.65"/>
       </g>
     `,
   },
   {
-    id: "oak-acorn",
-    name: "Oak Acorn",
-    latinName: "Quercus robur",
+    id: "star-magnolia",
+    name: "Star Magnolia",
+    latinName: "Magnolia stellata",
     defaultPaletteId: "slate-ice",
-    notes: "Grounded Nordic seed mark with cross-hatched cupule. Great for finance, vault, or archive tools.",
+    notes: "Slender 12-petal radial star bloom with crisp architectural balance. Unclaimed specimen.",
     svg: (fg) => `
       <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M256 142C256 114 272 98 296 94" stroke-width="10"/>
-        <path d="M150 222C150 164 198 134 256 134C314 134 362 164 362 222H150Z" stroke-width="9"/>
-        <path d="M174 222V284C174 344 214 388 256 410C298 388 338 344 338 284V222" stroke-width="9"/>
-        <path d="M182 178L222 222" stroke-width="5" opacity="0.65"/>
-        <path d="M214 146L278 222" stroke-width="5" opacity="0.65"/>
-        <path d="M262 138L332 222" stroke-width="5" opacity="0.65"/>
-        <path d="M330 178L290 222" stroke-width="5" opacity="0.65"/>
-        <path d="M298 146L234 222" stroke-width="5" opacity="0.65"/>
-        <path d="M250 138L180 222" stroke-width="5" opacity="0.65"/>
-        <path d="M256 266V366" stroke-width="5" opacity="0.45"/>
+        ${radial(12, 0, () => `
+          <path d="M256 218C234 174 236 112 256 76C276 112 278 174 256 218Z" stroke-width="7.5"/>
+        `)}
+        <circle cx="256" cy="256" r="38" stroke-width="8"/>
+        <circle cx="256" cy="256" r="14" stroke-width="5.5" opacity="0.72"/>
       </g>
     `,
   },
   {
-    id: "pine-cone",
-    name: "Pine Cone",
-    latinName: "Pinus sylvestris",
+    id: "camellia",
+    name: "Camellia",
+    latinName: "Camellia japonica",
     defaultPaletteId: "pine-cream",
-    notes: "Layered Scandinavian pine scales. Natural fit for system utilities and core tools.",
+    notes: "Layered concentric rounded petals spiraling around a calm central ring. Unclaimed specimen.",
     svg: (fg) => `
       <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M256 112V88" stroke-width="10"/>
-        <path d="M256 112C200 132 162 204 162 276C162 344 204 396 256 414C308 396 350 344 350 276C350 204 312 132 256 112Z" stroke-width="9"/>
-        <path d="M188 184C212 206 234 214 256 214C278 214 300 206 324 184" stroke-width="7"/>
-        <path d="M168 248C198 274 228 286 256 286C284 286 314 274 344 248" stroke-width="7"/>
-        <path d="M174 314C202 338 230 348 256 348C282 348 310 338 338 314" stroke-width="7"/>
-        <path d="M214 140C234 198 244 274 214 378" stroke-width="5.5" opacity="0.65"/>
-        <path d="M298 140C278 198 268 274 298 378" stroke-width="5.5" opacity="0.65"/>
-        <path d="M256 118V408" stroke-width="5.5" opacity="0.65"/>
+        ${radial(6, 30, () => `
+          <path d="M196 196C188 124 222 80 256 80C290 80 324 124 316 196" stroke-width="8" opacity="0.7"/>
+        `)}
+        ${radial(6, 0, () => `
+          <path d="M214 218C198 156 224 114 256 114C288 114 314 156 298 218" stroke-width="8.5"/>
+        `)}
+        <circle cx="256" cy="256" r="54" stroke-width="8.5"/>
+        <circle cx="256" cy="256" r="24" stroke-width="6" opacity="0.72"/>
       </g>
     `,
   },
   {
-    id: "clover",
-    name: "Clover",
+    id: "clover-rosette",
+    name: "Clover Rosette",
     latinName: "Trifolium repens",
     defaultPaletteId: "blush-crimson",
-    notes: "Playful four-leaf botanical emblem. Ideal for games, quizzes, or auctions.",
+    notes: "Stemless four-petal heart rosette with fine radial ribs. Ideal for games or auctions. Unclaimed specimen.",
     svg: (fg) => `
       <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M256 254C256 318 272 372 310 412" stroke-width="9.5"/>
-        <path d="M256 246C222 198 196 134 232 108C250 96 256 118 256 126C256 118 262 96 280 108C316 134 290 198 256 246Z" stroke-width="8.5"/>
-        <path d="M256 262C222 310 196 374 232 400C250 412 256 390 256 382C256 390 262 412 280 400C316 374 290 310 256 262Z" stroke-width="8.5"/>
-        <path d="M248 254C200 220 136 194 110 230C98 248 120 254 128 254C120 254 98 260 110 278C136 314 200 288 248 254Z" stroke-width="8.5"/>
-        <path d="M264 254C312 220 376 194 402 230C414 248 392 254 384 254C392 254 414 260 402 278C376 314 312 288 264 254Z" stroke-width="8.5"/>
-        <path d="M256 246V154" stroke-width="4.5" opacity="0.6"/>
-        <path d="M256 262V354" stroke-width="4.5" opacity="0.6"/>
-        <path d="M248 254H156" stroke-width="4.5" opacity="0.6"/>
-        <path d="M264 254H356" stroke-width="4.5" opacity="0.6"/>
+        ${radial(4, 0, () => `
+          <path d="M256 244C214 192 186 118 228 90C248 78 256 102 256 112C256 102 264 78 284 90C326 118 298 192 256 244Z" stroke-width="8.5"/>
+          <path d="M256 238V134" stroke-width="4.5" opacity="0.62"/>
+        `)}
+        <circle cx="256" cy="256" r="22" stroke-width="7.5"/>
       </g>
     `,
   },
