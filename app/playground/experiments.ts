@@ -11,7 +11,7 @@ export const PLAYGROUND_EXPERIMENTS: PlaygroundExperiment[] = [
     slug: "shaders",
     title: "Shader studies",
     summary:
-      "Four side-by-side background shaders tuned for BrandFlower’s engraved linework and Cooper Regular.",
+      "Seven side-by-side background shaders tuned for BrandFlower’s engraved linework and Cooper Regular.",
     status: "Prototype",
     href: "/playground/shaders",
   },

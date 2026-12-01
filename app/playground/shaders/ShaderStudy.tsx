@@ -67,6 +67,165 @@ void main() {
 }
 `;
 
+const SUNPRINT_FRAGMENT_SHADER = `#version 300 es
+precision mediump float;
+
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec4 u_colorBack;
+uniform vec4 u_colorWash;
+uniform vec4 u_colorSun;
+
+out vec4 fragColor;
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / max(u_resolution.xy, vec2(1.0));
+  vec2 aspect = vec2(u_resolution.x / max(u_resolution.y, 1.0), 1.0);
+  vec2 p = (uv - vec2(0.68, 0.45)) * aspect;
+
+  float t = u_time * 0.18;
+
+  // Dappled conservatory leaf shadows drifting in slow breeze
+  float sway = noise(p * 2.2 + vec2(t * 0.6, -t * 0.4));
+  float angle = atan(p.y, p.x) + sway * 0.45;
+  float dist = length(p);
+
+  // Overlapping botanical frond lobes
+  float frondA = sin(angle * 7.0 + dist * 4.5 - t);
+  float frondB = cos(angle * 5.0 - dist * 3.2 + t * 0.8);
+  float shadow = smoothstep(-0.2, 0.75, frondA * 0.55 + frondB * 0.45);
+
+  // Sun-warmed diagonal light beam from top-right
+  float sunBeam = smoothstep(1.3, 0.1, length((uv - vec2(0.82, 0.85)) * aspect));
+  float dapple = mix(0.25, 1.0, shadow) * sunBeam;
+
+  // Paper fiber grain
+  float grain = (hash(gl_FragCoord.xy) - 0.5) * 0.022;
+
+  vec3 col = mix(u_colorBack.rgb, u_colorWash.rgb, sunBeam * 0.65);
+  col = mix(col, u_colorSun.rgb, dapple * 0.55);
+  col += grain;
+
+  fragColor = vec4(col, 1.0);
+}
+`;
+
+const GUILLOCHE_FRAGMENT_SHADER = `#version 300 es
+precision mediump float;
+
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec4 u_colorBack;
+uniform vec4 u_colorLineA;
+uniform vec4 u_colorLineB;
+
+out vec4 fragColor;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / max(u_resolution.xy, vec2(1.0));
+  vec2 aspect = vec2(u_resolution.x / max(u_resolution.y, 1.0), 1.0);
+  vec2 p = (uv - 0.5) * aspect;
+
+  float t = u_time * 0.22;
+
+  // Two counter-woven copperplate guilloche wave families
+  float waveA = p.y * 42.0 + sin(p.x * 9.0 + t) * 2.4 + cos(p.x * 3.0 - t * 0.6) * 1.2;
+  float waveB = p.y * 42.0 - sin(p.x * 9.0 - t * 0.85) * 2.4 + sin(p.x * 4.0 + t * 0.5) * 1.1;
+
+  // Fine engraved hairline strokes
+  float lineA = smoothstep(0.82, 0.98, abs(sin(waveA)));
+  float lineB = smoothstep(0.82, 0.98, abs(sin(waveB)));
+
+  // Soft vignette so edges fade calmly into canvas
+  float vignette = 1.0 - smoothstep(0.2, 0.85, length(p));
+
+  vec3 col = u_colorBack.rgb;
+  col = mix(col, u_colorLineA.rgb, lineA * 0.32 * vignette);
+  col = mix(col, u_colorLineB.rgb, lineB * 0.26 * vignette);
+
+  fragColor = vec4(col, 1.0);
+}
+`;
+
+const INK_BLEED_FRAGMENT_SHADER = `#version 300 es
+precision mediump float;
+
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec4 u_colorBack;
+uniform vec4 u_colorInkA;
+uniform vec4 u_colorInkB;
+
+out vec4 fragColor;
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 4; i++) {
+    v += a * noise(p);
+    p *= 2.05;
+    a *= 0.5;
+  }
+  return v;
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / max(u_resolution.xy, vec2(1.0));
+  vec2 aspect = vec2(u_resolution.x / max(u_resolution.y, 1.0), 1.0);
+  vec2 p = (uv - vec2(0.62, 0.42)) * aspect;
+
+  float t = u_time * 0.12;
+
+  // Capillary domain warp simulating ink bleeding into wet cotton rag paper
+  vec2 q = vec2(fbm(p * 2.4 + t), fbm(p * 2.4 + vec2(4.2, 1.7) - t * 0.7));
+  float bleed = fbm(p * 3.1 + q * 1.45);
+
+  float dist = length(p);
+  float pigment = smoothstep(0.68, 0.12, dist + (bleed - 0.5) * 0.42);
+
+  // Subtle darker chromatographic edge ring where pigment pools
+  float edgePool = smoothstep(0.18, 0.45, pigment) * (1.0 - smoothstep(0.45, 0.85, pigment));
+
+  float fiber = (hash(gl_FragCoord.xy) - 0.5) * 0.024;
+
+  vec3 col = mix(u_colorBack.rgb, u_colorInkA.rgb, pigment * 0.78);
+  col = mix(col, u_colorInkB.rgb, edgePool * 0.45);
+  col += fiber;
+
+  fragColor = vec4(col, 1.0);
+}
+`;
+
 type PreviewMode = "dark" | "light";
 
 interface StudySpec {
@@ -210,6 +369,72 @@ const STUDIES: StudySpec[] = [
       );
     },
   },
+  {
+    id: "botanical-sunprint",
+    title: "Conservatory Sunprint",
+    recipe: "Custom ShaderMount (Caustics)",
+    rationale:
+      "Sunlight filtering through pressed botanical fronds onto sensitized paper—warm dappled light with subtle breeze.",
+    render: (mode, speed) => {
+      const isDark = mode === "dark";
+      return (
+        <ShaderMount
+          fragmentShader={SUNPRINT_FRAGMENT_SHADER}
+          speed={speed * 0.55}
+          uniforms={{
+            u_colorBack: isDark ? [0.004, 0.075, 0.06, 1] : [0.955, 0.972, 0.965, 1],
+            u_colorWash: isDark ? [0.02, 0.22, 0.17, 1] : [0.84, 0.91, 0.89, 1],
+            u_colorSun: isDark ? [0.16, 0.36, 0.3, 1] : [0.99, 0.94, 0.93, 1],
+          }}
+          style={{ width: "100%", height: "100%" }}
+        />
+      );
+    },
+  },
+  {
+    id: "copperplate-guilloche",
+    title: "Copperplate Guilloché",
+    recipe: "Custom ShaderMount (Moiré)",
+    rationale:
+      "Counter-woven banknote engraving lines creating a quiet, silk-like moiré interference pattern.",
+    render: (mode, speed) => {
+      const isDark = mode === "dark";
+      return (
+        <ShaderMount
+          fragmentShader={GUILLOCHE_FRAGMENT_SHADER}
+          speed={speed * 0.5}
+          uniforms={{
+            u_colorBack: isDark ? [0.004, 0.082, 0.068, 1] : [0.975, 0.985, 0.98, 1],
+            u_colorLineA: isDark ? [0.35, 0.65, 0.57, 1] : [0.22, 0.46, 0.4, 1],
+            u_colorLineB: isDark ? [0.85, 0.58, 0.62, 1] : [0.68, 0.36, 0.4, 1],
+          }}
+          style={{ width: "100%", height: "100%" }}
+        />
+      );
+    },
+  },
+  {
+    id: "wet-rag-ink-bleed",
+    title: "Wet Rag Ink Bleed",
+    recipe: "Custom ShaderMount (FBM)",
+    rationale:
+      "Pine and crimson fountain-pen ink diffusing through damp cotton rag paper via capillary domain warping.",
+    render: (mode, speed) => {
+      const isDark = mode === "dark";
+      return (
+        <ShaderMount
+          fragmentShader={INK_BLEED_FRAGMENT_SHADER}
+          speed={speed * 0.5}
+          uniforms={{
+            u_colorBack: isDark ? [0.004, 0.075, 0.062, 1] : [0.98, 0.985, 0.98, 1],
+            u_colorInkA: isDark ? [0.025, 0.29, 0.22, 1] : [0.82, 0.9, 0.87, 1],
+            u_colorInkB: isDark ? [0.32, 0.09, 0.13, 1] : [0.93, 0.81, 0.82, 1],
+          }}
+          style={{ width: "100%", height: "100%" }}
+        />
+      );
+    },
+  },
 ];
 
 export function ShaderStudy() {
@@ -245,7 +470,7 @@ export function ShaderStudy() {
             Shader Studies
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl">
-            Four background directions tuned for BrandFlower’s engraved linework and Cooper Regular.
+            Seven background directions tuned for BrandFlower’s engraved linework and Cooper Regular.
           </p>
         </div>
 
