@@ -38,6 +38,7 @@ import {
   CheckSquare,
   MoreHorizontal,
   Clock,
+  Flower2,
 } from "lucide-react";
 import { BrandFlower } from "@/components/BrandFlower";
 import { useDesignSystem } from "./DesignSystemContext";
@@ -94,6 +95,11 @@ const NAV_SECTIONS: NavSection[] = [
         title: "Iconography (1.5px)",
         href: "/design-system/icons",
         icon: Sparkles,
+      },
+      {
+        title: "Botanical Icon Studio",
+        href: "/design-system/icon-studio",
+        icon: Flower2,
       },
     ],
   },
