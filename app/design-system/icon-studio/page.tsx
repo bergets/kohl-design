@@ -235,8 +235,8 @@ export default function IconStudioPage() {
               <div className="flex flex-wrap items-end justify-center sm:justify-start gap-6 sm:gap-8">
                 <div className="flex flex-col items-center gap-2">
                   <div
-                    className="size-36 sm:size-40 overflow-hidden shadow-md"
-                    style={{ borderRadius: rounded ? "32px" : "8px" }}
+                    className="size-36 sm:size-40 overflow-hidden shadow-md [&_svg]:size-full [&_svg]:block"
+                    style={{ borderRadius: rounded ? "21.875%" : "0px" }}
                     dangerouslySetInnerHTML={{ __html: activeSvg }}
                   />
                   <span className="text-xs opacity-70">
@@ -247,8 +247,8 @@ export default function IconStudioPage() {
                 <div className="flex items-end gap-5">
                   <div className="flex flex-col items-center gap-2">
                     <div
-                      className="size-16 overflow-hidden shadow-sm"
-                      style={{ borderRadius: rounded ? "14px" : "4px" }}
+                      className="size-16 overflow-hidden shadow-sm [&_svg]:size-full [&_svg]:block"
+                      style={{ borderRadius: rounded ? "21.875%" : "0px" }}
                       dangerouslySetInnerHTML={{ __html: displaySvg }}
                     />
                     <span className="text-xs opacity-70">64px iOS</span>
@@ -256,8 +256,8 @@ export default function IconStudioPage() {
 
                   <div className="flex flex-col items-center gap-2">
                     <div
-                      className="size-8 overflow-hidden shadow-xs"
-                      style={{ borderRadius: rounded ? "7px" : "2px" }}
+                      className="size-8 overflow-hidden shadow-xs [&_svg]:size-full [&_svg]:block"
+                      style={{ borderRadius: rounded ? "21.875%" : "0px" }}
                       dangerouslySetInnerHTML={{ __html: microSvg }}
                     />
                     <span className="text-xs opacity-70">32px</span>
@@ -278,7 +278,8 @@ export default function IconStudioPage() {
                     )}
                   >
                     <div
-                      className="size-4 shrink-0 overflow-hidden rounded-[3px]"
+                      className="size-4 shrink-0 overflow-hidden [&_svg]:size-full [&_svg]:block"
+                      style={{ borderRadius: rounded ? "21.875%" : "0px" }}
                       dangerouslySetInnerHTML={{ __html: microSvg }}
                     />
                     <span>{specimen.assignedTo ?? specimen.name}</span>
@@ -293,7 +294,8 @@ export default function IconStudioPage() {
                     )}
                   >
                     <div
-                      className="size-4 shrink-0 overflow-hidden rounded-[3px]"
+                      className="size-4 shrink-0 overflow-hidden [&_svg]:size-full [&_svg]:block"
+                      style={{ borderRadius: rounded ? "21.875%" : "0px" }}
                       dangerouslySetInnerHTML={{ __html: displaySvg }}
                     />
                     <span>Display cut at 16px (for comparison)</span>
@@ -453,7 +455,7 @@ export default function IconStudioPage() {
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div
-                    className="size-11 rounded-[10px] overflow-hidden shrink-0 shadow-2xs"
+                    className="size-11 rounded-[21.875%] overflow-hidden shrink-0 shadow-2xs [&_svg]:size-full [&_svg]:block"
                     dangerouslySetInnerHTML={{ __html: thumbDisplay }}
                   />
                   <div className="min-w-0">
@@ -475,7 +477,7 @@ export default function IconStudioPage() {
                   <div className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground">
                     <span>Micro</span>
                     <div
-                      className="size-5 rounded-[4px] overflow-hidden"
+                      className="size-5 rounded-[21.875%] overflow-hidden [&_svg]:size-full [&_svg]:block"
                       dangerouslySetInnerHTML={{ __html: thumbMicro }}
                     />
                   </div>
