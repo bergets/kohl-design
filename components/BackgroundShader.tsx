@@ -1,13 +1,67 @@
 "use client";
 
-import { MeshGradient } from "@paper-design/shaders-react";
+import { ShaderMount } from "@paper-design/shaders-react";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const DARK_COLORS = ["#000000", "#022c22", "#064e3b", "#065f46"];
+const SUNPRINT_FRAGMENT_SHADER = `#version 300 es
+precision mediump float;
 
-const LIGHT_COLORS = ["#FFFFFF", "#F4F7F5", "#E2ECE9", "#CBDED9", "#A8C6BE"];
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec4 u_colorBack;
+uniform vec4 u_colorWash;
+uniform vec4 u_colorSun;
+
+out vec4 fragColor;
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / max(u_resolution.xy, vec2(1.0));
+  vec2 aspect = vec2(u_resolution.x / max(u_resolution.y, 1.0), 1.0);
+  vec2 p = (uv - vec2(0.68, 0.45)) * aspect;
+
+  float t = u_time * 0.18;
+
+  // Dappled conservatory leaf shadows drifting in slow breeze
+  float sway = noise(p * 2.2 + vec2(t * 0.6, -t * 0.4));
+  float angle = atan(p.y, p.x) + sway * 0.45;
+  float dist = length(p);
+
+  // Overlapping botanical frond lobes
+  float frondA = sin(angle * 7.0 + dist * 4.5 - t);
+  float frondB = cos(angle * 5.0 - dist * 3.2 + t * 0.8);
+  float shadow = smoothstep(-0.2, 0.75, frondA * 0.55 + frondB * 0.45);
+
+  // Sun-warmed diagonal light beam from top-right
+  float sunBeam = smoothstep(1.3, 0.1, length((uv - vec2(0.82, 0.85)) * aspect));
+  float dapple = mix(0.25, 1.0, shadow) * sunBeam;
+
+  // Paper fiber grain
+  float grain = (hash(gl_FragCoord.xy) - 0.5) * 0.022;
+
+  vec3 col = mix(u_colorBack.rgb, u_colorWash.rgb, sunBeam * 0.65);
+  col = mix(col, u_colorSun.rgb, dapple * 0.55);
+  col += grain;
+
+  fragColor = vec4(col, 1.0);
+}
+`;
 
 export default function BackgroundShader() {
     const { resolvedTheme } = useTheme();
@@ -20,7 +74,6 @@ export default function BackgroundShader() {
     // Use dark colors as default to match the previous dark mode preference until mounted
     // or checks resolvedTheme if mounted.
     const isDark = mounted ? resolvedTheme === "dark" : true;
-    const currentColors = isDark ? DARK_COLORS : LIGHT_COLORS;
 
     return (
         <motion.div
@@ -30,13 +83,16 @@ export default function BackgroundShader() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
         >
-            <MeshGradient
+            <ShaderMount
                 key={isDark ? "dark" : "light"}
-                colors={currentColors}
-                speed={1.0}
-                height="100%"
-                width="100%"
-                grainOverlay={0.1}
+                fragmentShader={SUNPRINT_FRAGMENT_SHADER}
+                speed={0.55}
+                uniforms={{
+                    u_colorBack: isDark ? [0.004, 0.075, 0.06, 1] : [0.955, 0.972, 0.965, 1],
+                    u_colorWash: isDark ? [0.02, 0.22, 0.17, 1] : [0.84, 0.91, 0.89, 1],
+                    u_colorSun: isDark ? [0.16, 0.36, 0.3, 1] : [0.99, 0.94, 0.93, 1],
+                }}
+                style={{ width: "100%", height: "100%" }}
             />
         </motion.div>
     );
