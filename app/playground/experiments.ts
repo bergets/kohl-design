@@ -8,6 +8,14 @@ export interface PlaygroundExperiment {
 
 export const PLAYGROUND_EXPERIMENTS: PlaygroundExperiment[] = [
   {
+    slug: "shaders",
+    title: "Shader studies",
+    summary:
+      "Four side-by-side background shaders tuned for BrandFlower’s engraved linework and Cooper Regular.",
+    status: "Prototype",
+    href: "/playground/shaders",
+  },
+  {
     slug: "auction-guesser",
     title: "Auction price guesser",
     summary:
