@@ -6,13 +6,11 @@ import {
   HERBARIUM,
   ICON_PALETTES,
   buildProductIconSvg,
-  type BotanicalCut,
   type IconPalette,
 } from "@/components/botanicals/herbarium";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
@@ -60,7 +58,6 @@ function renderSvgToPngBlob(svgMarkup: string, size: number): Promise<Blob> {
 export default function IconStudioPage() {
   const [specimenId, setSpecimenId] = React.useState<string>("olive-sprig");
   const [paletteId, setPaletteId] = React.useState<string>("deep-pine-blush");
-  const [cut, setCut] = React.useState<BotanicalCut>("display");
   const [rounded, setRounded] = React.useState<boolean>(true);
   const [previewWall, setPreviewWall] = React.useState<"light" | "dark">("light");
   const [customSvgOpen, setCustomSvgOpen] = React.useState<boolean>(false);
@@ -78,31 +75,16 @@ export default function IconStudioPage() {
     [paletteId]
   );
 
-  const displaySvg = React.useMemo(
+  const iconSvg = React.useMemo(
     () =>
       buildProductIconSvg({
         specimenId: specimen.id,
         palette,
-        cut: "display",
         rounded,
         customInnerSvg: customSvgOpen ? customInnerSvg : undefined,
       }),
     [specimen.id, palette, rounded, customSvgOpen, customInnerSvg]
   );
-
-  const microSvg = React.useMemo(
-    () =>
-      buildProductIconSvg({
-        specimenId: specimen.id,
-        palette,
-        cut: "micro",
-        rounded,
-        customInnerSvg: customSvgOpen ? customInnerSvg : undefined,
-      }),
-    [specimen.id, palette, rounded, customSvgOpen, customInnerSvg]
-  );
-
-  const activeSvg = cut === "micro" ? microSvg : displaySvg;
 
   function handleSelectSpecimen(id: string) {
     setSpecimenId(id);
@@ -115,7 +97,7 @@ export default function IconStudioPage() {
 
   async function handleCopySvg() {
     try {
-      await navigator.clipboard.writeText(activeSvg);
+      await navigator.clipboard.writeText(iconSvg);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -127,29 +109,29 @@ export default function IconStudioPage() {
     const filePrefix = specimen.assignedTo
       ? specimen.assignedTo.toLowerCase().replace(/[^a-z0-9]+/g, "-")
       : specimen.id;
-    const filename = cut === "micro" ? `${filePrefix}-favicon.svg` : `${filePrefix}-icon.svg`;
-    triggerDownload(new Blob([activeSvg], { type: "image/svg+xml;charset=utf-8" }), filename);
+    triggerDownload(
+      new Blob([iconSvg], { type: "image/svg+xml;charset=utf-8" }),
+      `${filePrefix}-icon.svg`
+    );
   }
 
   async function handleExportPack() {
     setExporting(true);
     try {
-      const fullBleedDisplay = buildProductIconSvg({
+      const fullBleedSvg = buildProductIconSvg({
         specimenId: specimen.id,
         palette,
-        cut: "display",
         rounded: false,
         customInnerSvg: customSvgOpen ? customInnerSvg : undefined,
       });
 
-      triggerDownload(new Blob([displaySvg], { type: "image/svg+xml;charset=utf-8" }), "icon.svg");
-      triggerDownload(new Blob([microSvg], { type: "image/svg+xml;charset=utf-8" }), "favicon.svg");
+      triggerDownload(new Blob([iconSvg], { type: "image/svg+xml;charset=utf-8" }), "icon.svg");
 
       const pngTargets: Array<{ svg: string; size: number; filename: string }> = [
-        { svg: displaySvg, size: 512, filename: "icon-512.png" },
-        { svg: displaySvg, size: 192, filename: "icon-192.png" },
-        { svg: fullBleedDisplay, size: 180, filename: "apple-touch-icon.png" },
-        { svg: microSvg, size: 32, filename: "favicon-32.png" },
+        { svg: iconSvg, size: 512, filename: "icon-512.png" },
+        { svg: iconSvg, size: 192, filename: "icon-192.png" },
+        { svg: fullBleedSvg, size: 180, filename: "apple-touch-icon.png" },
+        { svg: iconSvg, size: 32, filename: "favicon-32.png" },
       ];
 
       for (const target of pngTargets) {
@@ -169,7 +151,7 @@ export default function IconStudioPage() {
           Botanical Icon Studio
         </h1>
         <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-          Dual-cut botanical marks for Kohl products. Engraved linework at display sizes, paired with a bold solid silhouette for 16px browser tabs.
+          Engraved botanical marks for Kohl products. Pick a specimen from the studio herbarium, pair it with brand tokens, and export a ready-to-drop icon pack.
         </p>
       </header>
 
@@ -191,15 +173,9 @@ export default function IconStudioPage() {
           {/* Left: Live Multi-Scale Preview */}
           <div className="lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <Tabs
-                value={cut}
-                onValueChange={(value) => setCut(value as BotanicalCut)}
-              >
-                <TabsList size="sm">
-                  <TabsTrigger value="display">Display cut</TabsTrigger>
-                  <TabsTrigger value="micro">Micro cut</TabsTrigger>
-                </TabsList>
-              </Tabs>
+              <span className="text-xs text-muted-foreground">
+                Live scale preview
+              </span>
 
               <div className="flex items-center gap-2">
                 <Button
@@ -237,11 +213,9 @@ export default function IconStudioPage() {
                   <div
                     className="size-36 sm:size-40 overflow-hidden shadow-md [&_svg]:size-full [&_svg]:block"
                     style={{ borderRadius: rounded ? "21.875%" : "0px" }}
-                    dangerouslySetInnerHTML={{ __html: activeSvg }}
+                    dangerouslySetInnerHTML={{ __html: iconSvg }}
                   />
-                  <span className="text-xs opacity-70">
-                    {cut === "display" ? "512px display" : "512px micro"}
-                  </span>
+                  <span className="text-xs opacity-70">512px</span>
                 </div>
 
                 <div className="flex items-end gap-5">
@@ -249,7 +223,7 @@ export default function IconStudioPage() {
                     <div
                       className="size-16 overflow-hidden shadow-sm [&_svg]:size-full [&_svg]:block"
                       style={{ borderRadius: rounded ? "21.875%" : "0px" }}
-                      dangerouslySetInnerHTML={{ __html: displaySvg }}
+                      dangerouslySetInnerHTML={{ __html: iconSvg }}
                     />
                     <span className="text-xs opacity-70">64px iOS</span>
                   </div>
@@ -258,7 +232,7 @@ export default function IconStudioPage() {
                     <div
                       className="size-8 overflow-hidden shadow-xs [&_svg]:size-full [&_svg]:block"
                       style={{ borderRadius: rounded ? "21.875%" : "0px" }}
-                      dangerouslySetInnerHTML={{ __html: microSvg }}
+                      dangerouslySetInnerHTML={{ __html: iconSvg }}
                     />
                     <span className="text-xs opacity-70">32px</span>
                   </div>
@@ -267,7 +241,7 @@ export default function IconStudioPage() {
 
               {/* 16px Browser Tab Strip */}
               <div className="pt-4 border-t border-current/10 space-y-2">
-                <div className="text-xs opacity-70">16px browser tab (automatically uses Micro cut)</div>
+                <div className="text-xs opacity-70">16px browser tab</div>
                 <div className="flex flex-wrap items-center gap-2">
                   <div
                     className={cn(
@@ -280,25 +254,9 @@ export default function IconStudioPage() {
                     <div
                       className="size-4 shrink-0 overflow-hidden [&_svg]:size-full [&_svg]:block"
                       style={{ borderRadius: rounded ? "21.875%" : "0px" }}
-                      dangerouslySetInnerHTML={{ __html: microSvg }}
+                      dangerouslySetInnerHTML={{ __html: iconSvg }}
                     />
                     <span>{specimen.assignedTo ?? specimen.name}</span>
-                  </div>
-
-                  <div
-                    className={cn(
-                      "inline-flex items-center gap-2 px-3 py-1.5 rounded-t-lg border text-xs opacity-65",
-                      previewWall === "dark"
-                        ? "bg-pine-900/50 border-pine-800 text-pine-100"
-                        : "bg-muted/70 border-border/70 text-muted-foreground"
-                    )}
-                  >
-                    <div
-                      className="size-4 shrink-0 overflow-hidden [&_svg]:size-full [&_svg]:block"
-                      style={{ borderRadius: rounded ? "21.875%" : "0px" }}
-                      dangerouslySetInnerHTML={{ __html: displaySvg }}
-                    />
-                    <span>Display cut at 16px (for comparison)</span>
                   </div>
                 </div>
               </div>
@@ -379,7 +337,6 @@ export default function IconStudioPage() {
               </div>
               <p className="text-xs text-muted-foreground">
                 Pack downloads <code className="text-foreground">icon.svg</code>,{" "}
-                <code className="text-foreground">favicon.svg</code>,{" "}
                 <code className="text-foreground">icon-512.png</code>,{" "}
                 <code className="text-foreground">icon-192.png</code>,{" "}
                 <code className="text-foreground">apple-touch-icon.png</code>, and{" "}
@@ -428,16 +385,9 @@ export default function IconStudioPage() {
             const itemPalette =
               ICON_PALETTES.find((p) => p.id === item.defaultPaletteId) ?? ICON_PALETTES[0];
             const isSelected = item.id === specimen.id && !customSvgOpen;
-            const thumbDisplay = buildProductIconSvg({
+            const thumbSvg = buildProductIconSvg({
               specimenId: item.id,
               palette: itemPalette,
-              cut: "display",
-              rounded: true,
-            });
-            const thumbMicro = buildProductIconSvg({
-              specimenId: item.id,
-              palette: itemPalette,
-              cut: "micro",
               rounded: true,
             });
 
@@ -456,7 +406,7 @@ export default function IconStudioPage() {
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div
                     className="size-11 rounded-[21.875%] overflow-hidden shrink-0 shadow-2xs [&_svg]:size-full [&_svg]:block"
-                    dangerouslySetInnerHTML={{ __html: thumbDisplay }}
+                    dangerouslySetInnerHTML={{ __html: thumbSvg }}
                   />
                   <div className="min-w-0">
                     <div className="flex items-baseline gap-2 flex-wrap">
@@ -473,23 +423,14 @@ export default function IconStudioPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
-                  <div className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <span>Micro</span>
-                    <div
-                      className="size-5 rounded-[21.875%] overflow-hidden [&_svg]:size-full [&_svg]:block"
-                      dangerouslySetInnerHTML={{ __html: thumbMicro }}
-                    />
-                  </div>
-                  <Icon
-                    icon={Flower2}
-                    size="sm"
-                    className={cn(
-                      "transition-opacity",
-                      isSelected ? "text-primary opacity-100" : "opacity-0"
-                    )}
-                  />
-                </div>
+                <Icon
+                  icon={Flower2}
+                  size="sm"
+                  className={cn(
+                    "shrink-0 transition-opacity",
+                    isSelected ? "text-primary opacity-100" : "opacity-0"
+                  )}
+                />
               </button>
             );
           })}
