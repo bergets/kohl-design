@@ -939,6 +939,7 @@ a.inline-link:hover {
 
   /* Beat 1: Shared-element header morphs */
   ::view-transition-group(page-title-work),
+  ::view-transition-group(page-title-projects),
   ::view-transition-group(page-title-skills),
   ::view-transition-group(page-title-notes),
   ::view-transition-group(page-title-about),
@@ -952,6 +953,8 @@ a.inline-link:hover {
 
   ::view-transition-old(page-title-work),
   ::view-transition-new(page-title-work),
+  ::view-transition-old(page-title-projects),
+  ::view-transition-new(page-title-projects),
   ::view-transition-old(page-title-skills),
   ::view-transition-new(page-title-skills),
   ::view-transition-old(page-title-notes),

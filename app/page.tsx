@@ -26,9 +26,10 @@ interface ChapterItem {
 
 const DIRECTORY_CHAPTERS: ChapterItem[] = [
   {
-    title: "Projects & Playground",
+    title: "Side Projects",
     subtitle: "Small tools, experiments, and the design system",
     href: "/projects",
+    transitionName: "page-title-projects",
   },
   {
     title: "Skills",
