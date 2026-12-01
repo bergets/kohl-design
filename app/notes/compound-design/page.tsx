@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TransitionLink } from "@/components/TransitionLink";
 import { SITE_PROFILE, SITE_URL } from "@/lib/site-data";
 import { InstallBar } from "./InstallBar";
 
@@ -60,15 +60,16 @@ export default function CompoundDesignNotePage() {
         <div className="my-auto py-10 sm:py-16 w-full max-w-5xl mx-auto">
           <article className="w-full max-w-2xl space-y-8">
             <div className="space-y-4">
-              <Link
+              <TransitionLink
                 href="/notes"
                 className="inline-flex items-center text-sm font-sans text-muted-foreground hover:text-foreground transition-colors"
               >
                 ← Back to notes
-              </Link>
+              </TransitionLink>
 
               <h1
-                className={`${cooper.className} text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-pine-800 dark:text-crimson-100`}
+                style={{ viewTransitionName: "note-title-compound-design" }}
+                className={`${cooper.className} w-fit text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-pine-800 dark:text-crimson-100`}
               >
                 Compound Design
               </h1>

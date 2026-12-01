@@ -1,0 +1,108 @@
+"use client";
+
+import * as React from "react";
+import Link, { type LinkProps } from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+
+let resolvePendingTransition: (() => void) | null = null;
+let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+
+function finishPendingTransition() {
+  if (fallbackTimer) {
+    clearTimeout(fallbackTimer);
+    fallbackTimer = null;
+  }
+  if (resolvePendingTransition) {
+    const resolve = resolvePendingTransition;
+    resolvePendingTransition = null;
+    resolve();
+  }
+}
+
+/**
+ * Mount once in app/layout.tsx so active View Transitions resolve
+ * as soon as the new App Router pathname commits to the DOM.
+ */
+export function ViewTransitionSync() {
+  const pathname = usePathname();
+
+  React.useLayoutEffect(() => {
+    finishPendingTransition();
+  }, [pathname]);
+
+  return null;
+}
+
+type TransitionLinkProps = LinkProps &
+  Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps> & {
+    children: React.ReactNode;
+  };
+
+export function TransitionLink({
+  href,
+  onClick,
+  children,
+  ...props
+}: TransitionLinkProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(e);
+    if (e.defaultPrevented) return;
+
+    // Preserve standard browser behavior for modifier clicks / non-left clicks
+    if (
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      props.target === "_blank"
+    ) {
+      return;
+    }
+
+    const targetHref = typeof href === "string" ? href : href.pathname ?? "";
+    if (!targetHref || targetHref.startsWith("http") || targetHref.startsWith("#")) {
+      return;
+    }
+
+    // Same-route click needs no transition
+    if (targetHref === pathname) {
+      return;
+    }
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const doc = document as Document & {
+      startViewTransition?: (callback: () => void | Promise<void>) => {
+        finished: Promise<void>;
+      };
+    };
+
+    if (prefersReducedMotion || typeof doc.startViewTransition !== "function") {
+      return;
+    }
+
+    e.preventDefault();
+    finishPendingTransition();
+
+    doc.startViewTransition(() => {
+      return new Promise<void>((resolve) => {
+        resolvePendingTransition = resolve;
+        // Safety fallback so a canceled or slow navigation never stalls the UI
+        fallbackTimer = setTimeout(finishPendingTransition, 450);
+        router.push(targetHref);
+      });
+    });
+  };
+
+  return (
+    <Link href={href} onClick={handleClick} {...props}>
+      {children}
+    </Link>
+  );
+}

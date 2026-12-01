@@ -3,6 +3,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 
+import { ViewTransitionSync } from "@/components/TransitionLink";
 import { dmSans, cooper } from "./fonts";
 import { SITE_PROFILE, SITE_URL } from "@/lib/site-data";
 
@@ -105,6 +106,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <ViewTransitionSync />
           {children}
           <Toaster />
         </ThemeProvider>

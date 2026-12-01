@@ -14,12 +14,14 @@ import {
   StockholmHorizon,
 } from "@/components/HomePersonalTouches";
 import { SpeakText } from "@/components/SpeakText";
+import { TransitionLink } from "@/components/TransitionLink";
 import { ArrowUpRight } from "lucide-react";
 
 interface ChapterItem {
   title: string;
   subtitle: string;
   href: string;
+  transitionName?: string;
 }
 
 const DIRECTORY_CHAPTERS: ChapterItem[] = [
@@ -32,16 +34,19 @@ const DIRECTORY_CHAPTERS: ChapterItem[] = [
     title: "Skills",
     subtitle: "Prompts and workflows I use with coding agents",
     href: "/skills",
+    transitionName: "page-title-skills",
   },
   {
     title: "Work",
     subtitle: "Selected product design work and case studies",
     href: "/work",
+    transitionName: "page-title-work",
   },
   {
     title: "About",
     subtitle: "Who I am, what I use, and how this site is built",
     href: "/about",
+    transitionName: "page-title-about",
   },
 ];
 
@@ -317,19 +322,26 @@ export default function Home() {
 
           <div className="border-t border-border/80 dark:border-pine-500/30 divide-y divide-border/60 dark:divide-pine-500/20">
             {HOME_NOTES.map((note) => (
-              <Link
+              <TransitionLink
                 key={note.href}
                 href={note.href}
                 className="group flex items-baseline justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
               >
-                <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}>
+                <h3
+                  style={
+                    note.href === "/notes/compound-design"
+                      ? { viewTransitionName: "note-title-compound-design" }
+                      : undefined
+                  }
+                  className={`${cooper.className} w-fit text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}
+                >
                   {note.title}
                 </h3>
 
                 <span className="shrink-0 font-mono text-xs text-pine-600 dark:text-[#8AD0BE]">
                   {note.date}
                 </span>
-              </Link>
+              </TransitionLink>
             ))}
           </div>
         </div>
@@ -343,13 +355,20 @@ export default function Home() {
 
           <div className="border-t border-border/80 dark:border-pine-500/30 divide-y divide-border/60 dark:divide-pine-500/20">
             {DIRECTORY_CHAPTERS.map((item) => (
-              <Link
+              <TransitionLink
                 key={item.href}
                 href={item.href}
                 className="group flex items-center justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
               >
                 <div>
-                  <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}>
+                  <h3
+                    style={
+                      item.transitionName
+                        ? { viewTransitionName: item.transitionName }
+                        : undefined
+                    }
+                    className={`${cooper.className} w-fit text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}
+                  >
                     {item.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-pine-700 dark:text-[#8AD0BE] mt-0.5">
@@ -361,7 +380,7 @@ export default function Home() {
                   icon={ArrowUpRight}
                   className="shrink-0 text-pine-600 dark:text-[#8AD0BE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
-              </Link>
+              </TransitionLink>
             ))}
           </div>
         </div>

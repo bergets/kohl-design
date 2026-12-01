@@ -24,6 +24,7 @@ export default function BackgroundShader() {
 
     return (
         <motion.div
+            style={{ viewTransitionName: "background-shader" }}
             className="absolute inset-0 -z-10 pointer-events-none"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

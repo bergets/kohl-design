@@ -867,3 +867,66 @@ a.inline-link:hover {
   --space-section: 2rem;
   --space-stack: 0.875rem;
 }
+
+/* ============================================================================
+   EDITORIAL VIEW TRANSITIONS
+   ============================================================================ */
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(site-header),
+  ::view-transition-group(background-shader) {
+    animation: none;
+  }
+
+  ::view-transition-old(root) {
+    animation: vt-fade-out 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  }
+
+  ::view-transition-group(page-title-work),
+  ::view-transition-group(page-title-skills),
+  ::view-transition-group(page-title-notes),
+  ::view-transition-group(page-title-about),
+  ::view-transition-group(note-title-compound-design) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-old(page-title-work),
+  ::view-transition-new(page-title-work),
+  ::view-transition-old(page-title-skills),
+  ::view-transition-new(page-title-skills),
+  ::view-transition-old(page-title-notes),
+  ::view-transition-new(page-title-notes),
+  ::view-transition-old(page-title-about),
+  ::view-transition-new(page-title-about),
+  ::view-transition-old(note-title-compound-design),
+  ::view-transition-new(note-title-compound-design) {
+    height: 100%;
+    width: auto;
+  }
+}

@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { BrandFlower } from "@/components/BrandFlower";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExploreSheet } from "@/components/ExploreSheet";
+import { TransitionLink } from "@/components/TransitionLink";
 
 export function SiteHeader({
   className = "",
@@ -27,6 +27,7 @@ export function SiteHeader({
 
   return (
     <header
+      style={{ viewTransitionName: "site-header" }}
       className={`${position} top-0 left-0 right-0 z-50 w-full py-4 sm:py-5 ${className}`}
     >
       {/* Soft gradient mask backdrop:
@@ -41,13 +42,13 @@ export function SiteHeader({
       />
 
       <div className="relative z-10 w-full px-6 sm:px-8 md:px-12 lg:px-14 flex items-center justify-between">
-        <Link
+        <TransitionLink
           href="/"
           className="inline-flex items-center group transition-transform duration-300 hover:scale-105"
           aria-label="kohl.design home"
         >
           <BrandFlower className="text-emblem size-10 sm:size-11 md:size-12" />
-        </Link>
+        </TransitionLink>
         <div className="flex items-center gap-3">
           <ExploreSheet />
           <ThemeToggle />

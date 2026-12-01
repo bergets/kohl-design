@@ -172,7 +172,8 @@ export default function WorkPage() {
           {/* Header */}
           <div className="space-y-4">
             <h1
-              className={`${cooper.className} text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-pine-800 dark:text-crimson-100 transition-colors duration-300`}
+              style={{ viewTransitionName: "page-title-work" }}
+              className={`${cooper.className} w-fit text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-pine-800 dark:text-crimson-100 transition-colors duration-300`}
             >
               Work
             </h1>

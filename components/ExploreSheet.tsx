@@ -53,6 +53,7 @@ export function ExploreSheet() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [isMobile, setIsMobile] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
+  const [hoveredHref, setHoveredHref] = React.useState<string | null>(null);
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
   const soundEnabled = React.useSyncExternalStore(
@@ -82,9 +83,10 @@ export function ExploreSheet() {
     return () => mql.removeEventListener("change", handler);
   }, []);
 
-  // Close on route change
+  // Close on route change & reset hover state
   React.useEffect(() => {
     setIsOpen(false);
+    setHoveredHref(null);
   }, [pathname]);
 
   // Keyboard shortcut listener (Esc to close, ⌘K or 'e' to toggle)
@@ -120,6 +122,9 @@ export function ExploreSheet() {
       document.body.style.overflow = "";
     };
   }, [isOpen]);
+
+  const activeOrHoveredHref =
+    hoveredHref ?? DESTINATIONS.find((d) => d.href === pathname)?.href ?? null;
 
   return (
     <>
@@ -234,39 +239,94 @@ export function ExploreSheet() {
               </div>
 
               {/* Navigation List */}
-              <nav className="my-auto py-6 space-y-2" aria-label="Explore Destinations">
+              <motion.nav
+                className="my-auto py-6 space-y-1.5"
+                aria-label="Explore Destinations"
+                onMouseLeave={() => setHoveredHref(null)}
+                initial={shouldReduceMotion ? undefined : "hidden"}
+                animate={shouldReduceMotion ? undefined : "visible"}
+                variants={{
+                  hidden: {},
+                  visible: {
+                    transition: {
+                      staggerChildren: 0.028,
+                      delayChildren: 0.04,
+                    },
+                  },
+                }}
+              >
                 {DESTINATIONS.map((dest) => {
                   const isActive = pathname === dest.href;
+                  const isHighlighted = activeOrHoveredHref === dest.href;
 
                   return (
-                    <Link
+                    <motion.div
                       key={dest.href}
-                      href={dest.href}
-                      className={`group block w-full p-4 rounded-[var(--radius)] border transition-all duration-200 ${
-                        isActive
-                          ? "bg-pine-50/80 dark:bg-[#A8E3D2]/10 border-primary/40 dark:border-[#A8E3D2]/40 shadow-2xs"
-                          : "border-transparent hover:bg-pine-50/50 dark:hover:bg-white/[0.04] hover:border-border/60 dark:hover:border-[#3B7D6F]/20"
-                      }`}
+                      variants={
+                        shouldReduceMotion
+                          ? undefined
+                          : {
+                              hidden: { opacity: 0, y: 8 },
+                              visible: {
+                                opacity: 1,
+                                y: 0,
+                                transition: {
+                                  duration: 0.28,
+                                  ease: [0.22, 1, 0.36, 1],
+                                },
+                              },
+                            }
+                      }
                     >
-                      <div className="mb-1">
-                        <span
-                          className={`${cooper.className} text-2xl font-normal tracking-tight transition-colors ${
-                            isActive
-                              ? "text-primary dark:text-[#FCD3D6]"
-                              : "text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-[#FCD3D6]"
-                          }`}
-                        >
-                          {dest.name}
-                        </span>
-                      </div>
+                      <Link
+                        href={dest.href}
+                        onClick={() => setIsOpen(false)}
+                        onMouseEnter={() => setHoveredHref(dest.href)}
+                        onFocus={() => setHoveredHref(dest.href)}
+                        onBlur={() => setHoveredHref(null)}
+                        className="group relative block w-full p-4 rounded-[var(--radius)] transition-colors duration-200"
+                      >
+                        {isHighlighted && (
+                          <motion.div
+                            layoutId="explore-nav-highlight"
+                            transition={
+                              shouldReduceMotion
+                                ? { duration: 0.12 }
+                                : {
+                                    type: "spring",
+                                    stiffness: 420,
+                                    damping: 32,
+                                    mass: 0.6,
+                                  }
+                            }
+                            className={`absolute inset-0 rounded-[var(--radius)] border pointer-events-none ${
+                              isActive
+                                ? "bg-pine-50/90 dark:bg-[#A8E3D2]/12 border-primary/40 dark:border-[#A8E3D2]/40 shadow-2xs"
+                                : "bg-pine-50/60 dark:bg-white/[0.05] border-border/60 dark:border-[#3B7D6F]/25"
+                            }`}
+                          />
+                        )}
 
-                      <p className="text-xs text-muted-foreground dark:text-neutral-400 line-clamp-1">
-                        {dest.sub}
-                      </p>
-                    </Link>
+                        <div className="relative z-10 mb-1">
+                          <span
+                            className={`${cooper.className} text-2xl font-normal tracking-tight transition-colors ${
+                              isActive
+                                ? "text-primary dark:text-[#FCD3D6]"
+                                : "text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-[#FCD3D6]"
+                            }`}
+                          >
+                            {dest.name}
+                          </span>
+                        </div>
+
+                        <p className="relative z-10 text-xs text-muted-foreground dark:text-neutral-400 line-clamp-1">
+                          {dest.sub}
+                        </p>
+                      </Link>
+                    </motion.div>
                   );
                 })}
-              </nav>
+              </motion.nav>
 
               {/* Footer Row */}
               <div className="pt-6 px-4 border-t border-pine-800/10 dark:border-[#3B7D6F]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs shrink-0">
@@ -293,6 +353,7 @@ export function ExploreSheet() {
                   </a>
                   <Link
                     href="/design-system"
+                    onClick={() => setIsOpen(false)}
                     className="hover:text-primary dark:hover:text-[#A8E3D2] transition-colors"
                   >
                     Design System ↗

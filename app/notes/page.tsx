@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TransitionLink } from "@/components/TransitionLink";
 
 export const metadata: Metadata = {
   title: "Notes & Writing — kohl.design",
@@ -15,6 +15,7 @@ interface NoteItem {
   date: string;
   readingTime: string;
   snippet: string;
+  transitionName?: string;
 }
 
 const NOTES: NoteItem[] = [
@@ -49,6 +50,7 @@ const NOTES: NoteItem[] = [
     readingTime: "2 min read",
     snippet:
       "A small skill that pulls design rules and anti-patterns out of your LLM chats and saves them to your design system, so you stop repeating yourself.",
+    transitionName: "note-title-compound-design",
   },
 ];
 
@@ -62,7 +64,8 @@ export default function NotesPage() {
       <div className="my-auto py-10 sm:py-16 w-full max-w-5xl mx-auto space-y-8 sm:space-y-12">
         <div className="space-y-4">
           <h1
-            className={`${cooper.className} text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-pine-800 dark:text-crimson-100 transition-colors duration-300`}
+            style={{ viewTransitionName: "page-title-notes" }}
+            className={`${cooper.className} w-fit text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-pine-800 dark:text-crimson-100 transition-colors duration-300`}
           >
             Notes
           </h1>
@@ -79,14 +82,21 @@ export default function NotesPage() {
             </p>
           ) : (
             NOTES.map((note) => (
-              <Link
+              <TransitionLink
                 key={note.title}
                 href={note.href}
                 className="block group py-6 sm:py-8 space-y-2 transition-colors"
               >
                 <article className="space-y-2">
                   <div className="flex items-center justify-between gap-4">
-                    <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-[#A8E3D2] transition-colors`}>
+                    <h2
+                      style={
+                        note.transitionName
+                          ? { viewTransitionName: note.transitionName }
+                          : undefined
+                      }
+                      className={`${cooper.className} w-fit text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-[#A8E3D2] transition-colors`}
+                    >
                       {note.title}
                     </h2>
                   </div>
@@ -99,7 +109,7 @@ export default function NotesPage() {
                     <span>{note.readingTime}</span>
                   </div>
                 </article>
-              </Link>
+              </TransitionLink>
             ))
           )}
         </div>
