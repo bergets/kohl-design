@@ -8,6 +8,9 @@ import { ExploreSheet } from "@/components/ExploreSheet";
 import { TransitionLink } from "@/components/TransitionLink";
 import { playTactileClick } from "@/lib/tactile-sound";
 
+let flowerTurnIndex = 0;
+let lastFlowerPressAt = 0;
+
 export function SiteHeader({
   className = "",
   position = "sticky",
@@ -16,7 +19,12 @@ export function SiteHeader({
   position?: "sticky" | "fixed";
 }) {
   const [isScrolled, setIsScrolled] = React.useState(false);
-  const [pulseCount, setPulseCount] = React.useState(0);
+  const [pulseKey, setPulseKey] = React.useState(0);
+  const [rotation, setRotation] = React.useState(() =>
+    lastFlowerPressAt > 0 && Date.now() - lastFlowerPressAt < 1500
+      ? (flowerTurnIndex - 1) * 45
+      : flowerTurnIndex * 45
+  );
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
 
@@ -30,11 +38,38 @@ export function SiteHeader({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Replay the petal turn & pulse ring after a cross-page navigation lands
+  // (since View Transitions freeze the site-header bitmap during flight)
+  React.useEffect(() => {
+    if (lastFlowerPressAt === 0) return;
+    const elapsed = Date.now() - lastFlowerPressAt;
+    if (elapsed > 1500) return;
+
+    const timer = setTimeout(() => {
+      setRotation(flowerTurnIndex * 45);
+      setPulseKey((k) => k + 1);
+      lastFlowerPressAt = 0;
+    }, 260);
+
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
   const handleFlowerPress = () => {
     playTactileClick();
-    setPulseCount((c) => c + 1);
-    if (pathname === "/" && window.scrollY > 24) {
-      window.scrollTo({ top: 0, behavior: shouldReduceMotion ? "auto" : "smooth" });
+    flowerTurnIndex += 1;
+
+    if (pathname === "/") {
+      lastFlowerPressAt = 0;
+      setRotation(flowerTurnIndex * 45);
+      setPulseKey((k) => k + 1);
+      if (window.scrollY > 24) {
+        window.scrollTo({
+          top: 0,
+          behavior: shouldReduceMotion ? "auto" : "smooth",
+        });
+      }
+    } else {
+      lastFlowerPressAt = Date.now();
     }
   };
 
@@ -62,28 +97,24 @@ export function SiteHeader({
           aria-label="kohl.design home"
         >
           {/* Subtle botanical pulse ring on press */}
-          {pulseCount > 0 && !shouldReduceMotion && (
+          {pulseKey > 0 && !shouldReduceMotion && (
             <motion.span
-              key={pulseCount}
+              key={pulseKey}
               aria-hidden="true"
-              initial={{ scale: 0.75, opacity: 0.55 }}
-              animate={{ scale: 1.55, opacity: 0 }}
-              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute inset-0 rounded-full border border-emblem/50"
+              initial={{ scale: 0.75, opacity: 0.65 }}
+              animate={{ scale: 1.65, opacity: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-0 rounded-full border border-emblem/60"
             />
           )}
 
           <motion.span
-            whileHover={shouldReduceMotion ? undefined : { scale: 1.06, rotate: 8 }}
-            whileTap={shouldReduceMotion ? { scale: 0.94 } : { scale: 0.88, rotate: -14 }}
-            animate={
-              pulseCount > 0 && !shouldReduceMotion
-                ? { rotate: pulseCount * 45 }
-                : undefined
-            }
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.07, rotate: rotation + 10 }}
+            whileTap={shouldReduceMotion ? { scale: 0.92 } : { scale: 0.86, rotate: rotation - 14 }}
+            animate={shouldReduceMotion ? undefined : { rotate: rotation }}
             transition={{
               type: "spring",
-              stiffness: 440,
+              stiffness: 420,
               damping: 22,
               mass: 0.65,
             }}
