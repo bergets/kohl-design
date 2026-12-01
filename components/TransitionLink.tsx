@@ -94,7 +94,7 @@ export function TransitionLink({
       return new Promise<void>((resolve) => {
         resolvePendingTransition = resolve;
         // Safety fallback so a canceled or slow navigation never stalls the UI
-        fallbackTimer = setTimeout(finishPendingTransition, 450);
+        fallbackTimer = setTimeout(finishPendingTransition, 1500);
         router.push(targetHref);
       });
     });

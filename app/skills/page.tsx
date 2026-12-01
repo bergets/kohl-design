@@ -36,7 +36,10 @@ export default function SkillsPage() {
             </p>
           </div>
 
-          <ul className="w-full border-t border-border/60 divide-y divide-border/60">
+          <ul
+            style={{ viewTransitionName: "page-content" }}
+            className="w-full border-t border-border/60 divide-y divide-border/60"
+          >
             {SKILLS_DATA.map((skill) => {
               const rawPath = skill.rawUrl?.startsWith(SITE_URL)
                 ? skill.rawUrl.slice(SITE_URL.length)

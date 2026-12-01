@@ -869,23 +869,34 @@ a.inline-link:hover {
 }
 
 /* ============================================================================
-   EDITORIAL VIEW TRANSITIONS
+   EDITORIAL VIEW TRANSITIONS (Two-Beat: Header Lands -> Content Follows)
    ============================================================================ */
-@keyframes vt-fade-out {
+@keyframes vt-content-out {
   from {
     opacity: 1;
     transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-4px);
   }
 }
 
-@keyframes vt-fade-in {
+@keyframes vt-content-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vt-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -899,20 +910,43 @@ a.inline-link:hover {
     animation: none;
   }
 
+  /* Keep root canvas cross-fade neutral so page-content controls the rhythm */
   ::view-transition-old(root) {
-    animation: vt-fade-out 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: vt-content-out 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   ::view-transition-new(root) {
-    animation: vt-fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+    animation: vt-content-in 240ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
   }
 
+  /* Beat 2: Page body waits until the header has ~75% landed */
+  ::view-transition-old(page-content) {
+    animation: vt-content-out 130ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-new(page-content) {
+    animation: vt-content-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+  }
+
+  /* Beat 1 fallback for non-morphing titles (e.g. /projects) */
+  ::view-transition-old(page-title) {
+    animation: vt-content-out 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-new(page-title) {
+    animation: vt-title-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  }
+
+  /* Beat 1: Shared-element header morphs */
   ::view-transition-group(page-title-work),
   ::view-transition-group(page-title-skills),
   ::view-transition-group(page-title-notes),
   ::view-transition-group(page-title-about),
+  ::view-transition-group(note-title-visualizing-research),
+  ::view-transition-group(note-title-canvas-and-harness),
+  ::view-transition-group(note-title-type-scale-modes),
   ::view-transition-group(note-title-compound-design) {
-    animation-duration: 380ms;
+    animation-duration: 320ms;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -924,6 +958,12 @@ a.inline-link:hover {
   ::view-transition-new(page-title-notes),
   ::view-transition-old(page-title-about),
   ::view-transition-new(page-title-about),
+  ::view-transition-old(note-title-visualizing-research),
+  ::view-transition-new(note-title-visualizing-research),
+  ::view-transition-old(note-title-canvas-and-harness),
+  ::view-transition-new(note-title-canvas-and-harness),
+  ::view-transition-old(note-title-type-scale-modes),
+  ::view-transition-new(note-title-type-scale-modes),
   ::view-transition-old(note-title-compound-design),
   ::view-transition-new(note-title-compound-design) {
     height: 100%;

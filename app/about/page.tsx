@@ -31,7 +31,10 @@ export default function AboutPage() {
         </div>
 
         {/* Bio Paragraphs */}
-        <div className="space-y-6 text-base sm:text-lg text-muted-foreground leading-relaxed border-t border-pine-800/10 dark:border-[#3B7D6F]/25 pt-8">
+        <div
+          style={{ viewTransitionName: "page-content" }}
+          className="space-y-6 text-base sm:text-lg text-muted-foreground leading-relaxed border-t border-pine-800/10 dark:border-[#3B7D6F]/25 pt-8"
+        >
           <p>
             I believe good design starts with knowing the people using what you build. Over the years I’ve worked across agencies, as a consultant, and inside larger product organizations — taking products from early workshops and prototypes to launch, and stepping into product management and customer-facing roles along the way.
           </p>

@@ -50,26 +50,37 @@ const DIRECTORY_CHAPTERS: ChapterItem[] = [
   },
 ];
 
-const HOME_NOTES = [
+interface HomeNoteItem {
+  title: string;
+  date: string;
+  href: string;
+  transitionName: string;
+}
+
+const HOME_NOTES: HomeNoteItem[] = [
   {
     title: "Visualise Research",
     date: "Nov 25, 2026",
     href: "/notes/visualizing-research",
+    transitionName: "note-title-visualizing-research",
   },
   {
     title: "The Canvas and the Harness",
     date: "Nov 24, 2026",
     href: "/notes/canvas-and-harness",
+    transitionName: "note-title-canvas-and-harness",
   },
   {
     title: "Type Scale Modes",
     date: "Nov 23, 2026",
     href: "/notes/type-scale-modes",
+    transitionName: "note-title-type-scale-modes",
   },
   {
     title: "Compound Design",
     date: "Nov 22, 2026",
     href: "/notes/compound-design",
+    transitionName: "note-title-compound-design",
   },
 ];
 
@@ -328,11 +339,7 @@ export default function Home() {
                 className="group flex items-baseline justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
               >
                 <h3
-                  style={
-                    note.href === "/notes/compound-design"
-                      ? { viewTransitionName: "note-title-compound-design" }
-                      : undefined
-                  }
+                  style={{ viewTransitionName: note.transitionName }}
                   className={`${cooper.className} w-fit text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}
                 >
                   {note.title}

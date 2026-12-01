@@ -51,7 +51,8 @@ export default function ProjectsPage() {
         <div className="my-auto py-10 sm:py-16 w-full max-w-5xl mx-auto space-y-10 sm:space-y-14">
           <div className="space-y-4">
             <h1
-              className={`${cooper.className} text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-pine-800 dark:text-crimson-100 transition-colors duration-300`}
+              style={{ viewTransitionName: "page-title" }}
+              className={`${cooper.className} w-fit text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-pine-800 dark:text-crimson-100 transition-colors duration-300`}
             >
               Side Projects
             </h1>
@@ -61,7 +62,7 @@ export default function ProjectsPage() {
           </div>
 
           {/* Projects & Tools */}
-          <section className="space-y-4">
+          <section style={{ viewTransitionName: "page-content" }} className="space-y-4">
             <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
               Projects
             </h2>

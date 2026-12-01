@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
+import { TransitionLink } from "@/components/TransitionLink";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -18,15 +18,16 @@ export default function CanvasAndHarnessNotePage() {
         <div className="my-auto py-10 sm:py-16 w-full max-w-5xl mx-auto">
           <article className="w-full max-w-2xl space-y-8">
           <div className="space-y-4">
-            <Link
+            <TransitionLink
               href="/notes"
               className="inline-flex items-center text-sm font-sans text-muted-foreground hover:text-foreground transition-colors"
             >
               ← Back to notes
-            </Link>
+            </TransitionLink>
 
             <h1
-              className={`${cooper.className} text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-pine-800 dark:text-crimson-100`}
+              style={{ viewTransitionName: "note-title-canvas-and-harness" }}
+              className={`${cooper.className} w-fit text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-pine-800 dark:text-crimson-100`}
             >
               The Canvas and the Harness
             </h1>
@@ -36,7 +37,10 @@ export default function CanvasAndHarnessNotePage() {
             </p>
           </div>
 
-          <div className="border-t border-border/60 pt-8 space-y-5 font-sans text-base text-foreground/90 leading-relaxed">
+          <div
+            style={{ viewTransitionName: "page-content" }}
+            className="border-t border-border/60 pt-8 space-y-5 font-sans text-base text-foreground/90 leading-relaxed"
+          >
             <p>
               Chat is fine for asking a question, but it is a frustrating place
               to design. You ask an agent for a layout, tweak it four times, and
@@ -100,9 +104,9 @@ export default function CanvasAndHarnessNotePage() {
 
             <div className="pt-3 flex flex-wrap items-center gap-3">
               <Button asChild variant="default" size="default">
-                <Link href="/playground/branching-critique">
+                <TransitionLink href="/playground/branching-critique">
                   Try the canvas prototype
-                </Link>
+                </TransitionLink>
               </Button>
               <Button asChild variant="outline" size="default">
                 <a

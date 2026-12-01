@@ -195,7 +195,11 @@ export default function WorkPage() {
           </div>
 
           {/* Monochrome Logo Strip */}
-          <section aria-label="Companies and brands" className="border-t border-pine-800/10 dark:border-[#3B7D6F]/25 pt-6">
+          <section
+            aria-label="Companies and brands"
+            style={{ viewTransitionName: "page-content" }}
+            className="border-t border-pine-800/10 dark:border-[#3B7D6F]/25 pt-6"
+          >
             {/* Mobile: smooth infinite marquee with soft edge fade */}
             <div className="md:hidden overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
               <div className="flex w-max animate-logo-marquee hover:[animation-play-state:paused]">

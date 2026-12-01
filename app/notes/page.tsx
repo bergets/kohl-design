@@ -26,6 +26,7 @@ const NOTES: NoteItem[] = [
     readingTime: "3 min read",
     snippet:
       "Why LLMs shouldn't flatten interviews into markdown bullet walls—and how service design artifacts keep synthesis spatial, relational, and grounded in evidence.",
+    transitionName: "note-title-visualizing-research",
   },
   {
     title: "The Canvas and the Harness",
@@ -34,6 +35,7 @@ const NOTES: NoteItem[] = [
     readingTime: "2 min read",
     snippet:
       "Why designing with coding agents works best when you pair a spatial canvas for branching with your product's design system as the harness.",
+    transitionName: "note-title-canvas-and-harness",
   },
   {
     title: "Type Scale Modes",
@@ -42,6 +44,7 @@ const NOTES: NoteItem[] = [
     readingTime: "2 min read",
     snippet:
       "Why one rigid type scale isn't enough, and how compact, editorial, and expressive modes let the same system fit different screens.",
+    transitionName: "note-title-type-scale-modes",
   },
   {
     title: "Compound Design",
@@ -75,7 +78,10 @@ export default function NotesPage() {
         </div>
 
         {/* Notes List / Empty State */}
-        <div className="w-full border-t border-pine-800/10 dark:border-[#3B7D6F]/25 divide-y divide-pine-800/10 dark:divide-[#3B7D6F]/25">
+        <div
+          style={{ viewTransitionName: "page-content" }}
+          className="w-full border-t border-pine-800/10 dark:border-[#3B7D6F]/25 divide-y divide-pine-800/10 dark:divide-[#3B7D6F]/25"
+        >
           {NOTES.length === 0 ? (
             <p className="py-8 text-sm sm:text-base text-muted-foreground">
               No notes published yet.

@@ -85,7 +85,10 @@ export default function CompoundDesignNotePage() {
               </p>
             </div>
 
-            <div className="border-t border-border/60 pt-8 space-y-8 font-sans text-base text-foreground/90 leading-relaxed">
+            <div
+              style={{ viewTransitionName: "page-content" }}
+              className="border-t border-border/60 pt-8 space-y-8 font-sans text-base text-foreground/90 leading-relaxed"
+            >
               <div className="space-y-5">
                 <p>
                   I put together a small agent skill called{" "}
