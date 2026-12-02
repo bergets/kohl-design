@@ -150,7 +150,15 @@ export default function Home() {
 
                   <div className="space-y-5 max-w-2xl">
                     <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
-                      Thank you for slowing down to notice the small things.
+                      People feel the care you put into a product.{" "}
+                      <a
+                        href="https://linkedin.com/in/henrikkohl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-6 font-semibold text-pine-950 dark:text-white hover:text-primary dark:hover:text-[#8AD0BE] transition-colors inline-block"
+                      >
+                        Say hi on LinkedIn ↗
+                      </a>
                     </p>
 
                     <div className="flex flex-wrap items-center gap-4">
