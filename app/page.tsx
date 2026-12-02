@@ -150,7 +150,7 @@ export default function Home() {
 
                   <div className="space-y-5 max-w-2xl">
                     <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
-                      How you do the small things is how you do everything.
+                      Thank you for slowing down to notice the small things.
                     </p>
 
                     <div className="flex flex-wrap items-center gap-4">
