@@ -193,11 +193,7 @@ export default function Home() {
                 className="space-y-5 text-base sm:text-[17px] leading-relaxed text-pine-900/90 dark:text-neutral-200 mt-0"
               >
                 <p>
-                  I live in Stockholm with my family and two kids.
-                </p>
-
-                <p>
-                  I currently work at{" "}
+                  I live in Stockholm with my family and lead design for core scheduling at{" "}
                   <a
                     href="https://www.quinyx.com"
                     target="_blank"
@@ -205,19 +201,19 @@ export default function Home() {
                     className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
                   >
                     Quinyx
-                  </a>{" "}
-                  as Product Area Design Lead, leading design for the core scheduling experience.
+                  </a>
+                  .
                 </p>
 
                 <p>
-                  Previously, I spent nearly six years at{" "}
+                  Before that, I spent six years at{" "}
                   <Link
                     href="/work"
                     className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
                   >
                     Aditro
                   </Link>{" "}
-                  designing mobile HR self-service apps used by 80,000+ people and stepping in as interim PM before it was acquired by{" "}
+                  (acquired by{" "}
                   <a
                     href="https://www.sdworx.com/en-en/aditro"
                     target="_blank"
@@ -226,11 +222,11 @@ export default function Home() {
                   >
                     SD Worx
                   </a>
-                  . Before that, I worked at agencies on products for MediaTek, Libero, Vera &amp; John, and Nordnet.
+                  ) designing mobile HR apps for 80,000+ people, and worked at agencies on products for MediaTek, Libero, Vera &amp; John, and Nordnet.
                 </p>
 
                 <p>
-                  Outside of work, I build small web apps and tools like{" "}
+                  Outside of work, I build tools like{" "}
                   <a
                     href="https://kohlisar.vercel.app/"
                     target="_blank"
@@ -248,18 +244,14 @@ export default function Home() {
                   >
                     Kohlala
                   </a>
-                  , and the{" "}
+                  , and{" "}
                   <Link
                     href="/design-system"
                     className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
                   >
                     kohl.design
-                  </Link>{" "}
-                  system.
-                </p>
-
-                <p>
-                  You can find me on{" "}
+                  </Link>
+                  . Find me on{" "}
                   <a
                     href="https://linkedin.com/in/henrikkohl"
                     target="_blank"
@@ -277,13 +269,6 @@ export default function Home() {
                   >
                     GitHub
                   </a>
-                  , or read more about{" "}
-                  <Link
-                    href="/work"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    my work
-                  </Link>
                   .
                 </p>
               </TabsContent>
@@ -293,10 +278,10 @@ export default function Home() {
                 className="space-y-5 text-base sm:text-[17px] leading-relaxed text-pine-900/90 dark:text-neutral-200 mt-0"
               >
                 <p>
-                  I care about calm, legible software — interfaces that respect people&apos;s attention and earn every border, badge, and pixel on screen.
+                  I care about calm, legible software that respects people&apos;s attention and earns every pixel on screen.
                 </p>
                 <p>
-                  Most of the work is looping between figuring out the right thing to solve and testing it in whatever medium the question calls for — sketches, static frames, or real code. When it comes to how a layout breathes at 375px, how a focus ring lands, or how a spring settles, you only really know once it&apos;s running.
+                  I loop between framing the problem and testing it in sketches, frames, or running code — because layout, focus, and motion only tell the truth once they&apos;re live.
                 </p>
                 <p>
                   Lately I&apos;ve been exploring{" "}
@@ -305,8 +290,8 @@ export default function Home() {
                     className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
                   >
                     compound design
-                  </Link>{" "}
-                  — turning every UI critique and taste decision into durable rules that both humans and coding agents can build from.
+                  </Link>
+                  : turning UI critiques into durable rules that humans and coding agents can build from.
                 </p>
               </TabsContent>
             </Tabs>

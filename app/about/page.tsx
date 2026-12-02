@@ -36,13 +36,13 @@ export default function AboutPage() {
           className="space-y-6 text-base sm:text-lg text-muted-foreground leading-relaxed border-t border-pine-800/10 dark:border-[#3B7D6F]/25 pt-8"
         >
           <p>
-            I believe good design starts with knowing the people using what you build. Over the years I’ve worked across agencies, as a consultant, and inside larger product organizations — taking products from early workshops and prototypes to launch, and stepping into product management and customer-facing roles along the way.
+            Good design starts with the people using what you build. I’ve worked across agencies, consulting, and product teams — taking products from early prototypes to launch, often wearing product and customer-facing hats along the way.
           </p>
           <p>
-            I like software that feels considered: clear typography, calm layouts, and interactions that respond the way you expect them to.
+            I like considered software: clear typography, calm layouts, and interactions that respond as expected.
           </p>
           <p>
-            Outside of work, most of my time goes to my two kids. When I get a quiet moment, you’ll find me with a good coffee, at the gym, watching Bajen, or tinkering with small web tools and coding agents.
+            Outside of work, I’m with my two kids, drinking good coffee, at the gym, watching Bajen, or tinkering with small web tools and coding agents.
           </p>
         </div>
 
@@ -54,14 +54,14 @@ export default function AboutPage() {
 
           <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
             <p>
-              This site is my small corner of the web — a place to try out ideas, maintain a{" "}
+              A small corner of the web for trying ideas, maintaining a{" "}
               <Link href="/design-system" className="text-foreground underline underline-offset-4 hover:text-primary dark:hover:text-[#A8E3D2] transition-colors">
                 design system
-              </Link>{" "}
-              I actually enjoy using, and build things alongside coding agents after the kids are asleep.
+              </Link>
+              , and building alongside coding agents.
             </p>
             <p>
-              Set in <span className="text-foreground font-medium">Cooper</span> for headings because it brings a bit of warmth, and <span className="text-foreground font-medium">DM Sans</span> to keep everything else easy to read, paired with deep Pine, Crimson, and a slow WebGL shader in the background.
+              Set in <span className="text-foreground font-medium">Cooper</span> and <span className="text-foreground font-medium">DM Sans</span>, paired with Pine, Crimson, and a slow WebGL shader.
             </p>
           </div>
 
