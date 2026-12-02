@@ -113,15 +113,21 @@ export default function Home() {
         }
         centerSlot={
           petalGame.isActive && !petalGame.completed ? (
-            <PetalCatchControl
-              isActive={petalGame.isActive}
-              score={petalGame.score}
-              timeLeft={petalGame.timeLeft}
-              completed={petalGame.completed}
-              onStart={petalGame.start}
-              onStop={petalGame.stop}
-            />
+            <span className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-700 dark:text-[#A8E3D2] tabular-nums">
+              {String(petalGame.score).padStart(2, "0")} · {Math.ceil(petalGame.timeLeft)}s
+            </span>
           ) : null
+        }
+        rightSlot={
+          petalGame.isActive && !petalGame.completed ? (
+            <button
+              type="button"
+              onClick={petalGame.stop}
+              className="inline-flex items-center justify-center h-10 px-3.5 rounded-[var(--radius)] border border-border/80 dark:border-[#3B7D6F]/60 bg-white/70 dark:bg-black/30 hover:bg-white dark:hover:bg-black/50 backdrop-blur-sm text-sm font-medium text-pine-900 dark:text-[#FCD3D6] hover:text-primary dark:hover:text-white transition-all duration-200 cursor-pointer active:scale-95 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Stop
+            </button>
+          ) : undefined
         }
       />
 

@@ -17,11 +17,13 @@ export function SiteHeader({
   className = "",
   position = "sticky",
   centerSlot,
+  rightSlot,
   topBarSlot,
 }: {
   className?: string;
   position?: "sticky" | "fixed";
   centerSlot?: React.ReactNode;
+  rightSlot?: React.ReactNode;
   topBarSlot?: React.ReactNode;
 }) {
   const [isScrolled, setIsScrolled] = React.useState(false);
@@ -147,7 +149,7 @@ export function SiteHeader({
         )}
 
         <div className="flex items-center gap-3">
-          <ExploreSheet />
+          {rightSlot ?? <ExploreSheet />}
         </div>
       </div>
     </header>
