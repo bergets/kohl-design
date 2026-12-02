@@ -98,7 +98,32 @@ export default function Home() {
 
   return (
     <div ref={containerRef} className="relative z-10 w-full min-h-dvh flex flex-col">
-      <SiteHeader position="fixed" />
+      <SiteHeader
+        position="fixed"
+        topBarSlot={
+          petalGame.isActive && !petalGame.completed ? (
+            <div
+              aria-hidden="true"
+              style={{
+                width: `${(petalGame.timeLeft / petalGame.duration) * 100}%`,
+              }}
+              className="pointer-events-none fixed top-0 left-0 z-50 h-[2px] bg-primary/80 dark:bg-[#8AD0BE]/85 transition-[width] duration-75 ease-linear"
+            />
+          ) : null
+        }
+        centerSlot={
+          petalGame.isActive && !petalGame.completed ? (
+            <PetalCatchControl
+              isActive={petalGame.isActive}
+              score={petalGame.score}
+              timeLeft={petalGame.timeLeft}
+              completed={petalGame.completed}
+              onStart={petalGame.start}
+              onStop={petalGame.stop}
+            />
+          ) : null
+        }
+      />
 
       <main className="flex-1">
 
@@ -247,16 +272,6 @@ export default function Home() {
 
           {/* Bottom Bar: Explore Cue & Edition */}
           <div className="w-full relative z-10 flex items-center justify-between gap-4 pt-6 border-t border-border/40 dark:border-pine-400/20">
-            {petalGame.isActive && !petalGame.completed && (
-              <div
-                aria-hidden="true"
-                style={{
-                  width: `${(petalGame.timeLeft / petalGame.duration) * 100}%`,
-                }}
-                className="pointer-events-none absolute top-0 left-0 h-[1.5px] bg-primary/70 dark:bg-[#8AD0BE]/80 transition-[width] duration-75 ease-linear"
-              />
-            )}
-
             <a
               href="#intro"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-pine-700 dark:text-[#6FB4A3] hover:text-primary dark:hover:text-white transition-colors"
@@ -266,17 +281,19 @@ export default function Home() {
             </a>
 
             <div className="flex items-center gap-4">
-              <PetalCatchControl
-                isActive={petalGame.isActive}
-                score={petalGame.score}
-                timeLeft={petalGame.timeLeft}
-                completed={petalGame.completed}
-                onStart={petalGame.start}
-                onStop={petalGame.stop}
-              />
+              {!petalGame.isActive && (
+                <PetalCatchControl
+                  isActive={petalGame.isActive}
+                  score={petalGame.score}
+                  timeLeft={petalGame.timeLeft}
+                  completed={petalGame.completed}
+                  onStart={petalGame.start}
+                  onStop={petalGame.stop}
+                />
+              )}
 
               <span className="hidden sm:inline whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none">
-                · EDITION 2026 · STOCKHOLM
+                {!petalGame.isActive ? "· " : ""}EDITION 2026 · STOCKHOLM
               </span>
             </div>
           </div>

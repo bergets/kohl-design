@@ -16,9 +16,13 @@ let lastHomeTapAt = 0;
 export function SiteHeader({
   className = "",
   position = "sticky",
+  centerSlot,
+  topBarSlot,
 }: {
   className?: string;
   position?: "sticky" | "fixed";
+  centerSlot?: React.ReactNode;
+  topBarSlot?: React.ReactNode;
 }) {
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [pulseKey, setPulseKey] = React.useState(0);
@@ -90,6 +94,8 @@ export function SiteHeader({
       style={{ viewTransitionName: "site-header" }}
       className={`${position} top-0 left-0 right-0 z-50 w-full py-4 sm:py-5 ${className}`}
     >
+      {topBarSlot}
+
       {/* Soft gradient mask backdrop:
           Only applied/visible when scrolling starts (isScrolled).
           Extends below the header with a vertical mask gradient so both blur and background
@@ -101,7 +107,7 @@ export function SiteHeader({
         }`}
       />
 
-      <div className="relative z-10 w-full px-6 sm:px-8 md:px-12 lg:px-14 flex items-center justify-between">
+      <div className="relative z-10 w-full px-6 sm:px-8 md:px-12 lg:px-14 flex items-center justify-between gap-3">
         <TransitionLink
           href="/"
           onClick={handleFlowerPress}
@@ -135,6 +141,11 @@ export function SiteHeader({
             <BrandFlower className="text-emblem size-10 sm:size-11 md:size-12" />
           </motion.span>
         </TransitionLink>
+
+        {centerSlot && (
+          <div className="flex items-center justify-center">{centerSlot}</div>
+        )}
+
         <div className="flex items-center gap-3">
           <ExploreSheet />
         </div>
