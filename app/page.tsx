@@ -174,11 +174,11 @@ export default function Home() {
               />
 
               <span
-                className={`font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none ${
+                className={`whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none ${
                   petalGame.isActive ? "hidden sm:inline" : ""
                 }`}
               >
-                · EDITION 2026 · STOCKHOLM
+                <span className="hidden sm:inline">· </span>EDITION 2026 · STOCKHOLM
               </span>
             </div>
           </div>

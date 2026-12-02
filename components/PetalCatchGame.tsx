@@ -337,7 +337,7 @@ export function PetalCatchControl({
           playTactileClick();
           onStart();
         }}
-        className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-600/80 dark:text-[#8AD0BE]/80 hover:text-primary dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
+        className="hidden sm:inline-flex whitespace-nowrap font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-600/80 dark:text-[#8AD0BE]/80 hover:text-primary dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
       >
         Catch petals
       </button>
@@ -345,7 +345,7 @@ export function PetalCatchControl({
   }
 
   return (
-    <div className="inline-flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-700 dark:text-[#A8E3D2]">
+    <div className="inline-flex items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-700 dark:text-[#A8E3D2]">
       <span className="tabular-nums">
         {paddedScore} / {target}
         {completed ? " · In bloom" : ""}
