@@ -388,15 +388,18 @@ export function PetalCatchOverlay({
                 <BrandFlower className="size-10 text-emblem" />
               </motion.div>
 
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <h2 className="font-cooper text-2xl font-normal tracking-tight text-foreground">
-                  In full bloom.
+                  Care is visible.
                 </h2>
                 <p className="font-mono text-xs text-muted-foreground tabular-nums">
-                  {target} petals caught
+                  {target} caught
                   {elapsedSeconds !== null && elapsedSeconds !== undefined
                     ? ` · ${elapsedSeconds.toFixed(1)}s`
                     : ""}
+                </p>
+                <p className="text-xs text-muted-foreground leading-relaxed pt-1">
+                  How you do the small things is how you do everything.
                 </p>
               </div>
 
@@ -457,7 +460,7 @@ export function PetalCatchControl({
         }}
         className="inline-flex items-center whitespace-nowrap font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-700 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
       >
-        Bloom
+        Notice
       </button>
     );
   }
