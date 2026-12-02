@@ -30,7 +30,7 @@ const SELECTED_WORK: HighlightProject[] = [
     context: "Aditro · 2017–2021 · Designer & Interim PM",
     summary:
       "Built mobile HR self-service apps for employees and managers from scratch in a small UX team of five. Ran stakeholder interviews, workshops, and iterative Adobe XD user testing across Sweden, taking the product from internal beta and pilot customers to full release.",
-    outcome: "Adopted by 80,000+ users across Nordic organizations before Aditro was acquired by SD Worx.",
+    outcome: "Used by organizations across the Nordics, helping improve HR services for Aditro's 500,000 users before its acquisition by SD Worx.",
   },
   {
     title: "Mediatek, Libero Kundklubb & Vera & John",

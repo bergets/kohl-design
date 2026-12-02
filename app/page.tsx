@@ -334,7 +334,7 @@ export default function Home() {
                   >
                     SD Worx
                   </a>
-                  ) designing mobile HR apps for 80,000+ people, and worked at agencies on products for MediaTek, Libero, Vera &amp; John, and Nordnet.
+                  ) working to improve mobile HR services for its 500,000 users, and worked at agencies on products for MediaTek, Libero, Vera &amp; John, and Nordnet.
                 </p>
 
                 <p>
