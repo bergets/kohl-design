@@ -1,9 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { BrandFlower } from "@/components/BrandFlower";
-import { Button } from "@/components/ui/button";
 import { playPetalChime, playTactileBloom, playTactileClick } from "@/lib/tactile-sound";
 
 const TARGET_PETALS = 12;
@@ -138,19 +135,11 @@ export function usePetalCatchGame() {
 export function PetalCatchOverlay({
   isActive,
   completed,
-  target = TARGET_PETALS,
-  elapsedSeconds,
   onCatch,
-  onRestart,
-  onStop,
 }: {
   isActive: boolean;
   completed: boolean;
-  target?: number;
-  elapsedSeconds?: number | null;
   onCatch: () => void;
-  onRestart?: () => void;
-  onStop?: () => void;
 }) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [petals, setPetals] = React.useState<Petal[]>([]);
@@ -159,7 +148,6 @@ export function PetalCatchOverlay({
   const pointerRef = React.useRef<{ x: number; y: number } | null>(null);
   const completedRef = React.useRef(completed);
   completedRef.current = completed;
-  const shouldReduceMotion = useReducedMotion();
 
   // Initialize / reset petals when game starts or restarts
   React.useEffect(() => {
@@ -308,12 +296,12 @@ export function PetalCatchOverlay({
   return (
     <div
       ref={containerRef}
+      aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
     >
       {petals.map((petal) => (
         <svg
           key={petal.id}
-          aria-hidden="true"
           viewBox="0 0 28 36"
           style={{
             left: `${petal.x * 100}%`,
@@ -343,92 +331,10 @@ export function PetalCatchOverlay({
       {bursts.map((burst) => (
         <span
           key={burst.id}
-          aria-hidden="true"
           style={{ left: burst.x, top: burst.y }}
           className="absolute -translate-x-1/2 -translate-y-1/2 size-12 rounded-full border border-emblem/60 animate-ping"
         />
       ))}
-
-      {/* Clear, editorial completion card when all petals are caught */}
-      <AnimatePresence>
-        {completed && (
-          <div className="absolute inset-0 flex items-center justify-center p-6 pointer-events-none">
-            <motion.div
-              role="status"
-              aria-live="polite"
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.94, y: 12 }
-              }
-              animate={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 1, scale: 1, y: 0 }
-              }
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.96, y: 8 }
-              }
-              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto w-full max-w-xs rounded-2xl bg-background/80 dark:bg-card/80 backdrop-blur-md border border-border/60 shadow-lg p-6 text-center space-y-4"
-            >
-              <motion.div
-                initial={shouldReduceMotion ? undefined : { rotate: -45, scale: 0.8 }}
-                animate={shouldReduceMotion ? undefined : { rotate: 0, scale: 1 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 360,
-                  damping: 22,
-                  delay: 0.08,
-                }}
-                className="inline-flex items-center justify-center"
-              >
-                <BrandFlower className="size-10 text-emblem" />
-              </motion.div>
-
-              <div className="space-y-1.5">
-                <h2 className="font-cooper text-2xl font-normal tracking-tight text-foreground">
-                  Care is visible.
-                </h2>
-                <p className="font-mono text-xs text-muted-foreground tabular-nums">
-                  {target} caught
-                  {elapsedSeconds !== null && elapsedSeconds !== undefined
-                    ? ` · ${elapsedSeconds.toFixed(1)}s`
-                    : ""}
-                </p>
-                <p className="text-xs text-muted-foreground leading-relaxed pt-1">
-                  How you do the small things is how you do everything.
-                </p>
-              </div>
-
-              <div className="flex items-center justify-center gap-2.5 pt-1">
-                {onRestart && (
-                  <Button
-                    type="button"
-                    size="default"
-                    variant="default"
-                    onClick={onRestart}
-                  >
-                    Play again
-                  </Button>
-                )}
-                {onStop && (
-                  <Button
-                    type="button"
-                    size="default"
-                    variant="outline"
-                    onClick={onStop}
-                  >
-                    Done
-                  </Button>
-                )}
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

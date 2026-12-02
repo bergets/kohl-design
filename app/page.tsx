@@ -2,11 +2,12 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cooper } from "./fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import BackgroundShader from "@/components/BackgroundShader";
 import { BrandFlower } from "@/components/BrandFlower";
+import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
@@ -111,50 +112,127 @@ export default function Home() {
         <PetalCatchOverlay
           isActive={petalGame.isActive}
           completed={petalGame.completed}
-          target={petalGame.target}
-          elapsedSeconds={petalGame.elapsedSeconds}
           onCatch={petalGame.handleCatch}
-          onRestart={petalGame.start}
-          onStop={petalGame.stop}
         />
 
         <section className="min-h-dvh pt-20 sm:pt-24 w-full flex flex-col justify-between px-6 sm:px-8 md:px-12 lg:px-14 pb-12 sm:pb-16 relative">
           {/* Hero Headline & CTA */}
-          <div className="my-auto py-12 sm:py-20 w-full relative z-10 max-w-5xl mx-auto space-y-6 sm:space-y-8">
-            <h1
-              className={`${cooper.className} text-5xl sm:text-7xl md:text-8xl lg:text-[100px] xl:text-[116px] leading-[0.95] font-normal tracking-tight text-pine-900 dark:text-white transition-colors duration-300 max-w-5xl`}
-            >
-              <SpeakText
-                text="Exceed expectations."
-                emphasis={["expectations"]}
-                delay={0.1}
-              />
-            </h1>
-
-            <div className="space-y-2 max-w-2xl">
-              <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
-                <SpeakText text="It’s great business." delay={0.55} />{" "}
-                <motion.a
-                  href="https://linkedin.com/in/henrikkohl"
-                  target="_blank"
-                  rel="noopener noreferrer"
+          <div className="my-auto py-12 sm:py-20 w-full relative z-10 max-w-5xl mx-auto">
+            <AnimatePresence mode="wait" initial={false}>
+              {petalGame.completed ? (
+                <motion.div
+                  key="hero-completed"
+                  role="status"
+                  aria-live="polite"
                   initial={
                     shouldReduceMotion
-                      ? false
-                      : { y: 12, opacity: 0, filter: "blur(4px)" }
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 12, filter: "blur(4px)" }
                   }
-                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                  transition={{
-                    duration: 0.45,
-                    delay: shouldReduceMotion ? 0 : 0.92,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="underline underline-offset-6 font-semibold text-pine-950 dark:text-white hover:text-primary dark:hover:text-[#8AD0BE] transition-colors inline-block"
+                  animate={
+                    shouldReduceMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, y: 0, filter: "blur(0px)" }
+                  }
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -8, filter: "blur(4px)" }
+                  }
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-6 sm:space-y-8"
                 >
-                  Say hi on LinkedIn ↗
-                </motion.a>
-              </p>
-            </div>
+                  <h1
+                    className={`${cooper.className} text-5xl sm:text-7xl md:text-8xl lg:text-[100px] xl:text-[116px] leading-[0.95] font-normal tracking-tight text-pine-900 dark:text-white max-w-5xl`}
+                  >
+                    Care is visible.
+                  </h1>
+
+                  <div className="space-y-5 max-w-2xl">
+                    <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
+                      How you do the small things is how you do everything.
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-4">
+                      <Button
+                        type="button"
+                        size="default"
+                        variant="default"
+                        onClick={petalGame.start}
+                      >
+                        Play again
+                      </Button>
+                      <Button
+                        type="button"
+                        size="default"
+                        variant="outline"
+                        onClick={petalGame.stop}
+                      >
+                        Done
+                      </Button>
+                      <span className="font-mono text-xs text-pine-700/80 dark:text-[#8AD0BE]/80 tabular-nums">
+                        {petalGame.target} caught
+                        {petalGame.elapsedSeconds !== null
+                          ? ` · ${petalGame.elapsedSeconds.toFixed(1)}s`
+                          : ""}
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="hero-default"
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: 8 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -8, filter: "blur(4px)" }
+                  }
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-6 sm:space-y-8"
+                >
+                  <h1
+                    className={`${cooper.className} text-5xl sm:text-7xl md:text-8xl lg:text-[100px] xl:text-[116px] leading-[0.95] font-normal tracking-tight text-pine-900 dark:text-white transition-colors duration-300 max-w-5xl`}
+                  >
+                    <SpeakText
+                      text="Exceed expectations."
+                      emphasis={["expectations"]}
+                      delay={0.1}
+                    />
+                  </h1>
+
+                  <div className="space-y-2 max-w-2xl">
+                    <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
+                      <SpeakText text="It’s great business." delay={0.55} />{" "}
+                      <motion.a
+                        href="https://linkedin.com/in/henrikkohl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        initial={
+                          shouldReduceMotion
+                            ? false
+                            : { y: 12, opacity: 0, filter: "blur(4px)" }
+                        }
+                        animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                        transition={{
+                          duration: 0.45,
+                          delay: shouldReduceMotion ? 0 : 0.92,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="underline underline-offset-6 font-semibold text-pine-950 dark:text-white hover:text-primary dark:hover:text-[#8AD0BE] transition-colors inline-block"
+                      >
+                        Say hi on LinkedIn ↗
+                      </motion.a>
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Bottom Bar: Explore Cue & Edition */}
