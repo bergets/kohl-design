@@ -179,9 +179,11 @@ export default function Home() {
                         Done
                       </Button>
                       <span className="font-mono text-xs text-pine-700/80 dark:text-[#8AD0BE]/80 tabular-nums">
-                        {petalGame.target} caught
-                        {petalGame.elapsedSeconds !== null
-                          ? ` · ${petalGame.elapsedSeconds.toFixed(1)}s`
+                        {petalGame.score} caught
+                        {petalGame.bestScore !== null
+                          ? petalGame.isNewBest
+                            ? " · New best"
+                            : ` · Best ${petalGame.bestScore}`
                           : ""}
                       </span>
                     </div>
@@ -245,6 +247,16 @@ export default function Home() {
 
           {/* Bottom Bar: Explore Cue & Edition */}
           <div className="w-full relative z-10 flex items-center justify-between gap-4 pt-6 border-t border-border/40 dark:border-pine-400/20">
+            {petalGame.isActive && !petalGame.completed && (
+              <div
+                aria-hidden="true"
+                style={{
+                  width: `${(petalGame.timeLeft / petalGame.duration) * 100}%`,
+                }}
+                className="pointer-events-none absolute top-0 left-0 h-[1.5px] bg-primary/70 dark:bg-[#8AD0BE]/80 transition-[width] duration-75 ease-linear"
+              />
+            )}
+
             <a
               href="#intro"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-pine-700 dark:text-[#6FB4A3] hover:text-primary dark:hover:text-white transition-colors"
@@ -257,7 +269,7 @@ export default function Home() {
               <PetalCatchControl
                 isActive={petalGame.isActive}
                 score={petalGame.score}
-                target={petalGame.target}
+                timeLeft={petalGame.timeLeft}
                 completed={petalGame.completed}
                 onStart={petalGame.start}
                 onStop={petalGame.stop}

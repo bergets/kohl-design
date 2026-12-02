@@ -3,9 +3,11 @@
 import * as React from "react";
 import { playPetalChime, playTactileBloom, playTactileClick } from "@/lib/tactile-sound";
 
-const TARGET_PETALS = 12;
-const ACTIVE_PETAL_COUNT = 6;
+const GAME_DURATION_SECONDS = 15;
+const ACTIVE_PETAL_COUNT = 7;
 const CATCH_RADIUS_PX = 48;
+const COMBO_WINDOW_MS = 1200;
+const BEST_SCORE_STORAGE_KEY = "kohl-notice-best-score";
 
 interface Petal {
   id: number;
@@ -20,68 +22,104 @@ interface Petal {
   vRot: number;
   scale: number;
   tone: "pine" | "crimson";
+  points: number;
 }
 
 interface Burst {
   id: number;
   x: number;
   y: number;
+  points: number;
   createdAt: number;
 }
 
 function createPetal(id: number, spawnAtTop = true): Petal {
+  const isCrimson = Math.random() < 0.24;
   return {
     id,
     x: 0.08 + Math.random() * 0.84,
     y: spawnAtTop ? -0.06 - Math.random() * 0.12 : 0.08 + Math.random() * 0.55,
-    vx: (Math.random() - 0.5) * 0.015,
-    vy: 0.055 + Math.random() * 0.045,
-    swayAmp: 0.025 + Math.random() * 0.03,
-    swayFreq: 0.9 + Math.random() * 0.9,
+    vx: (Math.random() - 0.5) * (isCrimson ? 0.025 : 0.015),
+    vy: isCrimson ? 0.095 + Math.random() * 0.055 : 0.06 + Math.random() * 0.045,
+    swayAmp: isCrimson ? 0.05 + Math.random() * 0.035 : 0.025 + Math.random() * 0.03,
+    swayFreq: isCrimson ? 1.4 + Math.random() * 0.8 : 0.9 + Math.random() * 0.8,
     phase: Math.random() * Math.PI * 2,
     rotation: Math.random() * 360,
-    vRot: (Math.random() - 0.5) * 48,
-    scale: 0.85 + Math.random() * 0.45,
-    tone: Math.random() > 0.32 ? "pine" : "crimson",
+    vRot: (Math.random() - 0.5) * (isCrimson ? 75 : 48),
+    scale: isCrimson ? 0.95 + Math.random() * 0.35 : 0.85 + Math.random() * 0.4,
+    tone: isCrimson ? "crimson" : "pine",
+    points: isCrimson ? 2 : 1,
   };
 }
 
 export function usePetalCatchGame() {
   const [isActive, setIsActive] = React.useState(false);
   const [score, setScore] = React.useState(0);
+  const [bestScore, setBestScore] = React.useState<number | null>(null);
+  const [isNewBest, setIsNewBest] = React.useState(false);
   const [completed, setCompleted] = React.useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = React.useState<number | null>(null);
-  const startedAtRef = React.useRef<number | null>(null);
+  const [timeLeft, setTimeLeft] = React.useState(GAME_DURATION_SECONDS);
+
+  const scoreRef = React.useRef(0);
+  const comboStepRef = React.useRef(0);
+  const lastCatchAtRef = React.useRef(0);
+
+  // Load personal best from localStorage
+  React.useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(BEST_SCORE_STORAGE_KEY);
+      if (saved) {
+        const parsed = Number.parseInt(saved, 10);
+        if (Number.isFinite(parsed) && parsed > 0) {
+          setBestScore(parsed);
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   const start = React.useCallback(() => {
-    startedAtRef.current = performance.now();
-    setElapsedSeconds(null);
+    scoreRef.current = 0;
+    comboStepRef.current = 0;
+    lastCatchAtRef.current = 0;
     setScore(0);
+    setIsNewBest(false);
+    setTimeLeft(GAME_DURATION_SECONDS);
     setCompleted(false);
     setIsActive(true);
   }, []);
 
   const stop = React.useCallback(() => {
-    startedAtRef.current = null;
-    setElapsedSeconds(null);
+    scoreRef.current = 0;
+    comboStepRef.current = 0;
+    lastCatchAtRef.current = 0;
     setIsActive(false);
     setCompleted(false);
+    setIsNewBest(false);
     setScore(0);
+    setTimeLeft(GAME_DURATION_SECONDS);
   }, []);
 
   const toggle = React.useCallback(() => {
     setIsActive((prev) => {
       if (!prev) {
-        startedAtRef.current = performance.now();
-        setElapsedSeconds(null);
+        scoreRef.current = 0;
+        comboStepRef.current = 0;
+        lastCatchAtRef.current = 0;
         setScore(0);
+        setIsNewBest(false);
+        setTimeLeft(GAME_DURATION_SECONDS);
         setCompleted(false);
         return true;
       }
-      startedAtRef.current = null;
-      setElapsedSeconds(null);
+      scoreRef.current = 0;
+      comboStepRef.current = 0;
+      lastCatchAtRef.current = 0;
       setCompleted(false);
+      setIsNewBest(false);
       setScore(0);
+      setTimeLeft(GAME_DURATION_SECONDS);
       return false;
     });
   }, []);
@@ -103,29 +141,72 @@ export function usePetalCatchGame() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isActive, stop]);
 
-  const handleCatch = React.useCallback(() => {
-    setScore((prev) => {
-      if (prev >= TARGET_PETALS) return prev;
-      const next = prev + 1;
-      if (next >= TARGET_PETALS) {
+  // 15-second countdown timer while active and not yet completed
+  React.useEffect(() => {
+    if (!isActive || completed) return;
+
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const tickTimer = (now: number) => {
+      const elapsed = (now - startTime) / 1000;
+      const remaining = Math.max(0, GAME_DURATION_SECONDS - elapsed);
+      setTimeLeft(remaining);
+
+      if (remaining <= 0) {
+        const finalScore = scoreRef.current;
         setCompleted(true);
-        if (startedAtRef.current !== null) {
-          setElapsedSeconds((performance.now() - startedAtRef.current) / 1000);
-        }
         playTactileBloom();
-      } else {
-        playPetalChime(prev);
+
+        setBestScore((prevBest) => {
+          const updated = prevBest === null ? finalScore : Math.max(prevBest, finalScore);
+          if (finalScore > 0 && (prevBest === null || finalScore > prevBest)) {
+            setIsNewBest(true);
+          }
+          try {
+            if (updated > 0) {
+              window.localStorage.setItem(BEST_SCORE_STORAGE_KEY, String(updated));
+            }
+          } catch {
+            // Ignore storage errors
+          }
+          return updated > 0 ? updated : prevBest;
+        });
+        return;
       }
-      return next;
-    });
+
+      rafId = requestAnimationFrame(tickTimer);
+    };
+
+    rafId = requestAnimationFrame(tickTimer);
+    return () => cancelAnimationFrame(rafId);
+  }, [isActive, completed]);
+
+  const handleCatch = React.useCallback((points: number) => {
+    const now = performance.now();
+    if (now - lastCatchAtRef.current <= COMBO_WINDOW_MS) {
+      comboStepRef.current += 1;
+    } else {
+      comboStepRef.current = 0;
+    }
+    lastCatchAtRef.current = now;
+
+    // Crimson bonus petals jump a step up the scale
+    const chimeStep = comboStepRef.current + (points > 1 ? 2 : 0);
+    playPetalChime(chimeStep);
+
+    scoreRef.current += points;
+    setScore(scoreRef.current);
   }, []);
 
   return {
     isActive,
     score,
-    target: TARGET_PETALS,
+    bestScore,
+    isNewBest,
+    timeLeft,
+    duration: GAME_DURATION_SECONDS,
     completed,
-    elapsedSeconds,
     start,
     stop,
     handleCatch,
@@ -139,7 +220,7 @@ export function PetalCatchOverlay({
 }: {
   isActive: boolean;
   completed: boolean;
-  onCatch: () => void;
+  onCatch: (points: number) => void;
 }) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [petals, setPetals] = React.useState<Petal[]>([]);
@@ -224,7 +305,7 @@ export function PetalCatchOverlay({
 
       setPetals((prev) => {
         const next: Petal[] = [];
-        let caughtInFrame = 0;
+        const caughtPoints: number[] = [];
         const newBursts: Burst[] = [];
 
         for (const p of prev) {
@@ -240,11 +321,12 @@ export function PetalCatchOverlay({
             const py = ny * height;
             const dist = Math.hypot(px - ptr.x, py - ptr.y);
             if (dist <= CATCH_RADIUS_PX) {
-              caughtInFrame++;
+              caughtPoints.push(p.points);
               newBursts.push({
                 id: nextIdRef.current++,
                 x: px,
                 y: py,
+                points: p.points,
                 createdAt: now,
               });
               if (!completedRef.current) {
@@ -273,10 +355,10 @@ export function PetalCatchOverlay({
           setBursts((b) => [...b.filter((item) => now - item.createdAt < 500), ...newBursts]);
         }
 
-        if (caughtInFrame > 0) {
+        if (caughtPoints.length > 0) {
           queueMicrotask(() => {
-            for (let i = 0; i < caughtInFrame; i++) {
-              onCatch();
+            for (const pts of caughtPoints) {
+              onCatch(pts);
             }
           });
         }
@@ -311,7 +393,7 @@ export function PetalCatchOverlay({
           className={`absolute w-6 h-8 drop-shadow-xs will-change-transform ${
             petal.tone === "pine"
               ? "text-pine-600/80 dark:text-[#8AD0BE]/85"
-              : "text-crimson-400/80 dark:text-[#FCD3D6]/85"
+              : "text-crimson-500/85 dark:text-[#FCD3D6]/90"
           }`}
           fill="currentColor"
         >
@@ -332,7 +414,11 @@ export function PetalCatchOverlay({
         <span
           key={burst.id}
           style={{ left: burst.x, top: burst.y }}
-          className="absolute -translate-x-1/2 -translate-y-1/2 size-12 rounded-full border border-emblem/60 animate-ping"
+          className={`absolute -translate-x-1/2 -translate-y-1/2 size-12 rounded-full border animate-ping ${
+            burst.points > 1
+              ? "border-crimson-400/80 dark:border-[#FCD3D6]/80"
+              : "border-emblem/60"
+          }`}
         />
       ))}
     </div>
@@ -342,19 +428,20 @@ export function PetalCatchOverlay({
 export function PetalCatchControl({
   isActive,
   score,
-  target,
+  timeLeft,
   completed,
   onStart,
   onStop,
 }: {
   isActive: boolean;
   score: number;
-  target: number;
+  timeLeft: number;
   completed: boolean;
   onStart: () => void;
   onStop: () => void;
 }) {
-  const paddedScore = String(Math.min(score, target)).padStart(2, "0");
+  const paddedScore = String(score).padStart(2, "0");
+  const secondsLeft = Math.ceil(timeLeft);
 
   if (!isActive) {
     return (
@@ -374,7 +461,8 @@ export function PetalCatchControl({
   return (
     <div className="inline-flex items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-700 dark:text-[#A8E3D2]">
       <span className="tabular-nums">
-        {paddedScore} / {target}
+        {paddedScore}
+        {!completed ? ` · ${secondsLeft}s` : ""}
       </span>
       {completed && (
         <button
