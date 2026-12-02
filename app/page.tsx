@@ -177,12 +177,8 @@ export default function Home() {
                 onStop={petalGame.stop}
               />
 
-              <span
-                className={`whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none ${
-                  petalGame.isActive ? "hidden sm:inline" : ""
-                }`}
-              >
-                <span className="hidden sm:inline">· </span>EDITION 2026 · STOCKHOLM
+              <span className="hidden sm:inline whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none">
+                · EDITION 2026 · STOCKHOLM
               </span>
             </div>
           </div>
