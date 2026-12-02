@@ -150,7 +150,7 @@ export default function Home() {
 
                   <div className="space-y-5 max-w-2xl">
                     <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
-                      People feel the care you put into a product.{" "}
+                      Care builds trust.{" "}
                       <a
                         href="https://linkedin.com/in/henrikkohl"
                         target="_blank"
