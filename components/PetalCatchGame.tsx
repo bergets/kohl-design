@@ -1,6 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { BrandFlower } from "@/components/BrandFlower";
+import { Button } from "@/components/ui/button";
 import { playPetalChime, playTactileBloom, playTactileClick } from "@/lib/tactile-sound";
 
 const TARGET_PETALS = 12;
@@ -50,14 +53,20 @@ export function usePetalCatchGame() {
   const [isActive, setIsActive] = React.useState(false);
   const [score, setScore] = React.useState(0);
   const [completed, setCompleted] = React.useState(false);
+  const [elapsedSeconds, setElapsedSeconds] = React.useState<number | null>(null);
+  const startedAtRef = React.useRef<number | null>(null);
 
   const start = React.useCallback(() => {
+    startedAtRef.current = performance.now();
+    setElapsedSeconds(null);
     setScore(0);
     setCompleted(false);
     setIsActive(true);
   }, []);
 
   const stop = React.useCallback(() => {
+    startedAtRef.current = null;
+    setElapsedSeconds(null);
     setIsActive(false);
     setCompleted(false);
     setScore(0);
@@ -66,10 +75,14 @@ export function usePetalCatchGame() {
   const toggle = React.useCallback(() => {
     setIsActive((prev) => {
       if (!prev) {
+        startedAtRef.current = performance.now();
+        setElapsedSeconds(null);
         setScore(0);
         setCompleted(false);
         return true;
       }
+      startedAtRef.current = null;
+      setElapsedSeconds(null);
       setCompleted(false);
       setScore(0);
       return false;
@@ -82,11 +95,26 @@ export function usePetalCatchGame() {
     return () => window.removeEventListener("kohl:petal-catch-toggle", handler);
   }, [toggle]);
 
+  React.useEffect(() => {
+    if (!isActive) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        stop();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isActive, stop]);
+
   const handleCatch = React.useCallback(() => {
     setScore((prev) => {
+      if (prev >= TARGET_PETALS) return prev;
       const next = prev + 1;
       if (next >= TARGET_PETALS) {
         setCompleted(true);
+        if (startedAtRef.current !== null) {
+          setElapsedSeconds((performance.now() - startedAtRef.current) / 1000);
+        }
         playTactileBloom();
       } else {
         playPetalChime(prev);
@@ -100,6 +128,7 @@ export function usePetalCatchGame() {
     score,
     target: TARGET_PETALS,
     completed,
+    elapsedSeconds,
     start,
     stop,
     handleCatch,
@@ -109,11 +138,19 @@ export function usePetalCatchGame() {
 export function PetalCatchOverlay({
   isActive,
   completed,
+  target = TARGET_PETALS,
+  elapsedSeconds,
   onCatch,
+  onRestart,
+  onStop,
 }: {
   isActive: boolean;
   completed: boolean;
+  target?: number;
+  elapsedSeconds?: number | null;
   onCatch: () => void;
+  onRestart?: () => void;
+  onStop?: () => void;
 }) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [petals, setPetals] = React.useState<Petal[]>([]);
@@ -122,8 +159,9 @@ export function PetalCatchOverlay({
   const pointerRef = React.useRef<{ x: number; y: number } | null>(null);
   const completedRef = React.useRef(completed);
   completedRef.current = completed;
+  const shouldReduceMotion = useReducedMotion();
 
-  // Initialize / reset petals when game starts or stops
+  // Initialize / reset petals when game starts or restarts
   React.useEffect(() => {
     if (!isActive) {
       setPetals([]);
@@ -132,16 +170,18 @@ export function PetalCatchOverlay({
       return;
     }
 
-    const initial: Petal[] = [];
-    for (let i = 0; i < ACTIVE_PETAL_COUNT; i++) {
-      initial.push(createPetal(nextIdRef.current++, false));
+    if (!completed) {
+      const initial: Petal[] = [];
+      for (let i = 0; i < ACTIVE_PETAL_COUNT; i++) {
+        initial.push(createPetal(nextIdRef.current++, false));
+      }
+      setPetals(initial);
     }
-    setPetals(initial);
-  }, [isActive]);
+  }, [isActive, completed]);
 
   // Track pointer across window without blocking underlying links/scroll
   React.useEffect(() => {
-    if (!isActive) return;
+    if (!isActive || completed) return;
 
     const updatePointer = (clientX: number, clientY: number) => {
       const rect = containerRef.current?.getBoundingClientRect();
@@ -176,7 +216,7 @@ export function PetalCatchOverlay({
       window.removeEventListener("pointerdown", onDown);
       document.removeEventListener("mouseleave", onLeave);
     };
-  }, [isActive]);
+  }, [isActive, completed]);
 
   // 60fps animation & catch loop
   React.useEffect(() => {
@@ -246,7 +286,6 @@ export function PetalCatchOverlay({
         }
 
         if (caughtInFrame > 0) {
-          // Defer score callback outside state updater
           queueMicrotask(() => {
             for (let i = 0; i < caughtInFrame; i++) {
               onCatch();
@@ -269,12 +308,12 @@ export function PetalCatchOverlay({
   return (
     <div
       ref={containerRef}
-      aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
     >
       {petals.map((petal) => (
         <svg
           key={petal.id}
+          aria-hidden="true"
           viewBox="0 0 28 36"
           style={{
             left: `${petal.x * 100}%`,
@@ -304,10 +343,89 @@ export function PetalCatchOverlay({
       {bursts.map((burst) => (
         <span
           key={burst.id}
+          aria-hidden="true"
           style={{ left: burst.x, top: burst.y }}
           className="absolute -translate-x-1/2 -translate-y-1/2 size-12 rounded-full border border-emblem/60 animate-ping"
         />
       ))}
+
+      {/* Clear, editorial completion card when all petals are caught */}
+      <AnimatePresence>
+        {completed && (
+          <div className="absolute inset-0 flex items-center justify-center p-6 pointer-events-none">
+            <motion.div
+              role="status"
+              aria-live="polite"
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.94, y: 12 }
+              }
+              animate={
+                shouldReduceMotion
+                  ? { opacity: 1 }
+                  : { opacity: 1, scale: 1, y: 0 }
+              }
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 8 }
+              }
+              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto w-full max-w-xs rounded-2xl bg-background/80 dark:bg-card/80 backdrop-blur-md border border-border/60 shadow-lg p-6 text-center space-y-4"
+            >
+              <motion.div
+                initial={shouldReduceMotion ? undefined : { rotate: -45, scale: 0.8 }}
+                animate={shouldReduceMotion ? undefined : { rotate: 0, scale: 1 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 360,
+                  damping: 22,
+                  delay: 0.08,
+                }}
+                className="inline-flex items-center justify-center"
+              >
+                <BrandFlower className="size-10 text-emblem" />
+              </motion.div>
+
+              <div className="space-y-1">
+                <h2 className="font-cooper text-2xl font-normal tracking-tight text-foreground">
+                  In full bloom.
+                </h2>
+                <p className="font-mono text-xs text-muted-foreground tabular-nums">
+                  {target} petals caught
+                  {elapsedSeconds !== null && elapsedSeconds !== undefined
+                    ? ` · ${elapsedSeconds.toFixed(1)}s`
+                    : ""}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-center gap-2.5 pt-1">
+                {onRestart && (
+                  <Button
+                    type="button"
+                    size="default"
+                    variant="default"
+                    onClick={onRestart}
+                  >
+                    Play again
+                  </Button>
+                )}
+                {onStop && (
+                  <Button
+                    type="button"
+                    size="default"
+                    variant="outline"
+                    onClick={onStop}
+                  >
+                    Done
+                  </Button>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

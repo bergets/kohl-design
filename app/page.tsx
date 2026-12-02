@@ -111,7 +111,11 @@ export default function Home() {
         <PetalCatchOverlay
           isActive={petalGame.isActive}
           completed={petalGame.completed}
+          target={petalGame.target}
+          elapsedSeconds={petalGame.elapsedSeconds}
           onCatch={petalGame.handleCatch}
+          onRestart={petalGame.start}
+          onStop={petalGame.stop}
         />
 
         <section className="min-h-dvh pt-20 sm:pt-24 w-full flex flex-col justify-between px-6 sm:px-8 md:px-12 lg:px-14 pb-12 sm:pb-16 relative">
