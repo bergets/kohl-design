@@ -180,3 +180,33 @@ export function playTactileBloom(): void {
     osc.stop(start + 0.48);
   });
 }
+
+/**
+ * Soft ascending D-major pentatonic chime for Petal Catch.
+ */
+export function playPetalChime(step: number): void {
+  triggerHaptic(8);
+  if (!isTactileSoundEnabled()) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  // D5, E5, F#5, A5, B5, D6, E6, F#6
+  const scale = [587.33, 659.25, 739.99, 880.0, 987.77, 1174.66, 1318.51, 1479.98];
+  const freq = scale[step % scale.length];
+  const now = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, now);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(0.14, now + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.38);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + 0.4);
+}

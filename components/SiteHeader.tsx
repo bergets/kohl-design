@@ -10,6 +10,8 @@ import { playTactileClick } from "@/lib/tactile-sound";
 
 let flowerTurnIndex = 0;
 let lastFlowerPressAt = 0;
+let homeTapStreak = 0;
+let lastHomeTapAt = 0;
 
 export function SiteHeader({
   className = "",
@@ -62,6 +64,15 @@ export function SiteHeader({
       lastFlowerPressAt = 0;
       setRotation(flowerTurnIndex * 45);
       setPulseKey((k) => k + 1);
+
+      const now = Date.now();
+      homeTapStreak = now - lastHomeTapAt < 1800 ? homeTapStreak + 1 : 1;
+      lastHomeTapAt = now;
+      if (homeTapStreak >= 3) {
+        homeTapStreak = 0;
+        window.dispatchEvent(new CustomEvent("kohl:petal-catch-toggle"));
+      }
+
       if (window.scrollY > 24) {
         window.scrollTo({
           top: 0,
@@ -70,6 +81,7 @@ export function SiteHeader({
       }
     } else {
       lastFlowerPressAt = Date.now();
+      homeTapStreak = 0;
     }
   };
 

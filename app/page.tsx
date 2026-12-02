@@ -14,6 +14,11 @@ import {
   StockholmHorizon,
 } from "@/components/HomePersonalTouches";
 import { SpeakText } from "@/components/SpeakText";
+import {
+  usePetalCatchGame,
+  PetalCatchOverlay,
+  PetalCatchControl,
+} from "@/components/PetalCatchGame";
 import { TransitionLink } from "@/components/TransitionLink";
 import { ArrowUpRight } from "lucide-react";
 
@@ -88,6 +93,7 @@ const HOME_NOTES: HomeNoteItem[] = [
 export default function Home() {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const petalGame = usePetalCatchGame();
 
   return (
     <div ref={containerRef} className="relative z-10 w-full min-h-dvh flex flex-col">
@@ -102,6 +108,11 @@ export default function Home() {
       */}
       <div className="relative overflow-hidden">
         <BackgroundShader />
+        <PetalCatchOverlay
+          isActive={petalGame.isActive}
+          completed={petalGame.completed}
+          onCatch={petalGame.handleCatch}
+        />
 
         <section className="min-h-dvh pt-20 sm:pt-24 w-full flex flex-col justify-between px-6 sm:px-8 md:px-12 lg:px-14 pb-12 sm:pb-16 relative">
           {/* Hero Headline & CTA */}
@@ -143,7 +154,7 @@ export default function Home() {
           </div>
 
           {/* Bottom Bar: Explore Cue & Edition */}
-          <div className="w-full relative z-10 flex items-center justify-between pt-6 border-t border-border/40 dark:border-pine-400/20">
+          <div className="w-full relative z-10 flex items-center justify-between gap-4 pt-6 border-t border-border/40 dark:border-pine-400/20">
             <a
               href="#intro"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-pine-700 dark:text-[#6FB4A3] hover:text-primary dark:hover:text-white transition-colors"
@@ -152,8 +163,23 @@ export default function Home() {
               <span className="text-base animate-bounce">↓</span>
             </a>
 
-            <div className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none">
-              EDITION 2026 · STOCKHOLM
+            <div className="flex items-center gap-4">
+              <PetalCatchControl
+                isActive={petalGame.isActive}
+                score={petalGame.score}
+                target={petalGame.target}
+                completed={petalGame.completed}
+                onStart={petalGame.start}
+                onStop={petalGame.stop}
+              />
+
+              <span
+                className={`font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none ${
+                  petalGame.isActive ? "hidden sm:inline" : ""
+                }`}
+              >
+                · EDITION 2026 · STOCKHOLM
+              </span>
             </div>
           </div>
         </section>
