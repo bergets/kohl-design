@@ -455,19 +455,17 @@ export function PetalCatchControl({
           playTactileClick();
           onStart();
         }}
-        className="group inline-flex items-center gap-2 whitespace-nowrap h-8 px-3 rounded-full border border-pine-800/15 dark:border-pine-400/25 bg-white/45 dark:bg-black/25 hover:bg-white/75 dark:hover:bg-black/45 backdrop-blur-xs text-xs font-medium text-pine-800 dark:text-[#A8E3D2] hover:text-primary dark:hover:text-white transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex items-center whitespace-nowrap font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-700 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
       >
-        <BrandFlower className="size-3.5 text-emblem transition-transform duration-300 group-hover:rotate-45" />
-        <span>Catch petals</span>
+        Bloom
       </button>
     );
   }
 
   return (
-    <div className="inline-flex items-center gap-2.5 whitespace-nowrap h-8 px-3 rounded-full border border-pine-800/20 dark:border-pine-400/35 bg-white/60 dark:bg-black/35 backdrop-blur-xs font-mono text-xs font-medium text-pine-800 dark:text-[#A8E3D2]">
-      <BrandFlower className="size-3.5 text-emblem shrink-0" />
+    <div className="inline-flex items-center gap-3 whitespace-nowrap font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-700 dark:text-[#A8E3D2]">
       <span className="tabular-nums">
-        {paddedScore}/{target}
+        {paddedScore} / {target}
       </span>
       {completed && (
         <button
@@ -476,19 +474,18 @@ export function PetalCatchControl({
             playTactileClick();
             onStart();
           }}
-          className="font-sans font-medium underline underline-offset-4 hover:text-primary dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
+          className="underline underline-offset-4 hover:text-primary dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
         >
           Again
         </button>
       )}
-      <span aria-hidden="true" className="text-border">·</span>
       <button
         type="button"
         onClick={() => {
           playTactileClick();
           onStop();
         }}
-        className="font-sans font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
+        className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
       >
         {completed ? "Done" : "Stop"}
       </button>
