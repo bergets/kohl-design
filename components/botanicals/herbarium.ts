@@ -79,6 +79,15 @@ export const ICON_PALETTES: IconPalette[] = [
     fgToken: "pine-100",
   },
   {
+    id: "charcoal-white",
+    name: "Charcoal & White",
+    tier: "brand",
+    bg: "#151E1D",
+    fg: "#FFFFFF",
+    bgToken: "neutral-800",
+    fgToken: "white",
+  },
+  {
     id: "deep-pine-ochre",
     name: "Deep Pine & Ochre",
     tier: "companion",
@@ -163,8 +172,8 @@ export const HERBARIUM: BotanicalSpecimen[] = [
     id: "quill-leaf",
     name: "Quill Leaf",
     latinName: "Pteridium aquilinum",
-    assignedTo: "Kohl Quotes",
-    defaultPaletteId: "crimson-blush",
+    assignedTo: "Kohlio",
+    defaultPaletteId: "charcoal-white",
     notes: "Editorial feather-leaf with a short quill nib bridging writing, reading, and botanical craft.",
     svg: (fg) => `
       <g stroke="${fg}" stroke-linecap="round" stroke-linejoin="round" fill="none">
