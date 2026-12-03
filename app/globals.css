@@ -81,6 +81,7 @@
   --color-neutral-600: hsla(168, 11%, 26%, 1);
   --color-neutral-700: hsla(170, 13%, 18%, 1);
   --color-neutral-800: hsla(173, 18%, 10%, 1);
+  --color-neutral-850: hsla(173, 16%, 5.5%, 1);
   --color-neutral-900: hsla(0, 0%, 0%, 1);
 
   --color-crimson-50: hsla(356, 89%, 96%, 1);
@@ -604,13 +605,13 @@
 [data-theme-variant="neutral"] .dark,
 .theme-neutral .dark {
   /* Surfaces in Neutral Dark Mode from original neutral scale */
-  --background: var(--color-neutral-800); /* hsla(173, 18%, 10%, 1) deep charcoal */
+  --background: var(--color-neutral-850); /* hsla(173, 16%, 5.5%, 1) deep obsidian charcoal */
   --foreground: var(--color-neutral-50); /* hsla(0, 0%, 95%, 1) crisp light text */
 
-  --card: var(--color-neutral-700); /* hsla(170, 13%, 18%, 1) */
+  --card: var(--color-neutral-800); /* hsla(173, 18%, 10%, 1) */
   --card-foreground: var(--color-neutral-50);
 
-  --popover: var(--color-neutral-700);
+  --popover: var(--color-neutral-800);
   --popover-foreground: var(--color-neutral-50);
 
   /* Primary CTA in Dark Mode: Crisp Light Neutral Button */
@@ -618,29 +619,29 @@
   --primary-foreground: var(--color-neutral-900);
   --primary-hover: #ffffff;
 
-  --secondary: var(--color-neutral-600); /* hsla(168, 11%, 26%, 1) */
+  --secondary: var(--color-neutral-700); /* hsla(170, 13%, 18%, 1) */
   --secondary-foreground: var(--color-neutral-50);
 
-  --muted: var(--color-neutral-600);
+  --muted: var(--color-neutral-700);
   --muted-foreground: var(--color-neutral-300); /* hsla(169, 8%, 60%, 1) */
 
   --accent: var(--color-neutral-400);
   --accent-foreground: var(--color-neutral-50);
   --accent-hover: var(--color-neutral-300);
 
-  --border: var(--color-neutral-600);
-  --line: var(--color-neutral-700);
-  --line-strong: var(--color-neutral-500);
+  --border: var(--color-neutral-700);
+  --line: var(--color-neutral-800);
+  --line-strong: var(--color-neutral-600);
   --control: var(--color-neutral-400);
-  --input: var(--color-neutral-600);
+  --input: var(--color-neutral-700);
   --ring: var(--color-neutral-200);
 
-  --sidebar: var(--color-neutral-800);
+  --sidebar: var(--color-neutral-850);
   --sidebar-foreground: var(--color-neutral-50);
-  --sidebar-border: var(--color-neutral-600);
+  --sidebar-border: var(--color-neutral-700);
   --sidebar-primary: var(--color-neutral-50);
   --sidebar-primary-foreground: var(--color-neutral-900);
-  --sidebar-accent: var(--color-neutral-700);
+  --sidebar-accent: var(--color-neutral-800);
   --sidebar-accent-foreground: var(--color-neutral-50);
   --sidebar-ring: var(--color-neutral-200);
 
@@ -703,9 +704,9 @@
 .dark .theme-neutral [data-slot="button"][data-variant="editorial"],
 [data-theme-variant="neutral"] .dark [data-slot="button"][data-variant="editorial"],
 .theme-neutral .dark [data-slot="button"][data-variant="editorial"] {
-  background-color: var(--color-neutral-700);
+  background-color: var(--color-neutral-800);
   color: var(--color-neutral-100);
-  border: 1px solid var(--color-neutral-500);
+  border: 1px solid var(--color-neutral-600);
   box-shadow: none;
 }
 .dark[data-theme-variant="neutral"] [data-slot="button"][data-variant="editorial"]:hover,
@@ -713,8 +714,8 @@
 .dark .theme-neutral [data-slot="button"][data-variant="editorial"]:hover,
 [data-theme-variant="neutral"] .dark [data-slot="button"][data-variant="editorial"]:hover,
 .theme-neutral .dark [data-slot="button"][data-variant="editorial"]:hover {
-  background-color: var(--color-neutral-600);
-  border-color: var(--color-neutral-400);
+  background-color: var(--color-neutral-700);
+  border-color: var(--color-neutral-500);
   color: #ffffff;
 }
 
@@ -725,8 +726,8 @@
 [data-theme-variant="neutral"] .dark .explore-sheet-panel,
 .theme-neutral .dark .explore-sheet-panel {
   background-color: var(--color-neutral-800);
-  border-color: var(--color-neutral-600);
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--color-neutral-600);
+  border-color: var(--color-neutral-700);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--color-neutral-700);
 }
 
 /* Floral Emblem in Neutral Theme */
