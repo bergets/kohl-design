@@ -137,7 +137,9 @@ export function ExploreSheet() {
         onClick={() => setIsOpen(true)}
         aria-expanded={isOpen}
         aria-label="Open Explore Navigation"
-        className="group px-3.5 text-pine-900 dark:text-emblem hover:text-primary dark:hover:text-white"
+        className={`group px-3.5 text-pine-900 dark:text-emblem hover:text-primary dark:hover:text-white transition-opacity duration-150 ${
+          isOpen ? "sm:opacity-0 sm:pointer-events-none" : ""
+        }`}
       >
         Explore
       </Button>
@@ -148,7 +150,7 @@ export function ExploreSheet() {
             <AnimatePresence>
         {isOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end p-3 sm:p-5 lg:p-6 pointer-events-none"
+            className="fixed inset-0 z-50 flex items-end sm:items-start sm:justify-end p-3 sm:pt-4 sm:pr-6 md:pr-12 lg:pr-14 sm:pb-6 sm:pl-6 pointer-events-none"
             role="dialog"
             aria-modal="true"
           >
@@ -157,24 +159,22 @@ export function ExploreSheet() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-xs cursor-pointer pointer-events-auto"
+              className="fixed inset-0 bg-black/30 dark:bg-black/55 backdrop-blur-xs cursor-pointer pointer-events-auto"
             />
 
-            {/* Detached Floating Island Panel */}
+            {/* Content-fitted Expanding Island Panel */}
             <motion.div
               style={{
-                transformOrigin: isMobile
-                  ? "bottom center"
-                  : "calc(100% - 64px) 24px",
+                transformOrigin: isMobile ? "bottom center" : "top right",
               }}
               initial={
                 shouldReduceMotion
                   ? { opacity: 0 }
                   : isMobile
                   ? { opacity: 0, scale: 0.92, y: 20 }
-                  : { opacity: 0, scale: 0.82, y: -10, x: 10 }
+                  : { opacity: 0, scale: 0.28, y: -2, x: 2 }
               }
               animate={
                 shouldReduceMotion
@@ -188,23 +188,23 @@ export function ExploreSheet() {
                   ? { opacity: 0 }
                   : isMobile
                   ? { opacity: 0, scale: 0.94, y: 16 }
-                  : { opacity: 0, scale: 0.86, y: -8, x: 8 }
+                  : { opacity: 0, scale: 0.32, y: -2, x: 2 }
               }
               transition={
                 shouldReduceMotion
-                  ? { duration: 0.2, ease: "easeOut" }
+                  ? { duration: 0.18, ease: "easeOut" }
                   : {
                       type: "spring",
-                      damping: 28,
-                      stiffness: 320,
-                      mass: 0.75,
+                      damping: 30,
+                      stiffness: 380,
+                      mass: 0.72,
                     }
               }
-              className="explore-sheet-panel pointer-events-auto relative z-10 w-full sm:max-w-md lg:max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] lg:max-h-[calc(100dvh-3rem)] sm:h-[calc(100dvh-2.5rem)] lg:h-[calc(100dvh-3rem)] flex flex-col justify-between p-6 sm:p-8 bg-white/95 dark:bg-[#011D18]/95 backdrop-blur-xl border border-border dark:border-[#3B7D6F]/50 shadow-2xl rounded-3xl sm:rounded-2xl lg:rounded-3xl overflow-y-auto"
+              className="explore-sheet-panel pointer-events-auto relative z-10 w-full sm:w-auto sm:min-w-[340px] sm:max-w-[390px] max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] flex flex-col p-5 sm:p-6 bg-white/95 dark:bg-[#011D18]/95 backdrop-blur-xl border border-border dark:border-[#3B7D6F]/50 shadow-2xl rounded-3xl sm:rounded-2xl overflow-y-auto"
             >
               {/* Header Row */}
-              <div className="flex items-center justify-between px-4 pb-6 border-b border-pine-800/10 dark:border-[#3B7D6F]/30 shrink-0">
-                <span className={`${cooper.className} text-3xl font-normal text-pine-900 dark:text-[#FCD3D6]`}>
+              <div className="flex items-center justify-between px-3 pb-4 border-b border-pine-800/10 dark:border-[#3B7D6F]/30 shrink-0">
+                <span className={`${cooper.className} text-2xl font-normal text-pine-900 dark:text-[#FCD3D6]`}>
                   Explore
                 </span>
 
@@ -243,7 +243,7 @@ export function ExploreSheet() {
 
               {/* Navigation List */}
               <motion.nav
-                className="my-auto py-6 space-y-1.5"
+                className="py-3 space-y-0.5"
                 aria-label="Explore Destinations"
                 onMouseLeave={() => setHoveredHref(null)}
                 initial={shouldReduceMotion ? undefined : "hidden"}
@@ -287,7 +287,7 @@ export function ExploreSheet() {
                         onMouseEnter={() => setHoveredHref(dest.href)}
                         onFocus={() => setHoveredHref(dest.href)}
                         onBlur={() => setHoveredHref(null)}
-                        className="group relative block w-full p-4 rounded-[var(--radius)] transition-colors duration-200"
+                        className="group relative block w-full p-3 rounded-[var(--radius)] transition-colors duration-200"
                       >
                         {isHighlighted && (
                           <motion.div
@@ -310,9 +310,9 @@ export function ExploreSheet() {
                           />
                         )}
 
-                        <div className="relative z-10 mb-1">
+                        <div className="relative z-10 mb-0.5">
                           <span
-                            className={`${cooper.className} text-2xl font-normal tracking-tight transition-colors ${
+                            className={`${cooper.className} text-xl font-normal tracking-tight transition-colors ${
                               isActive
                                 ? "text-primary dark:text-[#FCD3D6]"
                                 : "text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-[#FCD3D6]"
@@ -332,7 +332,7 @@ export function ExploreSheet() {
               </motion.nav>
 
               {/* Footer Row */}
-              <div className="pt-6 px-4 border-t border-pine-800/10 dark:border-[#3B7D6F]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs shrink-0">
+              <div className="pt-4 px-3 border-t border-pine-800/10 dark:border-[#3B7D6F]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shrink-0">
                 <span className="text-muted-foreground font-mono text-[11px]">
                   kohl.design · 2026
                 </span>
