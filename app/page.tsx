@@ -159,7 +159,7 @@ export default function Home() {
           onCatch={petalGame.handleCatch}
         />
 
-        <section className="pt-28 sm:pt-36 md:pt-44 pb-12 sm:pb-16 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
+        <section className="pt-28 sm:pt-36 md:pt-44 pb-20 sm:pb-28 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
           {/* Hero Headline & CTA */}
           <div className="w-full relative z-10 max-w-5xl mx-auto">
             <AnimatePresence mode="wait" initial={false}>
@@ -297,26 +297,6 @@ export default function Home() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
-
-          {/* Bottom Metadata Row: Petal Catch & Edition */}
-          <div className="w-full max-w-5xl mx-auto relative z-10 flex items-center justify-between gap-4 pt-6 mt-14 sm:mt-20 border-t border-border/40 dark:border-pine-400/20">
-            <div>
-              {!petalGame.isActive && (
-                <PetalCatchControl
-                  isActive={petalGame.isActive}
-                  score={petalGame.score}
-                  timeLeft={petalGame.timeLeft}
-                  completed={petalGame.completed}
-                  onStart={petalGame.start}
-                  onStop={petalGame.stop}
-                />
-              )}
-            </div>
-
-            <span className="hidden sm:inline whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none">
-              EDITION 2026 · STOCKHOLM
-            </span>
           </div>
         </section>
       </div>
@@ -568,11 +548,24 @@ export default function Home() {
           </div>
 
           <div className="pt-6 border-t border-border/60 dark:border-pine-400/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <BrandFlower className="size-4 text-pine-600 dark:text-[#8AD0BE]" />
               <span className="font-mono text-pine-600 dark:text-[#6FB4A3]">
                 kohl.design · Henrik Köhl · Stockholm, Sweden
               </span>
+              {!petalGame.isActive && (
+                <>
+                  <span aria-hidden="true" className="text-pine-600/50 dark:text-[#6FB4A3]/50">·</span>
+                  <PetalCatchControl
+                    isActive={petalGame.isActive}
+                    score={petalGame.score}
+                    timeLeft={petalGame.timeLeft}
+                    completed={petalGame.completed}
+                    onStart={petalGame.start}
+                    onStop={petalGame.stop}
+                  />
+                </>
+              )}
             </div>
 
             <nav aria-label="Site navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
