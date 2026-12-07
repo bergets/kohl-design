@@ -307,9 +307,9 @@ export default function Home() {
         id="intro"
         className="w-full py-20 sm:py-28 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20"
       >
-        <div className="w-full max-w-5xl mx-auto">
+        <div className="w-full max-w-2xl mx-auto">
           {/* Signed Editorial Letter with Tactile Perspectives */}
-          <div className="max-w-xl space-y-6">
+          <div className="space-y-6">
             <Tabs defaultValue="bio" className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="space-y-1">
@@ -449,7 +449,7 @@ export default function Home() {
         aria-label="Endorsements"
         className="w-full py-16 sm:py-24 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20"
       >
-        <div className="w-full max-w-5xl mx-auto">
+        <div className="w-full max-w-2xl mx-auto">
           <EndorsementSwitcher endorsements={ENDORSEMENTS} />
         </div>
       </section>
@@ -463,7 +463,7 @@ export default function Home() {
         id="realms"
         className="w-full py-20 sm:py-28 px-6 sm:px-8 md:px-12 lg:px-14 bg-pine-50/20 dark:bg-[#011612]/30 backdrop-blur-xs border-t border-border/70 dark:border-pine-400/20 space-y-16 sm:space-y-20"
       >
-        <div className="w-full max-w-5xl mx-auto space-y-6">
+        <div className="w-full max-w-2xl mx-auto space-y-6">
           <div className="flex items-center justify-between">
             <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
               Notes
@@ -492,7 +492,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="w-full max-w-5xl mx-auto space-y-8">
+        <div className="w-full max-w-2xl mx-auto space-y-8">
           <div className="flex items-center justify-between">
             <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
               More
