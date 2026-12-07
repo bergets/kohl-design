@@ -159,7 +159,7 @@ export default function Home() {
           onCatch={petalGame.handleCatch}
         />
 
-        <section className="pt-28 sm:pt-36 md:pt-44 pb-20 sm:pb-28 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
+        <section className="pt-32 sm:pt-44 md:pt-52 pb-28 sm:pb-36 md:pb-44 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
           {/* Hero Headline & CTA */}
           <div className="w-full relative z-10 max-w-5xl mx-auto">
             <AnimatePresence mode="wait" initial={false}>
@@ -256,7 +256,7 @@ export default function Home() {
                     className={`${cooper.className} text-4xl sm:text-5xl md:text-6xl leading-[1.04] font-normal tracking-tight text-pine-900 dark:text-white transition-colors duration-300 text-balance`}
                   >
                     <SpeakText
-                      text="Exceed expectations."
+                      text="Exceed expectations"
                       emphasis={["expectations"]}
                       delay={0.1}
                     />
