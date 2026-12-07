@@ -181,22 +181,24 @@ export default function Home() {
 
                   <div className="space-y-5 max-w-2xl">
                     <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
-                      Details build trust.{" "}
-                      <a
-                        href="https://linkedin.com/in/henrikkohl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-6 font-semibold text-pine-950 dark:text-white hover:text-primary dark:hover:text-[#8AD0BE] transition-colors inline-block"
-                      >
-                        Say hi on LinkedIn ↗
-                      </a>
+                      Details build trust.
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-4">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Button asChild size="default" variant="default">
+                        <a
+                          href="https://linkedin.com/in/henrikkohl"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Say hi on LinkedIn
+                          <Icon icon={ArrowUpRight} />
+                        </a>
+                      </Button>
                       <Button
                         type="button"
                         size="default"
-                        variant="default"
+                        variant="secondary"
                         onClick={petalGame.start}
                       >
                         Play again
@@ -247,29 +249,34 @@ export default function Home() {
                     />
                   </h1>
 
-                  <div className="space-y-2 max-w-2xl">
+                  <div className="space-y-5 max-w-2xl">
                     <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
-                      <SpeakText text="It’s great business." delay={0.55} />{" "}
-                      <motion.a
-                        href="https://linkedin.com/in/henrikkohl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        initial={
-                          shouldReduceMotion
-                            ? false
-                            : { y: 12, opacity: 0, filter: "blur(4px)" }
-                        }
-                        animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                        transition={{
-                          duration: 0.45,
-                          delay: shouldReduceMotion ? 0 : 0.92,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="underline underline-offset-6 font-semibold text-pine-950 dark:text-white hover:text-primary dark:hover:text-[#8AD0BE] transition-colors inline-block"
-                      >
-                        Say hi on LinkedIn ↗
-                      </motion.a>
+                      <SpeakText text="It’s great business." delay={0.55} />
                     </p>
+                    <motion.div
+                      initial={
+                        shouldReduceMotion
+                          ? false
+                          : { y: 12, opacity: 0, filter: "blur(4px)" }
+                      }
+                      animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                      transition={{
+                        duration: 0.45,
+                        delay: shouldReduceMotion ? 0 : 0.92,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <Button asChild variant="default" size="lg">
+                        <a
+                          href="https://linkedin.com/in/henrikkohl"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Say hi on LinkedIn
+                          <Icon icon={ArrowUpRight} />
+                        </a>
+                      </Button>
+                    </motion.div>
                   </div>
                 </motion.div>
               )}
