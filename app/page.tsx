@@ -538,63 +538,21 @@ export default function Home() {
         3. FOOTER & COLOPHON
         ========================================================================
       */}
-      <footer className="w-full py-10 sm:py-12 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20 text-xs">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+      <footer className="w-full py-12 sm:py-16 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20 text-xs">
+        <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
             <BrandFlower className="size-4 text-pine-600 dark:text-[#8AD0BE]" />
             <span className="font-mono text-pine-600 dark:text-[#6FB4A3]">
-              kohl.design · Henrik Köhl · Stockholm, Sweden
+              Henrik Köhl · Stockholm
             </span>
           </div>
 
-          <nav aria-label="Site navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
-            <Link
-              href="/work"
-              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-            >
-              Work
-            </Link>
-            <Link
-              href="/projects"
-              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-            >
-              Projects
-            </Link>
-            <Link
-              href="/skills"
-              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-            >
-              Skills
-            </Link>
-            <Link
-              href="/notes"
-              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-            >
-              Notes
-            </Link>
-            <Link
-              href="/about"
-              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              href="/design-system"
-              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-            >
-              Design System
-            </Link>
-            <a
-              href="/llms.txt"
-              className="font-mono text-pine-600/80 dark:text-[#8AD0BE]/80 hover:text-primary dark:hover:text-white transition-colors"
-            >
-              llms.txt
-            </a>
+          <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
             <a
               href="https://linkedin.com/in/henrikkohl"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-pine-900 dark:text-white hover:underline transition-colors"
+              className="text-pine-700 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
             >
               LinkedIn ↗
             </a>
@@ -602,9 +560,15 @@ export default function Home() {
               href="https://github.com/bergets"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+              className="text-pine-700 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
             >
               GitHub ↗
+            </a>
+            <a
+              href="/llms.txt"
+              className="font-mono text-pine-600/80 dark:text-[#8AD0BE]/80 hover:text-primary dark:hover:text-white transition-colors"
+            >
+              llms.txt
             </a>
             {!petalGame.isActive && (
               <PetalCatchControl
