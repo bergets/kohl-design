@@ -21,6 +21,10 @@ import {
   PetalCatchControl,
 } from "@/components/PetalCatchGame";
 import { TransitionLink } from "@/components/TransitionLink";
+import {
+  EndorsementSwitcher,
+  type Endorsement,
+} from "@/components/EndorsementSwitcher";
 import { ArrowUpRight } from "lucide-react";
 
 interface ChapterItem {
@@ -88,6 +92,15 @@ const HOME_NOTES: HomeNoteItem[] = [
     date: "Nov 22, 2026",
     href: "/notes/compound-design",
     transitionName: "note-title-compound-design",
+  },
+];
+
+const ENDORSEMENTS: Endorsement[] = [
+  {
+    highlight: "I’m a better Product Manager for having him on my team.",
+    body: "He’s one of those few people that go the extra mile, not because he wants to advance his career, but because he takes his craft so seriously and truly wants to make a difference. While advocating for best practices around user research and design, he remains very pragmatic when exploring solutions.",
+    name: "Oscar Combes",
+    role: "Senior Product Manager, B2B HR Tech",
   },
 ];
 
@@ -249,9 +262,12 @@ export default function Home() {
                     />
                   </h1>
 
-                  <div className="space-y-5 max-w-2xl">
-                    <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
-                      <SpeakText text="It’s great business." delay={0.55} />
+                  <div className="space-y-6 max-w-2xl">
+                    <p className="text-lg sm:text-xl md:text-2xl leading-relaxed text-pine-800 dark:text-[#A8E3D2] text-pretty">
+                      <SpeakText text="It’s great business." delay={0.55} />{" "}
+                      <span>
+                        I help businesses exceed expectations by turning messy workflows into calm, dependable software, and building the systems that keep it that way.
+                      </span>
                     </p>
                     <motion.div
                       initial={
@@ -444,6 +460,20 @@ export default function Home() {
 
             <SignatureStamp />
           </div>
+        </div>
+      </section>
+
+      {/* 
+        ========================================================================
+        2b. ENDORSEMENTS
+        ========================================================================
+      */}
+      <section
+        aria-label="Endorsements"
+        className="w-full py-16 sm:py-24 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20"
+      >
+        <div className="w-full max-w-5xl mx-auto">
+          <EndorsementSwitcher endorsements={ENDORSEMENTS} />
         </div>
       </section>
 
