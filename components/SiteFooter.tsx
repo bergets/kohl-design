@@ -13,7 +13,7 @@ export function SiteFooter({ className, containerClassName }: SiteFooterProps) {
   return (
     <footer
       className={cn(
-        "w-full border-t border-border/60 px-6 sm:px-8 md:px-12 lg:px-14 py-8 text-xs text-muted-foreground font-sans",
+        "w-full border-t border-border/60 px-6 sm:px-8 md:px-12 lg:px-14 pt-8 pb-24 sm:py-8 text-xs text-muted-foreground font-sans",
         className
       )}
     >

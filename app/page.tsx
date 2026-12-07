@@ -549,7 +549,7 @@ export default function Home() {
         3. FOOTER & COLOPHON
         ========================================================================
       */}
-      <footer className="w-full py-12 sm:py-16 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20 text-xs">
+      <footer className="w-full pt-12 pb-24 sm:py-16 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20 text-xs">
         <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <BrandFlower className="size-4 text-pine-600 dark:text-[#8AD0BE]" />

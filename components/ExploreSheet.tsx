@@ -129,7 +129,7 @@ export function ExploreSheet() {
 
   return (
     <>
-      {/* Tactile Trigger Button */}
+      {/* Desktop Tactile Trigger Button (in SiteHeader) */}
       <Button
         type="button"
         variant="tactile"
@@ -137,12 +137,37 @@ export function ExploreSheet() {
         onClick={() => setIsOpen(true)}
         aria-expanded={isOpen}
         aria-label="Open Explore Navigation"
-        className={`group px-3.5 text-pine-900 dark:text-emblem hover:text-primary dark:hover:text-white transition-opacity duration-150 ${
+        className={`hidden sm:inline-flex group px-3.5 text-pine-900 dark:text-emblem hover:text-primary dark:hover:text-white transition-opacity duration-150 ${
           isOpen ? "sm:opacity-0 sm:pointer-events-none" : ""
         }`}
       >
         Explore
       </Button>
+
+      {/* Mobile Floating Bottom Trigger Pill */}
+      {mounted && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] inset-x-0 z-40 flex justify-center pointer-events-none sm:hidden transition-opacity duration-150 ${
+                isOpen ? "opacity-0" : "opacity-100"
+              }`}
+            >
+              <Button
+                type="button"
+                variant="tactile"
+                size="lg"
+                shape="pill"
+                onClick={() => setIsOpen(true)}
+                aria-expanded={isOpen}
+                aria-label="Open Explore Navigation"
+                className="pointer-events-auto min-h-[44px] px-6 bg-background/70 dark:bg-card/70 backdrop-blur-md border border-border/60 dark:border-[#3B7D6F]/50 shadow-lg text-pine-900 dark:text-emblem hover:text-primary dark:hover:text-white"
+              >
+                Explore
+              </Button>
+            </div>,
+            document.body
+          )
+        : null}
 
       {/* Drawer Overlay & Detached Island Panel (portaled to document.body) */}
       {mounted && typeof document !== "undefined"
