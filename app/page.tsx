@@ -146,9 +146,9 @@ export default function Home() {
           onCatch={petalGame.handleCatch}
         />
 
-        <section className="min-h-dvh pt-20 sm:pt-24 w-full flex flex-col justify-between px-6 sm:px-8 md:px-12 lg:px-14 pb-12 sm:pb-16 relative">
+        <section className="pt-28 sm:pt-36 md:pt-44 pb-12 sm:pb-16 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
           {/* Hero Headline & CTA */}
-          <div className="my-auto py-12 sm:py-20 w-full relative z-10 max-w-5xl mx-auto">
+          <div className="w-full relative z-10 max-w-5xl mx-auto">
             <AnimatePresence mode="wait" initial={false}>
               {petalGame.completed ? (
                 <motion.div
@@ -276,17 +276,9 @@ export default function Home() {
             </AnimatePresence>
           </div>
 
-          {/* Bottom Bar: Explore Cue & Edition */}
-          <div className="w-full relative z-10 flex items-center justify-between gap-4 pt-6 border-t border-border/40 dark:border-pine-400/20">
-            <a
-              href="#intro"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-pine-700 dark:text-[#6FB4A3] hover:text-primary dark:hover:text-white transition-colors"
-            >
-              <span>Explore</span>
-              <span className="text-base animate-bounce">↓</span>
-            </a>
-
-            <div className="flex items-center gap-4">
+          {/* Bottom Metadata Row: Petal Catch & Edition */}
+          <div className="w-full max-w-5xl mx-auto relative z-10 flex items-center justify-between gap-4 pt-6 mt-14 sm:mt-20 border-t border-border/40 dark:border-pine-400/20">
+            <div>
               {!petalGame.isActive && (
                 <PetalCatchControl
                   isActive={petalGame.isActive}
@@ -297,11 +289,11 @@ export default function Home() {
                   onStop={petalGame.stop}
                 />
               )}
-
-              <span className="hidden sm:inline whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none">
-                {!petalGame.isActive ? "· " : ""}EDITION 2026 · STOCKHOLM
-              </span>
             </div>
+
+            <span className="hidden sm:inline whitespace-nowrap font-mono text-xs font-semibold tracking-[0.2em] uppercase text-pine-600 dark:text-[#8AD0BE] select-none">
+              EDITION 2026 · STOCKHOLM
+            </span>
           </div>
         </section>
       </div>
