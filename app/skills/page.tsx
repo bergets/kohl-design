@@ -15,7 +15,7 @@ export default function SkillsPage() {
     <div className="min-h-dvh flex flex-col justify-between relative z-10">
       <SiteHeader />
       <main className="flex-1 w-full flex flex-col justify-between px-6 sm:px-8 md:px-12 lg:px-14 pb-10 sm:pb-14">
-        <div className="my-auto py-10 sm:py-16 w-full max-w-5xl mx-auto space-y-8 sm:space-y-12">
+        <div className="my-auto py-10 sm:py-16 w-full max-w-2xl mx-auto space-y-8 sm:space-y-12">
           <div className="space-y-4">
             <h1
               style={{ viewTransitionName: "page-title-skills" }}
@@ -23,7 +23,7 @@ export default function SkillsPage() {
             >
               Skills
             </h1>
-            <p className="max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
+            <p className="max-w-[62ch] text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
               Prompts and workflows I use with coding agents. Agents can read the
               index at{" "}
               <a
@@ -59,7 +59,7 @@ export default function SkillsPage() {
                     >
                       {skill.name}
                     </a>
-                    <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl font-sans">
+                    <p className="text-sm text-muted-foreground leading-relaxed max-w-[62ch] font-sans">
                       {skill.description}
                     </p>
                     {(skill.installCommand || rawPath) && (

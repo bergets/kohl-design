@@ -154,13 +154,13 @@ const CAREER_EXPERIENCES: CompanyExperience[] = [
 ];
 
 const BRAND_LOGOS = [
-  { name: "Quinyx", src: "/logos/quinyx.svg", className: "h-5 sm:h-6" },
-  { name: "Aditro", src: "/logos/aditro.png", className: "h-4 sm:h-5" },
-  { name: "SD Worx", src: "/logos/sd-worx.png", className: "h-5 sm:h-6" },
-  { name: "Nordnet", src: "/logos/nordnet.svg", className: "h-3.5 sm:h-4" },
-  { name: "MediaTek", src: "/logos/mediatek.svg", className: "h-4 sm:h-5" },
-  { name: "Libero", src: "/logos/libero.svg", className: "h-5 sm:h-6" },
-  { name: "Vera & John", src: "/logos/verajohn.png", className: "h-7 sm:h-8" },
+  { name: "Quinyx", src: "/logos/quinyx.svg", className: "h-5 md:h-4" },
+  { name: "Aditro", src: "/logos/aditro.png", className: "h-4 md:h-3.5" },
+  { name: "SD Worx", src: "/logos/sd-worx.png", className: "h-5 md:h-4" },
+  { name: "Nordnet", src: "/logos/nordnet.svg", className: "h-3.5 md:h-3" },
+  { name: "MediaTek", src: "/logos/mediatek.svg", className: "h-4 md:h-3.5" },
+  { name: "Libero", src: "/logos/libero.svg", className: "h-5 md:h-4" },
+  { name: "Vera & John", src: "/logos/verajohn.png", className: "h-7 md:h-6" },
 ];
 
 export default function WorkPage() {
@@ -222,8 +222,8 @@ export default function WorkPage() {
               </div>
             </div>
 
-            {/* Desktop: clean wrapped strip contained within column */}
-            <div className="hidden md:flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            {/* Desktop: single-row strip */}
+            <div className="hidden md:flex items-center justify-between gap-4">
               {BRAND_LOGOS.map((logo) => (
                 <img
                   key={logo.name}
@@ -272,27 +272,25 @@ export default function WorkPage() {
             <div className="border-t border-pine-800/10 dark:border-[#3B7D6F]/25 divide-y divide-pine-800/10 dark:divide-[#3B7D6F]/25">
               {CAREER_EXPERIENCES.map((exp) => (
                 <div key={exp.company} className="py-6 sm:py-7 space-y-5">
-                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                      <div>
-                        <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-foreground`}>
-                          {exp.company}
-                        </h3>
-                        {exp.overview && (
-                          <p className="text-xs text-muted-foreground mt-0.5">
-                            {exp.overview}
-                          </p>
-                        )}
-                      </div>
-                      <span className="text-xs text-muted-foreground shrink-0">
+                    <div className="space-y-1">
+                      <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-foreground`}>
+                        {exp.company}
+                      </h3>
+                      <p className="font-mono text-xs text-muted-foreground">
                         {exp.location}
                         {exp.totalDuration ? ` · ${exp.totalDuration}` : ""}
-                      </span>
+                      </p>
+                      {exp.overview && (
+                        <p className="text-xs text-muted-foreground pt-1">
+                          {exp.overview}
+                        </p>
+                      )}
                     </div>
 
                     <div className="space-y-4">
                       {exp.roles.map((role) => (
                         <div key={role.title} className="space-y-1.5">
-                          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+                          <div className="space-y-0.5">
                             <div className="flex items-center gap-2 flex-wrap">
                               <h4 className="text-sm sm:text-base font-semibold text-foreground">
                                 {role.title}
@@ -303,10 +301,10 @@ export default function WorkPage() {
                                 </Badge>
                               )}
                             </div>
-                            <span className="text-xs text-muted-foreground shrink-0 whitespace-nowrap">
+                            <p className="font-mono text-xs text-muted-foreground">
                               {role.period}
                               {role.type ? ` · ${role.type}` : ""}
-                            </span>
+                            </p>
                           </div>
                           <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
                             {role.description}
