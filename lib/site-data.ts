@@ -57,6 +57,22 @@ export interface NoteEntry {
 
 export const NOTES_DATA: NoteEntry[] = [
   {
+    slug: "optimize-for-now",
+    title: "Optimize for Now",
+    href: "/notes/optimize-for-now",
+    dateISO: "2026-12-04",
+    displayDate: "Dec 4, 2026",
+    readingTime: "1 min read",
+    snippet:
+      "When building is cheap, you don't need to hedge for an imagined future—the cost to redo is low, and real-world learning is worth more than any sunk build cost.",
+    markdownBody: [
+      "Previously, building software was expensive enough that you had to design for both now and the future—adding extra abstractions and compromising today's clarity just so you wouldn't have to rebuild anything later.",
+      "Now that building is cheap, you can always optimize for now. You don't have to compromise, because the investment to redo anything is so low.",
+      "More importantly, once something meets the real world, you always learn something new that changes the plans anyway. Keeping that new knowledge in mind—and acting on it—is worth far more than any sunk build cost.",
+      "Read the note at https://kohl.design/notes/optimize-for-now.",
+    ].join("\n\n"),
+  },
+  {
     slug: "visualizing-research",
     title: "Visualise Research",
     href: "/notes/visualizing-research",

@@ -20,6 +20,14 @@ interface NoteItem {
 
 const NOTES: NoteItem[] = [
   {
+    title: "Optimize for Now",
+    href: "/notes/optimize-for-now",
+    date: "Dec 4, 2026",
+    readingTime: "1 min read",
+    snippet:
+      "When building is cheap, you don't need to hedge for an imagined future—the cost to redo is low, and real-world learning is worth more than any sunk build cost.",
+  },
+  {
     title: "Visualise Research",
     href: "/notes/visualizing-research",
     date: "Nov 25, 2026",
