@@ -314,137 +314,153 @@ export default function Home() {
         id="intro"
         className="w-full py-20 sm:py-28 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20"
       >
-        <ScrollSettle className="w-full max-w-2xl mx-auto">
+        <div className="w-full max-w-2xl mx-auto">
           {/* Signed Editorial Letter with Tactile Perspectives */}
           <div className="space-y-6">
             <Tabs defaultValue="bio" className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <h2 className="text-base sm:text-lg font-medium text-pine-900 dark:text-white">
-                    Henrik Köhl
-                  </h2>
-                  <p className="text-sm text-muted-foreground">
-                    Updated Nov 2026
-                  </p>
-                </div>
+              <ScrollSettle>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <h2 className="text-base sm:text-lg font-medium text-pine-900 dark:text-white">
+                      Henrik Köhl
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                      Updated Nov 2026
+                    </p>
+                  </div>
 
-                <TabsList variant="tactile" size="sm">
-                  <TabsTrigger value="bio">Bio</TabsTrigger>
-                  <TabsTrigger value="work">How I work</TabsTrigger>
-                </TabsList>
-              </div>
+                  <TabsList variant="tactile" size="sm">
+                    <TabsTrigger value="bio">Bio</TabsTrigger>
+                    <TabsTrigger value="work">How I work</TabsTrigger>
+                  </TabsList>
+                </div>
+              </ScrollSettle>
 
               <TabsContent
                 value="bio"
                 className="space-y-5 text-base sm:text-[17px] leading-relaxed text-pine-900/90 dark:text-neutral-200 max-w-[62ch] mt-0"
               >
-                <p>
-                  I live in Stockholm with my family and lead design for core scheduling at{" "}
-                  <a
-                    href="https://www.quinyx.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    Quinyx
-                  </a>
-                  .
-                </p>
+                <ScrollSettle>
+                  <p>
+                    I live in Stockholm with my family and lead design for core scheduling at{" "}
+                    <a
+                      href="https://www.quinyx.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      Quinyx
+                    </a>
+                    .
+                  </p>
+                </ScrollSettle>
 
-                <p>
-                  Before that, I spent six years at{" "}
-                  <Link
-                    href="/work"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    Aditro
-                  </Link>{" "}
-                  (acquired by{" "}
-                  <a
-                    href="https://www.sdworx.com/en-en/aditro"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    SD Worx
-                  </a>
-                  ) working to improve mobile HR services for its 500,000 users, and worked at agencies on products for MediaTek, Libero, Vera &amp; John, and Nordnet.
-                </p>
+                <ScrollSettle>
+                  <p>
+                    Before that, I spent six years at{" "}
+                    <Link
+                      href="/work"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      Aditro
+                    </Link>{" "}
+                    (acquired by{" "}
+                    <a
+                      href="https://www.sdworx.com/en-en/aditro"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      SD Worx
+                    </a>
+                    ) working to improve mobile HR services for its 500,000 users, and worked at agencies on products for MediaTek, Libero, Vera &amp; John, and Nordnet.
+                  </p>
+                </ScrollSettle>
 
-                <p>
-                  Outside of work, I build tools like{" "}
-                  <a
-                    href="https://kohlisar.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    Köhlisar
-                  </a>
-                  ,{" "}
-                  <a
-                    href="https://nanny-agent-dun.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    Kohlala
-                  </a>
-                  , and{" "}
-                  <Link
-                    href="/design-system"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    kohl.design
-                  </Link>
-                  . Find me on{" "}
-                  <a
-                    href="https://linkedin.com/in/henrikkohl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    LinkedIn
-                  </a>{" "}
-                  and{" "}
-                  <a
-                    href="https://github.com/bergets"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    GitHub
-                  </a>
-                  .
-                </p>
+                <ScrollSettle>
+                  <p>
+                    Outside of work, I build tools like{" "}
+                    <a
+                      href="https://kohlisar.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      Köhlisar
+                    </a>
+                    ,{" "}
+                    <a
+                      href="https://nanny-agent-dun.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      Kohlala
+                    </a>
+                    , and{" "}
+                    <Link
+                      href="/design-system"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      kohl.design
+                    </Link>
+                    . Find me on{" "}
+                    <a
+                      href="https://linkedin.com/in/henrikkohl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      LinkedIn
+                    </a>{" "}
+                    and{" "}
+                    <a
+                      href="https://github.com/bergets"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      GitHub
+                    </a>
+                    .
+                  </p>
+                </ScrollSettle>
               </TabsContent>
 
               <TabsContent
                 value="work"
                 className="space-y-5 text-base sm:text-[17px] leading-relaxed text-pine-900/90 dark:text-neutral-200 max-w-[62ch] mt-0"
               >
-                <p>
-                  I care about calm, legible software that respects people&apos;s attention and earns every pixel on screen.
-                </p>
-                <p>
-                  I loop between framing the problem and testing it in sketches, frames, or running code — because layout, focus, and motion only tell the truth once they&apos;re live.
-                </p>
-                <p>
-                  Lately I&apos;ve been exploring{" "}
-                  <Link
-                    href="/notes/compound-design"
-                    className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
-                  >
-                    compound design
-                  </Link>
-                  : turning UI critiques into durable rules that humans and coding agents can build from.
-                </p>
+                <ScrollSettle>
+                  <p>
+                    I care about calm, legible software that respects people&apos;s attention and earns every pixel on screen.
+                  </p>
+                </ScrollSettle>
+                <ScrollSettle>
+                  <p>
+                    I loop between framing the problem and testing it in sketches, frames, or running code — because layout, focus, and motion only tell the truth once they&apos;re live.
+                  </p>
+                </ScrollSettle>
+                <ScrollSettle>
+                  <p>
+                    Lately I&apos;ve been exploring{" "}
+                    <Link
+                      href="/notes/compound-design"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      compound design
+                    </Link>
+                    : turning UI critiques into durable rules that humans and coding agents can build from.
+                  </p>
+                </ScrollSettle>
               </TabsContent>
             </Tabs>
 
-            <SignatureStamp />
+            <ScrollSettle>
+              <SignatureStamp />
+            </ScrollSettle>
           </div>
-        </ScrollSettle>
+        </div>
       </section>
 
       {/* 
@@ -470,77 +486,83 @@ export default function Home() {
         id="realms"
         className="w-full py-20 sm:py-28 px-6 sm:px-8 md:px-12 lg:px-14 bg-pine-50/20 dark:bg-[#011612]/30 backdrop-blur-xs border-t border-border/70 dark:border-pine-400/20 space-y-16 sm:space-y-20"
       >
-        <ScrollSettle className="w-full max-w-2xl mx-auto space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
-              Notes
-            </h2>
-          </div>
+        <div className="w-full max-w-2xl mx-auto space-y-6">
+          <ScrollSettle>
+            <div className="flex items-center justify-between">
+              <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+                Notes
+              </h2>
+            </div>
+          </ScrollSettle>
 
           <div className="border-t border-border/80 dark:border-pine-500/30 divide-y divide-border/60 dark:divide-pine-500/20">
             {HOME_NOTES.map((note) => (
-              <TransitionLink
-                key={note.href}
-                href={note.href}
-                className="group flex items-baseline justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
-              >
-                <h3
-                  style={
-                    note.transitionName
-                      ? { viewTransitionName: note.transitionName }
-                      : undefined
-                  }
-                  className={`${cooper.className} w-fit text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}
+              <ScrollSettle key={note.href}>
+                <TransitionLink
+                  href={note.href}
+                  className="group flex items-baseline justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
                 >
-                  {note.title}
-                </h3>
-
-                <span className="shrink-0 font-mono text-xs text-pine-600 dark:text-[#8AD0BE]">
-                  {note.date}
-                </span>
-              </TransitionLink>
-            ))}
-          </div>
-        </ScrollSettle>
-
-        <ScrollSettle className="w-full max-w-2xl mx-auto space-y-8">
-          <div className="flex items-center justify-between">
-            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
-              More
-            </h2>
-          </div>
-
-          <div className="border-t border-border/80 dark:border-pine-500/30 divide-y divide-border/60 dark:divide-pine-500/20">
-            {DIRECTORY_CHAPTERS.map((item) => (
-              <TransitionLink
-                key={item.href}
-                href={item.href}
-                className="group flex items-center justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
-              >
-                <div>
                   <h3
                     style={
-                      item.transitionName
-                        ? { viewTransitionName: item.transitionName }
+                      note.transitionName
+                        ? { viewTransitionName: note.transitionName }
                         : undefined
                     }
                     className={`${cooper.className} w-fit text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}
                   >
-                    {item.title}
+                    {note.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-pine-700 dark:text-[#8AD0BE] mt-0.5">
-                    {item.subtitle}
-                  </p>
-                </div>
 
-                <Icon
-                  icon={ArrowUpRight}
-                  className="shrink-0 text-pine-600 dark:text-[#8AD0BE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </TransitionLink>
+                  <span className="shrink-0 font-mono text-xs text-pine-600 dark:text-[#8AD0BE]">
+                    {note.date}
+                  </span>
+                </TransitionLink>
+              </ScrollSettle>
             ))}
           </div>
-        </ScrollSettle>
+        </div>
+
+        <div className="w-full max-w-2xl mx-auto space-y-8">
+          <ScrollSettle>
+            <div className="flex items-center justify-between">
+              <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+                More
+              </h2>
+            </div>
+          </ScrollSettle>
+
+          <div className="border-t border-border/80 dark:border-pine-500/30 divide-y divide-border/60 dark:divide-pine-500/20">
+            {DIRECTORY_CHAPTERS.map((item) => (
+              <ScrollSettle key={item.href}>
+                <TransitionLink
+                  href={item.href}
+                  className="group flex items-center justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
+                >
+                  <div>
+                    <h3
+                      style={
+                        item.transitionName
+                          ? { viewTransitionName: item.transitionName }
+                          : undefined
+                      }
+                      className={`${cooper.className} w-fit text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}
+                    >
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-pine-700 dark:text-[#8AD0BE] mt-0.5">
+                      {item.subtitle}
+                    </p>
+                  </div>
+
+                  <Icon
+                    icon={ArrowUpRight}
+                    className="shrink-0 text-pine-600 dark:text-[#8AD0BE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </TransitionLink>
+              </ScrollSettle>
+            ))}
+          </div>
+        </div>
       </section>
       </main>
 
