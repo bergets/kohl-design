@@ -88,9 +88,9 @@ export default function BackgroundShader() {
                 fragmentShader={SUNPRINT_FRAGMENT_SHADER}
                 speed={0.55}
                 uniforms={{
-                    u_colorBack: isDark ? [0.004, 0.075, 0.06, 1] : [0.955, 0.972, 0.965, 1],
-                    u_colorWash: isDark ? [0.02, 0.22, 0.17, 1] : [0.84, 0.91, 0.89, 1],
-                    u_colorSun: isDark ? [0.16, 0.36, 0.3, 1] : [0.99, 0.94, 0.93, 1],
+                    u_colorBack: isDark ? [0.004, 0.075, 0.06, 1] : [0.965, 0.98, 0.975, 1],
+                    u_colorWash: isDark ? [0.02, 0.22, 0.17, 1] : [0.8, 0.9, 0.87, 1],
+                    u_colorSun: isDark ? [0.16, 0.36, 0.3, 1] : [0.65, 0.82, 0.77, 1],
                 }}
                 style={{ width: "100%", height: "100%" }}
             />
