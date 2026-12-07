@@ -33,7 +33,7 @@ const SELECTED_WORK: HighlightProject[] = [
     outcome: "Used by organizations across the Nordics, helping improve HR services for Aditro's 500,000 users before its acquisition by SD Worx.",
   },
   {
-    title: "Mediatek, Libero Kundklubb & Vera & John",
+    title: "Mediatek, Libero Kundklubb, and Vera & John",
     context: "Lovable Rogues & Telegram Studios · 2013–2017",
     summary:
       "Client and agency UX work for well-known brands including Mediatek (external and event sites), Libero Kundklubb (quantitative user analysis), and Vera & John (mobile-first experience), alongside products like Auddly, Dockspot, and MammaFitness PT Online.",
@@ -255,7 +255,7 @@ export default function WorkPage() {
                     {item.summary}
                   </p>
                   {item.outcome && (
-                    <p className="text-xs font-medium text-foreground pt-0.5">
+                    <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
                       {item.outcome}
                     </p>
                   )}

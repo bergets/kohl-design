@@ -265,7 +265,7 @@ export default function Home() {
                       delay={0.1}
                     />
                     <br />
-                    <SpeakText text="It’s great business." delay={0.55} />
+                    <SpeakText text="It’s great business" delay={0.55} />
                   </h1>
 
                   <div className="space-y-7 max-w-lg mx-auto">
