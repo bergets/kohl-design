@@ -166,7 +166,7 @@ export default function Home() {
         <section className="pt-40 sm:pt-52 md:pt-60 pb-36 sm:pb-44 md:pb-52 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
           {/* Hero Headline & CTA */}
           <div className="w-full relative z-10 max-w-5xl mx-auto">
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="wait">
               {petalGame.completed ? (
                 <motion.div
                   key="hero-completed"
@@ -242,11 +242,7 @@ export default function Home() {
               ) : (
                 <motion.div
                   key="hero-default"
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: 8 }
-                  }
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   exit={
                     shouldReduceMotion
@@ -269,9 +265,22 @@ export default function Home() {
                   </h1>
 
                   <div className="space-y-7 max-w-lg mx-auto">
-                    <p className="text-base sm:text-lg leading-relaxed text-pine-800/90 dark:text-[#A8E3D2] text-pretty">
+                    <motion.p
+                      initial={
+                        shouldReduceMotion
+                          ? false
+                          : { y: 10, opacity: 0, filter: "blur(4px)" }
+                      }
+                      animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                      transition={{
+                        duration: 0.45,
+                        delay: shouldReduceMotion ? 0 : 0.78,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="text-base sm:text-lg leading-relaxed text-pine-800/90 dark:text-[#A8E3D2] text-pretty"
+                    >
                       Turning messy workflows into calm, dependable software, built with care.
-                    </p>
+                    </motion.p>
                     <motion.div
                       initial={
                         shouldReduceMotion
