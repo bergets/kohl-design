@@ -55,6 +55,13 @@
 - **NEVER** add scroll entrance reveals (`whileInView`) that delay content.
 - **NEVER** use emoji in UI labels or buttons.
 - **NEVER** mix mismatched control heights in the same row (e.g. `Button size="sm"` next to `Input size="default"`, or arbitrary `h-[34px]` overrides). Always use matching `size` props.
+- **NEVER** render tiny (`< 12px`), tightly leaded, wide-tracked, all-caps, or justified (`text-justify`) body text, or skip heading levels (`h1` → `h3`). Keep prose within `--measure` (`58–66ch`) and prevent single-word orphan lines (`text-balance` / `text-pretty`).
+- **NEVER** stack colored icon tiles above headings, apply gradient text (`bg-clip-text text-transparent`), or place low-contrast gray text on colored surfaces.
+- **NEVER** use hard offset neo-brutalist shadows, extreme blob radii on cards, repeating-gradient stripes, or crude placeholder SVG mascots.
+- **NEVER** let headings sit closer to the previous section than their own content, clip popovers/menus inside `overflow-hidden`, let text overflow or touch viewport edges, or leave horizontal scroller cards flush against the edge.
+- **NEVER** add decorative motion clichés (pulsing dots on static labels, blinking cursors, auto-scrolling marquees, or overly bouncy overshoot springs).
+- **NEVER** write AI marketing slop (*"Supercharge"*, *"World-class"*, *"Next-generation"*, *"Not X. Y."* forced contrast, *"X theater"*, or em-dash overuse in short UI copy).
+- **NEVER** ship broken/empty `src` images, heavy text-obscuring photo washes, or `opacity: 0` elements gated on JS reveal handlers.
 
 ## Verification
 Always verify changes with:

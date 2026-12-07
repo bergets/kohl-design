@@ -161,6 +161,80 @@ Body: <p className="font-sans text-sm">Description text</p>`,
   <h3>kohl.design</h3>
 </Card>`,
   },
+  {
+    id: "anti-slop-readable-typography",
+    name: "Readable Measure, Hierarchy & No Tiny/Justified Prose",
+    level: "NEVER",
+    summary: "Never render body copy below 12px, use tight leading, wide tracking, ALL CAPS, or text-justify on prose, skip heading levels (h1 -> h3), or stack icon tiles above headings.",
+    rationale: "Keeping prose within --measure (58–66ch) with text-balance/text-pretty prevents orphan stub lines, uneven spacing rivers, and reading fatigue.",
+    correct: `<div className="max-w-[var(--measure)] space-y-2">
+  <h2 className="font-cooper text-2xl text-balance">Daily Rhythm</h2>
+  <p className="text-sm leading-relaxed text-pretty">Calm, legible body copy.</p>
+</div>`,
+    wrong: `<div className="w-full">
+  <div className="size-10 rounded-lg bg-primary/10 mb-2"><Icon /></div>
+  <h3 className="text-[10px] tracking-widest uppercase text-justify">DAILY RHYTHM</h3>
+</div>`,
+  },
+  {
+    id: "anti-slop-clean-contrast-and-surfaces",
+    name: "No Gradient Text, Washed-Out Gray Ink, or Surface Clichés",
+    level: "NEVER",
+    summary: "Never use bg-clip-text gradient headlines, low-contrast gray text on colored backgrounds, hard offset neo-brutalist shadows, extreme blob radii on cards, repeating-gradient stripes, or crude SVG mascots.",
+    rationale: "Colored surfaces require surface-matched foreground ink tokens for WCAG contrast; gimmick shadows and gradient text cheapen the craft.",
+    correct: `<div className="bg-pine-50 text-pine-900 dark:bg-pine-900 dark:text-pine-50 p-4 rounded-lg">
+  <h2 className="font-cooper text-2xl">Pine Surface</h2>
+</div>`,
+    wrong: `<div className="bg-pine-600 text-neutral-400 shadow-[4px_4px_0_#000] rounded-[44px]">
+  <h2 className="bg-gradient-to-r from-pine-300 to-crimson-300 bg-clip-text text-transparent">Title</h2>
+</div>`,
+  },
+  {
+    id: "anti-slop-layout-proximity-and-overflow",
+    name: "Respect Proximity, Padding & Overflow Boundaries",
+    level: "NEVER",
+    summary: "Never place a heading closer to the previous section than its own content, clip menus inside overflow-hidden, let text overflow or touch viewport edges, or leave scroller cards flush against the edge.",
+    rationale: "Clear grouping requires tighter spacing between a heading and its own content, plus safe container padding so menus and cards never clip.",
+    correct: `<section className="space-y-3 pt-8">
+  <h2 className="font-cooper text-2xl">Schedule</h2>
+  <div className="px-4 overflow-x-auto flex gap-3">...</div>
+</section>`,
+    wrong: `<section className="mb-8">...</section>
+<h2 className="mb-8">Schedule</h2>
+<div className="overflow-hidden"><DropdownMenu /></div>`,
+  },
+  {
+    id: "anti-slop-no-decorative-motion",
+    name: "No Decorative Motion Clichés",
+    level: "NEVER",
+    summary: "Never add pulsing status dots to static labels, blinking decorative cursors, auto-scrolling logo marquees, or overly bouncy overshoot springs on dialogs.",
+    rationale: "Motion should communicate real state or physical transitions. Reserve pulsing indicators strictly for genuine live-updating status.",
+    correct: `<span className="text-xs text-muted-foreground">All systems operational</span>`,
+    wrong: `<span className="inline-flex items-center gap-1.5">
+  <span className="size-2 rounded-full bg-emerald-500 animate-ping" />
+  Systems operational
+</span>`,
+  },
+  {
+    id: "anti-slop-human-copy",
+    name: "No AI Marketing Slop or Forced Contrast",
+    level: "NEVER",
+    summary: "Never write generic hype ('Supercharge', 'World-class', 'Next-generation'), forced contrast ('Not a feature. A platform.'), 'X theater' framing, or em-dash overuse in short UI copy.",
+    rationale: "Specific, plainspoken language builds trust; templated AI copy immediately signals low-effort generation.",
+    correct: `<p className="text-sm text-muted-foreground">Track naps, feeds, and milestones in one place.</p>`,
+    wrong: `<p className="text-sm">Supercharge your workflow — world-class, next-generation. Not an app. A platform.</p>`,
+  },
+  {
+    id: "anti-slop-resilient-imagery",
+    name: "No Broken Imagery or Opacity-Zero Traps",
+    level: "NEVER",
+    summary: "Never ship broken or empty image sources, heavy text-obscuring washes over photos, or opacity: 0 content gated on JS reveal handlers.",
+    rationale: "Content must be immediately visible and imagery must load cleanly with intentional framing.",
+    correct: `<img src="/books/fox/cover.jpg" alt="The Little Fox cover" className="object-cover" />`,
+    wrong: `<div className="opacity-0" data-reveal="true">
+  <img src="" alt="" />
+</div>`,
+  },
 ];
 
 export default function AntiSlopPage() {

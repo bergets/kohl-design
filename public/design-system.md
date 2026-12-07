@@ -109,6 +109,21 @@ The bad habits of generated AI interfaces to avoid, and what to do instead.
 
 9. `anti-slop-no-height-mismatch` **NEVER** Mix mismatched control heights in the same row (e.g. `Button size="sm"` next to `Input size="default"`, or arbitrary ad-hoc pixel overrides like `h-[34px]`). Always pass matching `size` props.
 
+10. `anti-slop-readable-typography` **NEVER** Render body copy below `12px`, apply tight leading, wide tracking, `text-justify`, or ALL CAPS to multi-line prose, skip heading levels (`h1` → `h3`), or stack rounded icon tiles above headings.
+    - *Rationale:* Comfortably sized type within `--measure` (`58–66ch`), paired with `text-balance` / `text-pretty` on headings and short copy, prevents orphan stub lines and reading fatigue.
+
+11. `anti-slop-clean-contrast-and-surfaces` **NEVER** Use gradient headlines (`bg-clip-text text-transparent`), low-contrast gray text on colored backgrounds, hard offset neo-brutalist shadows, extreme blob radii on cards, repeating-gradient stripes, or crude placeholder SVG mascots.
+    - *Rationale:* Always pair colored or tinted surfaces with surface-matched ink tokens that meet WCAG contrast rather than washed-out neutral grays.
+
+12. `anti-slop-layout-proximity-and-overflow` **NEVER** Place a section heading closer to the preceding section than its own content, clip dropdowns/popovers inside `overflow-hidden` parents, let text overflow or touch viewport edges, or leave horizontal scroller cards flush against the scroller edge without padding.
+
+13. `anti-slop-no-decorative-motion` **NEVER** Add pulsing status dots to static labels, decorative blinking cursors, auto-scrolling logo marquees, or overly bouncy/elastic overshoot springs on dialogs and drawers.
+    - *Rationale:* Reserve `<Badge dot pulse>` strictly for genuine live-updating state.
+
+14. `anti-slop-human-copy` **NEVER** Write AI marketing clichés (*"Supercharge"*, *"World-class"*, *"Next-generation"*, *"Enterprise-grade"*), forced contrast templates (*"Not a feature. A platform."*), *"X theater"* framing, or em-dash overuse in short UI copy.
+
+15. `anti-slop-resilient-imagery` **NEVER** Ship broken or empty `src` images, heavy text-obscuring washes over photography, or `opacity: 0` content blocks gated on JS reveal handlers.
+
 ---
 
 ## Page Shell Architecture
