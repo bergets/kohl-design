@@ -184,20 +184,20 @@ export default function Home() {
                       : { opacity: 0, y: -8, filter: "blur(4px)" }
                   }
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-6 sm:space-y-8"
+                  className="space-y-5 sm:space-y-6 text-center flex flex-col items-center max-w-2xl mx-auto"
                 >
                   <h1
-                    className={`${cooper.className} text-5xl sm:text-7xl md:text-8xl lg:text-[100px] xl:text-[116px] leading-[0.95] font-normal tracking-tight text-pine-900 dark:text-white max-w-5xl`}
+                    className={`${cooper.className} text-4xl sm:text-5xl md:text-6xl leading-[1.04] font-normal tracking-tight text-pine-900 dark:text-white text-balance`}
                   >
                     Care is visible.
                   </h1>
 
-                  <div className="space-y-5 max-w-2xl">
-                    <p className="text-xl sm:text-2xl md:text-3xl text-pine-800 dark:text-[#A8E3D2]">
+                  <div className="space-y-6 max-w-lg mx-auto">
+                    <p className="text-base sm:text-lg leading-relaxed text-pine-800/90 dark:text-[#A8E3D2] text-pretty">
                       Details build trust.
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-center gap-3">
                       <Button asChild size="default" variant="default">
                         <a
                           href="https://linkedin.com/in/henrikkohl"
@@ -250,10 +250,10 @@ export default function Home() {
                       : { opacity: 0, y: -8, filter: "blur(4px)" }
                   }
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-6 sm:space-y-8"
+                  className="space-y-5 sm:space-y-6 text-center flex flex-col items-center max-w-2xl mx-auto"
                 >
                   <h1
-                    className={`${cooper.className} text-5xl sm:text-7xl md:text-8xl lg:text-[100px] xl:text-[116px] leading-[0.95] font-normal tracking-tight text-pine-900 dark:text-white transition-colors duration-300 max-w-5xl`}
+                    className={`${cooper.className} text-4xl sm:text-5xl md:text-6xl leading-[1.04] font-normal tracking-tight text-pine-900 dark:text-white transition-colors duration-300 text-balance`}
                   >
                     <SpeakText
                       text="Exceed expectations."
@@ -262,11 +262,11 @@ export default function Home() {
                     />
                   </h1>
 
-                  <div className="space-y-6 max-w-2xl">
-                    <p className="text-lg sm:text-xl md:text-2xl leading-relaxed text-pine-800 dark:text-[#A8E3D2] text-pretty">
+                  <div className="space-y-7 max-w-lg mx-auto">
+                    <p className="text-base sm:text-lg leading-relaxed text-pine-800/90 dark:text-[#A8E3D2] text-pretty">
                       <SpeakText text="It’s great business." delay={0.55} />{" "}
                       <span>
-                        I help businesses exceed expectations by turning messy workflows into calm, dependable software, and building the systems that keep it that way.
+                        Turning messy workflows into calm, dependable software.
                       </span>
                     </p>
                     <motion.div
@@ -281,6 +281,7 @@ export default function Home() {
                         delay: shouldReduceMotion ? 0 : 0.92,
                         ease: [0.22, 1, 0.36, 1],
                       }}
+                      className="flex justify-center"
                     >
                       <Button asChild variant="default" size="lg">
                         <a
