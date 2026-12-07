@@ -260,14 +260,13 @@ export default function Home() {
                       emphasis={["expectations"]}
                       delay={0.1}
                     />
+                    <br />
+                    <SpeakText text="It’s great business." delay={0.55} />
                   </h1>
 
                   <div className="space-y-7 max-w-lg mx-auto">
                     <p className="text-base sm:text-lg leading-relaxed text-pine-800/90 dark:text-[#A8E3D2] text-pretty">
-                      <SpeakText text="It’s great business." delay={0.55} />{" "}
-                      <span>
-                        Turning messy workflows into calm, dependable software.
-                      </span>
+                      Turning messy workflows into calm, dependable software, built with care.
                     </p>
                     <motion.div
                       initial={
