@@ -26,6 +26,7 @@ const NOTES: NoteItem[] = [
     readingTime: "1 min read",
     snippet:
       "When building is cheap, you don't need to hedge for an imagined future—the cost to redo is low, and real-world learning is worth more than any sunk build cost.",
+    transitionName: "note-title-optimize-for-now",
   },
   {
     title: "Visualise Research",

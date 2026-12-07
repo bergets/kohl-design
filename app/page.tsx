@@ -70,6 +70,7 @@ const HOME_NOTES: HomeNoteItem[] = [
     title: "Optimize for Now",
     date: "Dec 4, 2026",
     href: "/notes/optimize-for-now",
+    transitionName: "note-title-optimize-for-now",
   },
   {
     title: "Visualise Research",
