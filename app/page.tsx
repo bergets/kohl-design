@@ -62,7 +62,7 @@ interface HomeNoteItem {
   title: string;
   date: string;
   href: string;
-  transitionName: string;
+  transitionName?: string;
 }
 
 const HOME_NOTES: HomeNoteItem[] = [
@@ -483,7 +483,11 @@ export default function Home() {
                 className="group flex items-baseline justify-between py-5 sm:py-6 gap-4 hover:pl-2 transition-all duration-200"
               >
                 <h3
-                  style={{ viewTransitionName: note.transitionName }}
+                  style={
+                    note.transitionName
+                      ? { viewTransitionName: note.transitionName }
+                      : undefined
+                  }
                   className={`${cooper.className} w-fit text-xl sm:text-2xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-pine-200 transition-colors`}
                 >
                   {note.title}

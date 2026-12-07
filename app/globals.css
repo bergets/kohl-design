@@ -973,4 +973,29 @@ a.inline-link:hover {
     height: 100%;
     width: auto;
   }
+
+  /* Non-morphing headings on list pages animate with page-content instead of snapping */
+  ::view-transition-old(page-title-work):only-child,
+  ::view-transition-old(page-title-projects):only-child,
+  ::view-transition-old(page-title-skills):only-child,
+  ::view-transition-old(page-title-notes):only-child,
+  ::view-transition-old(page-title-about):only-child,
+  ::view-transition-old(note-title-visualizing-research):only-child,
+  ::view-transition-old(note-title-canvas-and-harness):only-child,
+  ::view-transition-old(note-title-type-scale-modes):only-child,
+  ::view-transition-old(note-title-compound-design):only-child {
+    animation: vt-content-out 130ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-new(page-title-work):only-child,
+  ::view-transition-new(page-title-projects):only-child,
+  ::view-transition-new(page-title-skills):only-child,
+  ::view-transition-new(page-title-notes):only-child,
+  ::view-transition-new(page-title-about):only-child,
+  ::view-transition-new(note-title-visualizing-research):only-child,
+  ::view-transition-new(note-title-canvas-and-harness):only-child,
+  ::view-transition-new(note-title-type-scale-modes):only-child,
+  ::view-transition-new(note-title-compound-design):only-child {
+    animation: vt-content-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+  }
 }
