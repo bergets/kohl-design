@@ -15,7 +15,7 @@ export default function CanvasAndHarnessNotePage() {
     <div className="min-h-dvh flex flex-col justify-between relative z-10">
       <SiteHeader />
       <main className="flex-1 w-full flex flex-col justify-between px-6 sm:px-8 md:px-12 lg:px-14 pb-28 md:pb-14">
-        <div className="my-auto py-10 sm:py-16 w-full max-w-5xl mx-auto">
+        <div className="my-auto py-10 sm:py-16 w-full max-w-2xl mx-auto">
           <article className="w-full max-w-2xl space-y-8">
           <div className="space-y-4">
             <TransitionLink
@@ -39,7 +39,7 @@ export default function CanvasAndHarnessNotePage() {
 
           <div
             style={{ viewTransitionName: "page-content" }}
-            className="border-t border-border/60 pt-8 space-y-5 font-sans text-base text-foreground/90 leading-relaxed"
+            className="border-t border-border/60 pt-8 space-y-5 font-sans text-base text-foreground/90 leading-relaxed [&_p]:max-w-[62ch]"
           >
             <p>
               Chat is fine for asking a question, but it is a frustrating place

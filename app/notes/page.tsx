@@ -73,7 +73,7 @@ export default function NotesPage() {
       <main className="flex-1 w-full flex flex-col justify-between px-6 sm:px-8 md:px-12 lg:px-14 pb-6 sm:pb-8 md:pb-12 lg:pb-14">
 
       {/* Main Content Area */}
-      <div className="my-auto py-10 sm:py-16 w-full max-w-5xl mx-auto space-y-8 sm:space-y-12">
+      <div className="my-auto py-10 sm:py-16 w-full max-w-2xl mx-auto space-y-8 sm:space-y-12">
         <div className="space-y-4">
           <h1
             style={{ viewTransitionName: "page-title-notes" }}
@@ -81,7 +81,7 @@ export default function NotesPage() {
           >
             Notes
           </h1>
-          <p className="max-w-2xl text-base sm:text-lg text-pine-700/80 dark:text-pine-200/80 leading-relaxed font-sans">
+          <p className="max-w-[62ch] text-base sm:text-lg text-pine-700/80 dark:text-pine-200/80 leading-relaxed font-sans">
             Occasional writing on design, interfaces, and building for the web.
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function NotesPage() {
                       {note.title}
                     </h2>
                   </div>
-                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[62ch]">
                     {note.snippet}
                   </p>
                   <div className="flex items-center gap-3 pt-1 text-xs font-mono text-muted-foreground/70">

@@ -17,7 +17,7 @@ export default function AboutPage() {
       <main className="flex-1 w-full flex flex-col justify-between px-6 sm:px-8 md:px-12 lg:px-14 pb-6 sm:pb-8 md:pb-12 lg:pb-14">
 
       {/* Main Content Area */}
-      <div className="my-auto py-10 sm:py-16 w-full max-w-5xl mx-auto space-y-10 sm:space-y-14">
+      <div className="my-auto py-10 sm:py-16 w-full max-w-2xl mx-auto space-y-10 sm:space-y-14">
         <div className="space-y-4">
           <h1
             style={{ viewTransitionName: "page-title-about" }}
@@ -25,7 +25,7 @@ export default function AboutPage() {
           >
             About
           </h1>
-          <p className="text-xl sm:text-2xl text-pine-900 dark:text-white font-normal leading-relaxed">
+          <p className="text-xl sm:text-2xl text-pine-900 dark:text-white font-normal leading-relaxed max-w-[62ch]">
             I’m Henrik Kohl, a product designer based in Stockholm.
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function AboutPage() {
         {/* Bio Paragraphs */}
         <div
           style={{ viewTransitionName: "page-content" }}
-          className="space-y-6 text-base sm:text-lg text-muted-foreground leading-relaxed border-t border-pine-800/10 dark:border-[#3B7D6F]/25 pt-8"
+          className="space-y-6 text-base sm:text-lg text-muted-foreground leading-relaxed border-t border-pine-800/10 dark:border-[#3B7D6F]/25 pt-8 [&_p]:max-w-[62ch]"
         >
           <p>
             Good design starts with the people using what you build. I’ve worked across agencies, consulting, and product teams — taking products from early prototypes to launch, often wearing product and customer-facing hats along the way.
@@ -52,7 +52,7 @@ export default function AboutPage() {
             Colophon
           </h2>
 
-          <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed [&_p]:max-w-[62ch]">
             <p>
               A small corner of the web for trying ideas, maintaining a{" "}
               <Link href="/design-system" className="text-foreground underline underline-offset-4 hover:text-primary dark:hover:text-[#A8E3D2] transition-colors">

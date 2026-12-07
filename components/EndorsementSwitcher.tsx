@@ -54,7 +54,7 @@ export function EndorsementSwitcher({
             >
               “{current.highlight}”
             </p>
-            <p className="text-base sm:text-[17px] leading-relaxed text-pine-900/85 dark:text-neutral-200 text-pretty">
+            <p className="text-base sm:text-[17px] leading-relaxed text-pine-900/85 dark:text-neutral-200 max-w-[62ch] text-pretty">
               {current.body}
             </p>
             <footer className="pt-1 text-sm">

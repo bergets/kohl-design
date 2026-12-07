@@ -22,6 +22,7 @@ import {
   EndorsementSwitcher,
   type Endorsement,
 } from "@/components/EndorsementSwitcher";
+import { ScrollSettle } from "@/components/ScrollSettle";
 import { ArrowUpRight } from "lucide-react";
 
 interface ChapterItem {
@@ -313,7 +314,7 @@ export default function Home() {
         id="intro"
         className="w-full py-20 sm:py-28 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20"
       >
-        <div className="w-full max-w-2xl mx-auto">
+        <ScrollSettle className="w-full max-w-2xl mx-auto">
           {/* Signed Editorial Letter with Tactile Perspectives */}
           <div className="space-y-6">
             <Tabs defaultValue="bio" className="space-y-6">
@@ -335,7 +336,7 @@ export default function Home() {
 
               <TabsContent
                 value="bio"
-                className="space-y-5 text-base sm:text-[17px] leading-relaxed text-pine-900/90 dark:text-neutral-200 mt-0"
+                className="space-y-5 text-base sm:text-[17px] leading-relaxed text-pine-900/90 dark:text-neutral-200 max-w-[62ch] mt-0"
               >
                 <p>
                   I live in Stockholm with my family and lead design for core scheduling at{" "}
@@ -420,7 +421,7 @@ export default function Home() {
 
               <TabsContent
                 value="work"
-                className="space-y-5 text-base sm:text-[17px] leading-relaxed text-pine-900/90 dark:text-neutral-200 mt-0"
+                className="space-y-5 text-base sm:text-[17px] leading-relaxed text-pine-900/90 dark:text-neutral-200 max-w-[62ch] mt-0"
               >
                 <p>
                   I care about calm, legible software that respects people&apos;s attention and earns every pixel on screen.
@@ -443,7 +444,7 @@ export default function Home() {
 
             <SignatureStamp />
           </div>
-        </div>
+        </ScrollSettle>
       </section>
 
       {/* 
@@ -455,9 +456,9 @@ export default function Home() {
         aria-label="Endorsements"
         className="w-full py-16 sm:py-24 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20"
       >
-        <div className="w-full max-w-2xl mx-auto">
+        <ScrollSettle className="w-full max-w-2xl mx-auto">
           <EndorsementSwitcher endorsements={ENDORSEMENTS} />
-        </div>
+        </ScrollSettle>
       </section>
 
       {/* 
@@ -469,7 +470,7 @@ export default function Home() {
         id="realms"
         className="w-full py-20 sm:py-28 px-6 sm:px-8 md:px-12 lg:px-14 bg-pine-50/20 dark:bg-[#011612]/30 backdrop-blur-xs border-t border-border/70 dark:border-pine-400/20 space-y-16 sm:space-y-20"
       >
-        <div className="w-full max-w-2xl mx-auto space-y-6">
+        <ScrollSettle className="w-full max-w-2xl mx-auto space-y-6">
           <div className="flex items-center justify-between">
             <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
               Notes
@@ -500,9 +501,9 @@ export default function Home() {
               </TransitionLink>
             ))}
           </div>
-        </div>
+        </ScrollSettle>
 
-        <div className="w-full max-w-2xl mx-auto space-y-8">
+        <ScrollSettle className="w-full max-w-2xl mx-auto space-y-8">
           <div className="flex items-center justify-between">
             <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
               More
@@ -539,7 +540,7 @@ export default function Home() {
               </TransitionLink>
             ))}
           </div>
-        </div>
+        </ScrollSettle>
       </section>
       </main>
 
