@@ -332,36 +332,10 @@ export function ExploreSheet() {
               </motion.nav>
 
               {/* Footer Row */}
-              <div className="pt-4 px-3 border-t border-pine-800/10 dark:border-[#3B7D6F]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shrink-0">
+              <div className="pt-4 px-3 border-t border-pine-800/10 dark:border-[#3B7D6F]/30 text-xs shrink-0">
                 <span className="text-muted-foreground font-mono text-[11px]">
                   kohl.design · 2026
                 </span>
-
-                <div className="flex items-center gap-4 text-muted-foreground">
-                  <a
-                    href="https://linkedin.com/in/henrikkohl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary dark:hover:text-[#A8E3D2] transition-colors"
-                  >
-                    LinkedIn ↗
-                  </a>
-                  <a
-                    href="https://github.com/bergets"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary dark:hover:text-[#A8E3D2] transition-colors"
-                  >
-                    GitHub ↗
-                  </a>
-                  <Link
-                    href="/design-system"
-                    onClick={() => setIsOpen(false)}
-                    className="hover:text-primary dark:hover:text-[#A8E3D2] transition-colors"
-                  >
-                    Design System ↗
-                  </Link>
-                </div>
               </div>
             </motion.div>
           </div>
