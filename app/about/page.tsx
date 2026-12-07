@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ScrollSettle } from "@/components/ScrollSettle";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -35,34 +36,46 @@ export default function AboutPage() {
           style={{ viewTransitionName: "page-content" }}
           className="space-y-6 text-base sm:text-lg text-muted-foreground leading-relaxed border-t border-pine-800/10 dark:border-[#3B7D6F]/25 pt-8 [&_p]:max-w-[62ch]"
         >
-          <p>
-            Good design starts with the people using what you build. I’ve worked across agencies, consulting, and product teams — taking products from early prototypes to launch, often wearing product and customer-facing hats along the way.
-          </p>
-          <p>
-            I like considered software: clear typography, calm layouts, and interactions that respond as expected.
-          </p>
-          <p>
-            Outside of work, I’m with my two kids, drinking good coffee, at the gym, watching Bajen, or tinkering with small web tools and coding agents.
-          </p>
+          <ScrollSettle>
+            <p>
+              Good design starts with the people using what you build. I’ve worked across agencies, consulting, and product teams — taking products from early prototypes to launch, often wearing product and customer-facing hats along the way.
+            </p>
+          </ScrollSettle>
+          <ScrollSettle>
+            <p>
+              I like considered software: clear typography, calm layouts, and interactions that respond as expected.
+            </p>
+          </ScrollSettle>
+          <ScrollSettle>
+            <p>
+              Outside of work, I’m with my two kids, drinking good coffee, at the gym, watching Bajen, or tinkering with small web tools and coding agents.
+            </p>
+          </ScrollSettle>
         </div>
 
         {/* Colophon Section */}
         <section className="border-t border-pine-800/10 dark:border-[#3B7D6F]/25 pt-8 space-y-5">
-          <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
-            Colophon
-          </h2>
+          <ScrollSettle>
+            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+              Colophon
+            </h2>
+          </ScrollSettle>
 
           <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed [&_p]:max-w-[62ch]">
-            <p>
-              A small corner of the web for trying ideas, maintaining a{" "}
-              <Link href="/design-system" className="text-foreground underline underline-offset-4 hover:text-primary dark:hover:text-[#A8E3D2] transition-colors">
-                design system
-              </Link>
-              , and building alongside coding agents.
-            </p>
-            <p>
-              Set in <span className="text-foreground font-medium">Cooper</span> and <span className="text-foreground font-medium">DM Sans</span>, paired with Pine, Crimson, and a slow WebGL shader.
-            </p>
+            <ScrollSettle>
+              <p>
+                A small corner of the web for trying ideas, maintaining a{" "}
+                <Link href="/design-system" className="text-foreground underline underline-offset-4 hover:text-primary dark:hover:text-[#A8E3D2] transition-colors">
+                  design system
+                </Link>
+                , and building alongside coding agents.
+              </p>
+            </ScrollSettle>
+            <ScrollSettle>
+              <p>
+                Set in <span className="text-foreground font-medium">Cooper</span> and <span className="text-foreground font-medium">DM Sans</span>, paired with Pine, Crimson, and a slow WebGL shader.
+              </p>
+            </ScrollSettle>
           </div>
 
           <div className="flex flex-wrap items-center gap-5 pt-2 text-sm">

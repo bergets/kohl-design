@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { BrandFlower } from "@/components/BrandFlower";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Card } from "@/components/ui/card";
+import { ScrollSettle } from "@/components/ScrollSettle";
 import { PLAYGROUND_EXPERIMENTS } from "@/app/playground/experiments";
 import { ArrowUpRight, Gavel, GitBranch, Layers, Sparkles, Type } from "lucide-react";
 
@@ -104,19 +105,22 @@ export default function ProjectsPage() {
                   "group flex items-start justify-between gap-4 py-6 sm:py-7 hover:pl-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
                 return project.external ? (
-                  <a
-                    key={project.title}
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={rowClassName}
-                  >
-                    {content}
-                  </a>
+                  <ScrollSettle key={project.title}>
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={rowClassName}
+                    >
+                      {content}
+                    </a>
+                  </ScrollSettle>
                 ) : (
-                  <Link key={project.title} href={project.href} className={rowClassName}>
-                    {content}
-                  </Link>
+                  <ScrollSettle key={project.title}>
+                    <Link href={project.href} className={rowClassName}>
+                      {content}
+                    </Link>
+                  </ScrollSettle>
                 );
               })}
             </div>
@@ -124,46 +128,49 @@ export default function ProjectsPage() {
 
           {/* Playground Experiments */}
           <section className="space-y-4">
-            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
-              Playground
-            </h2>
+            <ScrollSettle>
+              <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+                Playground
+              </h2>
+            </ScrollSettle>
             <Card variant="default" className="p-0 overflow-hidden gap-0">
               <div className="divide-y divide-border/60">
                 {PLAYGROUND_EXPERIMENTS.map((experiment) => (
-                  <Link
-                    key={experiment.slug}
-                    href={experiment.href}
-                    className="group flex items-start justify-between gap-4 p-5 sm:p-6 transition-colors hover:bg-pine-50/50 dark:hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="size-10 rounded-xl bg-background border border-border/70 dark:border-pine-400/25 shadow-2xs flex items-center justify-center shrink-0 mt-0.5 text-emblem">
-                        {experiment.slug === "shaders" ? (
-                          <Sparkles className="size-5 stroke-[1.5]" />
-                        ) : experiment.slug === "type-sandbox" ? (
-                          <Type className="size-5 stroke-[1.5]" />
-                        ) : experiment.slug === "branching-critique" ? (
-                          <GitBranch className="size-5 stroke-[1.5]" />
-                        ) : experiment.slug === "research-artifacts" ? (
-                          <Layers className="size-5 stroke-[1.5]" />
-                        ) : (
-                          <Gavel className="size-5 stroke-[1.5]" />
-                        )}
-                      </div>
-                      <div className="space-y-1">
-                        <div className="flex items-baseline gap-2.5 flex-wrap">
-                          <span className="text-base font-semibold text-foreground group-hover:text-primary dark:group-hover:text-emblem transition-colors">
-                            {experiment.title}
-                          </span>
-                          <span className="text-xs text-muted-foreground">
-                            {experiment.status}
-                          </span>
+                  <ScrollSettle key={experiment.slug}>
+                    <Link
+                      href={experiment.href}
+                      className="group flex items-start justify-between gap-4 p-5 sm:p-6 transition-colors hover:bg-pine-50/50 dark:hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <div className="flex items-start gap-4">
+                        <div className="size-10 rounded-xl bg-background border border-border/70 dark:border-pine-400/25 shadow-2xs flex items-center justify-center shrink-0 mt-0.5 text-emblem">
+                          {experiment.slug === "shaders" ? (
+                            <Sparkles className="size-5 stroke-[1.5]" />
+                          ) : experiment.slug === "type-sandbox" ? (
+                            <Type className="size-5 stroke-[1.5]" />
+                          ) : experiment.slug === "branching-critique" ? (
+                            <GitBranch className="size-5 stroke-[1.5]" />
+                          ) : experiment.slug === "research-artifacts" ? (
+                            <Layers className="size-5 stroke-[1.5]" />
+                          ) : (
+                            <Gavel className="size-5 stroke-[1.5]" />
+                          )}
                         </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
-                          {experiment.summary}
-                        </p>
+                        <div className="space-y-1">
+                          <div className="flex items-baseline gap-2.5 flex-wrap">
+                            <span className="text-base font-semibold text-foreground group-hover:text-primary dark:group-hover:text-emblem transition-colors">
+                              {experiment.title}
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {experiment.status}
+                            </span>
+                          </div>
+                          <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
+                            {experiment.summary}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  </Link>
+                    </Link>
+                  </ScrollSettle>
                 ))}
               </div>
             </Card>

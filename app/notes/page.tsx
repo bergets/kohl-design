@@ -3,6 +3,7 @@ import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TransitionLink } from "@/components/TransitionLink";
+import { ScrollSettle } from "@/components/ScrollSettle";
 
 export const metadata: Metadata = {
   title: "Notes & Writing — kohl.design",
@@ -97,34 +98,35 @@ export default function NotesPage() {
             </p>
           ) : (
             NOTES.map((note) => (
-              <TransitionLink
-                key={note.title}
-                href={note.href}
-                className="block group py-6 sm:py-8 space-y-2 transition-colors"
-              >
-                <article className="space-y-2">
-                  <div className="flex items-center justify-between gap-4">
-                    <h2
-                      style={
-                        note.transitionName
-                          ? { viewTransitionName: note.transitionName }
-                          : undefined
-                      }
-                      className={`${cooper.className} w-fit text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-[#A8E3D2] transition-colors`}
-                    >
-                      {note.title}
-                    </h2>
-                  </div>
-                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[62ch]">
-                    {note.snippet}
-                  </p>
-                  <div className="flex items-center gap-3 pt-1 text-xs font-mono text-muted-foreground/70">
-                    <span>{note.date}</span>
-                    <span>·</span>
-                    <span>{note.readingTime}</span>
-                  </div>
-                </article>
-              </TransitionLink>
+              <ScrollSettle key={note.title}>
+                <TransitionLink
+                  href={note.href}
+                  className="block group py-6 sm:py-8 space-y-2 transition-colors"
+                >
+                  <article className="space-y-2">
+                    <div className="flex items-center justify-between gap-4">
+                      <h2
+                        style={
+                          note.transitionName
+                            ? { viewTransitionName: note.transitionName }
+                            : undefined
+                        }
+                        className={`${cooper.className} w-fit text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-[#A8E3D2] transition-colors`}
+                      >
+                        {note.title}
+                      </h2>
+                    </div>
+                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[62ch]">
+                      {note.snippet}
+                    </p>
+                    <div className="flex items-center gap-3 pt-1 text-xs font-mono text-muted-foreground/70">
+                      <span>{note.date}</span>
+                      <span>·</span>
+                      <span>{note.readingTime}</span>
+                    </div>
+                  </article>
+                </TransitionLink>
+              </ScrollSettle>
             ))
           )}
         </div>

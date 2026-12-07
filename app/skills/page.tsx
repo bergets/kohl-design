@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ScrollSettle } from "@/components/ScrollSettle";
 import { SITE_URL, SKILLS_DATA } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -46,51 +47,50 @@ export default function SkillsPage() {
                 : skill.rawUrl;
 
               return (
-                <li
-                  key={skill.name}
-                  className="py-5 sm:py-6 flex items-start justify-between gap-4"
-                >
-                  <div className="space-y-1.5 min-w-0">
+                <li key={skill.name}>
+                  <ScrollSettle className="py-5 sm:py-6 flex items-start justify-between gap-4">
+                    <div className="space-y-1.5 min-w-0">
+                      <a
+                        href={skill.href}
+                        target={skill.external ? "_blank" : undefined}
+                        rel={skill.external ? "noopener noreferrer" : undefined}
+                        className={`${cooper.className} inline-block text-xl sm:text-2xl md:text-[26px] font-normal tracking-tight text-foreground hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs`}
+                      >
+                        {skill.name}
+                      </a>
+                      <p className="text-sm text-muted-foreground leading-relaxed max-w-[62ch] font-sans">
+                        {skill.description}
+                      </p>
+                      {(skill.installCommand || rawPath) && (
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs font-mono text-muted-foreground">
+                          {skill.installCommand && (
+                            <code className="text-foreground/80">
+                              {skill.installCommand}
+                            </code>
+                          )}
+                          {rawPath && (
+                            <a
+                              href={rawPath}
+                              className="underline underline-offset-4 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
+                            >
+                              SKILL.md
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
                     <a
                       href={skill.href}
                       target={skill.external ? "_blank" : undefined}
                       rel={skill.external ? "noopener noreferrer" : undefined}
-                      className={`${cooper.className} inline-block text-xl sm:text-2xl md:text-[26px] font-normal tracking-tight text-foreground hover:text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs`}
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      className="text-base sm:text-lg text-muted-foreground hover:text-foreground transition-all duration-200 shrink-0 pt-1"
                     >
-                      {skill.name}
+                      ↗
                     </a>
-                    <p className="text-sm text-muted-foreground leading-relaxed max-w-[62ch] font-sans">
-                      {skill.description}
-                    </p>
-                    {(skill.installCommand || rawPath) && (
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs font-mono text-muted-foreground">
-                        {skill.installCommand && (
-                          <code className="text-foreground/80">
-                            {skill.installCommand}
-                          </code>
-                        )}
-                        {rawPath && (
-                          <a
-                            href={rawPath}
-                            className="underline underline-offset-4 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs"
-                          >
-                            SKILL.md
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  <a
-                    href={skill.href}
-                    target={skill.external ? "_blank" : undefined}
-                    rel={skill.external ? "noopener noreferrer" : undefined}
-                    aria-hidden="true"
-                    tabIndex={-1}
-                    className="text-base sm:text-lg text-muted-foreground hover:text-foreground transition-all duration-200 shrink-0 pt-1"
-                  >
-                    ↗
-                  </a>
+                  </ScrollSettle>
                 </li>
               );
             })}

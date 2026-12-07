@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { ScrollSettle } from "@/components/ScrollSettle";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -237,82 +238,90 @@ export default function WorkPage() {
 
           {/* Selected Work from Portfolio */}
           <section className="space-y-4">
-            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
-              What I’ve worked on
-            </h2>
+            <ScrollSettle>
+              <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+                What I’ve worked on
+              </h2>
+            </ScrollSettle>
             <div className="border-t border-pine-800/10 dark:border-[#3B7D6F]/25 divide-y divide-pine-800/10 dark:divide-[#3B7D6F]/25">
               {SELECTED_WORK.map((item) => (
-                <div key={item.title} className="py-6 sm:py-7 space-y-2">
-                  <div className="space-y-1">
-                    <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-foreground`}>
-                      {item.title}
-                    </h3>
-                    <p className="font-mono text-xs text-muted-foreground">
-                      {item.context}
-                    </p>
-                  </div>
-                  <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
-                    {item.summary}
-                  </p>
-                  {item.outcome && (
+                <ScrollSettle key={item.title}>
+                  <div className="py-6 sm:py-7 space-y-2">
+                    <div className="space-y-1">
+                      <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-foreground`}>
+                        {item.title}
+                      </h3>
+                      <p className="font-mono text-xs text-muted-foreground">
+                        {item.context}
+                      </p>
+                    </div>
                     <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
-                      {item.outcome}
+                      {item.summary}
                     </p>
-                  )}
-                </div>
+                    {item.outcome && (
+                      <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+                        {item.outcome}
+                      </p>
+                    )}
+                  </div>
+                </ScrollSettle>
               ))}
             </div>
           </section>
 
           {/* Experience Timeline */}
           <section className="space-y-4">
-            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
-              Experience
-            </h2>
+            <ScrollSettle>
+              <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+                Experience
+              </h2>
+            </ScrollSettle>
             <div className="border-t border-pine-800/10 dark:border-[#3B7D6F]/25 divide-y divide-pine-800/10 dark:divide-[#3B7D6F]/25">
               {CAREER_EXPERIENCES.map((exp) => (
-                <div key={exp.company} className="py-6 sm:py-7 space-y-5">
-                    <div className="space-y-1">
-                      <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-foreground`}>
-                        {exp.company}
-                      </h3>
-                      <p className="font-mono text-xs text-muted-foreground">
-                        {exp.location}
-                        {exp.totalDuration ? ` · ${exp.totalDuration}` : ""}
-                      </p>
-                      {exp.overview && (
-                        <p className="text-xs text-muted-foreground pt-1">
-                          {exp.overview}
+                <ScrollSettle key={exp.company}>
+                  <div className="py-6 sm:py-7 space-y-5">
+                      <div className="space-y-1">
+                        <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-foreground`}>
+                          {exp.company}
+                        </h3>
+                        <p className="font-mono text-xs text-muted-foreground">
+                          {exp.location}
+                          {exp.totalDuration ? ` · ${exp.totalDuration}` : ""}
                         </p>
-                      )}
-                    </div>
+                        {exp.overview && (
+                          <p className="text-xs text-muted-foreground pt-1">
+                            {exp.overview}
+                          </p>
+                        )}
+                      </div>
 
-                    <div className="space-y-4">
-                      {exp.roles.map((role) => (
-                        <div key={role.title} className="space-y-1.5">
-                          <div className="space-y-0.5">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <h4 className="text-sm sm:text-base font-semibold text-foreground">
-                                {role.title}
-                              </h4>
-                              {role.isCurrent && (
-                                <Badge variant="default" size="sm">
-                                  Current
-                                </Badge>
-                              )}
+                      <div className="space-y-4">
+                        {exp.roles.map((role) => (
+                          <div key={role.title} className="space-y-1.5">
+                            <div className="space-y-0.5">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <h4 className="text-sm sm:text-base font-semibold text-foreground">
+                                  {role.title}
+                                </h4>
+                                {role.isCurrent && (
+                                  <Badge variant="default" size="sm">
+                                    Current
+                                  </Badge>
+                                )}
+                              </div>
+                              <p className="font-mono text-xs text-muted-foreground">
+                                {role.period}
+                                {role.type ? ` · ${role.type}` : ""}
+                              </p>
                             </div>
-                            <p className="font-mono text-xs text-muted-foreground">
-                              {role.period}
-                              {role.type ? ` · ${role.type}` : ""}
+                            <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+                              {role.description}
                             </p>
                           </div>
-                          <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
-                            {role.description}
-                          </p>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                </ScrollSettle>
               ))}
             </div>
           </section>
