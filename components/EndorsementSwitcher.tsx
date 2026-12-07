@@ -50,7 +50,7 @@ export function EndorsementSwitcher({
             className="space-y-4 max-w-2xl"
           >
             <p
-              className={`${cooper.className} text-2xl sm:text-3xl font-normal tracking-tight text-pine-900 dark:text-white text-balance`}
+              className={`${cooper.className} text-xl sm:text-2xl font-normal tracking-tight text-pine-900 dark:text-white`}
             >
               “{current.highlight}”
             </p>
