@@ -10,10 +10,7 @@ import { BrandFlower } from "@/components/BrandFlower";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import {
-  SignatureStamp,
-  StockholmHorizon,
-} from "@/components/HomePersonalTouches";
+import { SignatureStamp } from "@/components/HomePersonalTouches";
 import { SpeakText } from "@/components/SpeakText";
 import {
   usePetalCatchGame,
@@ -159,7 +156,7 @@ export default function Home() {
           onCatch={petalGame.handleCatch}
         />
 
-        <section className="pt-32 sm:pt-44 md:pt-52 pb-28 sm:pb-36 md:pb-44 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
+        <section className="pt-40 sm:pt-52 md:pt-60 pb-36 sm:pb-44 md:pb-52 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
           {/* Hero Headline & CTA */}
           <div className="w-full relative z-10 max-w-5xl mx-auto">
             <AnimatePresence mode="wait" initial={false}>
@@ -542,93 +539,84 @@ export default function Home() {
         ========================================================================
       */}
       <footer className="w-full py-10 sm:py-12 px-6 sm:px-8 md:px-12 lg:px-14 border-t border-border/70 dark:border-pine-400/20 text-xs">
-        <div className="max-w-5xl mx-auto space-y-10">
-          <div className="max-w-sm">
-            <StockholmHorizon />
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <BrandFlower className="size-4 text-pine-600 dark:text-[#8AD0BE]" />
+            <span className="font-mono text-pine-600 dark:text-[#6FB4A3]">
+              kohl.design · Henrik Köhl · Stockholm, Sweden
+            </span>
           </div>
 
-          <div className="pt-6 border-t border-border/60 dark:border-pine-400/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <BrandFlower className="size-4 text-pine-600 dark:text-[#8AD0BE]" />
-              <span className="font-mono text-pine-600 dark:text-[#6FB4A3]">
-                kohl.design · Henrik Köhl · Stockholm, Sweden
-              </span>
-              {!petalGame.isActive && (
-                <>
-                  <span aria-hidden="true" className="text-pine-600/50 dark:text-[#6FB4A3]/50">·</span>
-                  <PetalCatchControl
-                    isActive={petalGame.isActive}
-                    score={petalGame.score}
-                    timeLeft={petalGame.timeLeft}
-                    completed={petalGame.completed}
-                    onStart={petalGame.start}
-                    onStop={petalGame.stop}
-                  />
-                </>
-              )}
-            </div>
-
-            <nav aria-label="Site navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
-              <Link
-                href="/work"
-                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-              >
-                Work
-              </Link>
-              <Link
-                href="/projects"
-                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-              >
-                Projects
-              </Link>
-              <Link
-                href="/skills"
-                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-              >
-                Skills
-              </Link>
-              <Link
-                href="/notes"
-                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-              >
-                Notes
-              </Link>
-              <Link
-                href="/about"
-                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-              >
-                About
-              </Link>
-              <Link
-                href="/design-system"
-                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-              >
-                Design System
-              </Link>
-              <a
-                href="/llms.txt"
-                className="font-mono text-pine-600/80 dark:text-[#8AD0BE]/80 hover:text-primary dark:hover:text-white transition-colors"
-              >
-                llms.txt
-              </a>
-              <a
-                href="https://linkedin.com/in/henrikkohl"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-pine-900 dark:text-white hover:underline transition-colors"
-              >
-                LinkedIn ↗
-              </a>
-              <a
-                href="https://github.com/bergets"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
-              >
-                GitHub ↗
-              </a>
-            </nav>
-          </div>
+          <nav aria-label="Site navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
+            <Link
+              href="/work"
+              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+            >
+              Work
+            </Link>
+            <Link
+              href="/projects"
+              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+            >
+              Projects
+            </Link>
+            <Link
+              href="/skills"
+              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+            >
+              Skills
+            </Link>
+            <Link
+              href="/notes"
+              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+            >
+              Notes
+            </Link>
+            <Link
+              href="/about"
+              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+            >
+              About
+            </Link>
+            <Link
+              href="/design-system"
+              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+            >
+              Design System
+            </Link>
+            <a
+              href="/llms.txt"
+              className="font-mono text-pine-600/80 dark:text-[#8AD0BE]/80 hover:text-primary dark:hover:text-white transition-colors"
+            >
+              llms.txt
+            </a>
+            <a
+              href="https://linkedin.com/in/henrikkohl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-pine-900 dark:text-white hover:underline transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href="https://github.com/bergets"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-pine-600 dark:text-[#8AD0BE] hover:text-primary dark:hover:text-white transition-colors"
+            >
+              GitHub ↗
+            </a>
+            {!petalGame.isActive && (
+              <PetalCatchControl
+                isActive={petalGame.isActive}
+                score={petalGame.score}
+                timeLeft={petalGame.timeLeft}
+                completed={petalGame.completed}
+                onStart={petalGame.start}
+                onStop={petalGame.stop}
+              />
+            )}
+          </nav>
         </div>
       </footer>
     </div>
