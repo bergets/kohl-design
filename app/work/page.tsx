@@ -154,13 +154,13 @@ const CAREER_EXPERIENCES: CompanyExperience[] = [
 ];
 
 const BRAND_LOGOS = [
-  { name: "Quinyx", src: "/logos/quinyx.svg", className: "h-6 sm:h-7" },
-  { name: "Aditro", src: "/logos/aditro.png", className: "h-5 sm:h-6" },
-  { name: "SD Worx", src: "/logos/sd-worx.png", className: "h-6 sm:h-7" },
-  { name: "Nordnet", src: "/logos/nordnet.svg", className: "h-4 sm:h-5" },
-  { name: "MediaTek", src: "/logos/mediatek.svg", className: "h-5 sm:h-6" },
-  { name: "Libero", src: "/logos/libero.svg", className: "h-6 sm:h-7" },
-  { name: "Vera & John", src: "/logos/verajohn.png", className: "h-9 sm:h-10" },
+  { name: "Quinyx", src: "/logos/quinyx.svg", className: "h-5 sm:h-6" },
+  { name: "Aditro", src: "/logos/aditro.png", className: "h-4 sm:h-5" },
+  { name: "SD Worx", src: "/logos/sd-worx.png", className: "h-5 sm:h-6" },
+  { name: "Nordnet", src: "/logos/nordnet.svg", className: "h-3.5 sm:h-4" },
+  { name: "MediaTek", src: "/logos/mediatek.svg", className: "h-4 sm:h-5" },
+  { name: "Libero", src: "/logos/libero.svg", className: "h-5 sm:h-6" },
+  { name: "Vera & John", src: "/logos/verajohn.png", className: "h-7 sm:h-8" },
 ];
 
 export default function WorkPage() {
@@ -177,7 +177,7 @@ export default function WorkPage() {
             >
               Work
             </h1>
-            <p className="max-w-[62ch] text-base sm:text-lg text-pine-700/80 dark:text-pine-200/80 leading-relaxed font-sans">
+            <p className="text-base sm:text-lg text-pine-700/80 dark:text-pine-200/80 leading-relaxed font-sans">
               Over a decade designing products, HR and workforce tools, and mobile apps in Stockholm.
             </p>
             <div className="pt-2">
@@ -222,14 +222,14 @@ export default function WorkPage() {
               </div>
             </div>
 
-            {/* Desktop: clean single-row strip */}
-            <div className="hidden md:flex items-center justify-between gap-8">
+            {/* Desktop: clean wrapped strip contained within column */}
+            <div className="hidden md:flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
               {BRAND_LOGOS.map((logo) => (
                 <img
                   key={logo.name}
                   src={logo.src}
                   alt={logo.name}
-                  className={`${logo.className} w-auto object-contain grayscale brightness-0 dark:invert opacity-65 hover:opacity-100 transition-opacity`}
+                  className={`${logo.className} w-auto shrink-0 object-contain grayscale brightness-0 dark:invert opacity-65 hover:opacity-100 transition-opacity`}
                 />
               ))}
             </div>
@@ -243,15 +243,15 @@ export default function WorkPage() {
             <div className="border-t border-pine-800/10 dark:border-[#3B7D6F]/25 divide-y divide-pine-800/10 dark:divide-[#3B7D6F]/25">
               {SELECTED_WORK.map((item) => (
                 <div key={item.title} className="py-6 sm:py-7 space-y-2">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <div className="space-y-1">
                     <h3 className={`${cooper.className} text-xl sm:text-2xl font-normal text-foreground`}>
                       {item.title}
                     </h3>
-                    <span className="font-mono text-xs text-muted-foreground">
+                    <p className="font-mono text-xs text-muted-foreground">
                       {item.context}
-                    </span>
+                    </p>
                   </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-[62ch]">
+                  <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
                     {item.summary}
                   </p>
                   {item.outcome && (
@@ -292,7 +292,7 @@ export default function WorkPage() {
                     <div className="space-y-4">
                       {exp.roles.map((role) => (
                         <div key={role.title} className="space-y-1.5">
-                          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
                             <div className="flex items-center gap-2 flex-wrap">
                               <h4 className="text-sm sm:text-base font-semibold text-foreground">
                                 {role.title}
@@ -303,12 +303,12 @@ export default function WorkPage() {
                                 </Badge>
                               )}
                             </div>
-                            <span className="text-xs text-muted-foreground">
+                            <span className="text-xs text-muted-foreground shrink-0 whitespace-nowrap">
                               {role.period}
                               {role.type ? ` · ${role.type}` : ""}
                             </span>
                           </div>
-                          <p className="text-sm text-muted-foreground leading-relaxed max-w-[62ch]">
+                          <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
                             {role.description}
                           </p>
                         </div>
