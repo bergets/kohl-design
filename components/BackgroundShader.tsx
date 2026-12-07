@@ -36,20 +36,21 @@ void main() {
   vec2 aspect = vec2(u_resolution.x / max(u_resolution.y, 1.0), 1.0);
   vec2 p = (uv - vec2(0.68, 0.45)) * aspect;
 
-  float t = u_time * 0.18;
+  float t = u_time * 0.34;
 
-  // Dappled conservatory leaf shadows drifting in slow breeze
-  float sway = noise(p * 2.2 + vec2(t * 0.6, -t * 0.4));
-  float angle = atan(p.y, p.x) + sway * 0.45;
+  // Dappled conservatory leaf shadows drifting in breeze
+  float sway = noise(p * 2.2 + vec2(t * 0.85, -t * 0.55));
+  float angle = atan(p.y, p.x) + sway * 0.72;
   float dist = length(p);
 
   // Overlapping botanical frond lobes
-  float frondA = sin(angle * 7.0 + dist * 4.5 - t);
-  float frondB = cos(angle * 5.0 - dist * 3.2 + t * 0.8);
+  float frondA = sin(angle * 7.0 + dist * 4.5 - t * 1.15);
+  float frondB = cos(angle * 5.0 - dist * 3.2 + t * 0.95);
   float shadow = smoothstep(-0.2, 0.75, frondA * 0.55 + frondB * 0.45);
 
   // Sun-warmed diagonal light beam from top-right
-  float sunBeam = smoothstep(1.3, 0.1, length((uv - vec2(0.82, 0.85)) * aspect));
+  vec2 sunOrigin = vec2(0.82 + sin(t * 0.5) * 0.04, 0.85 + cos(t * 0.4) * 0.03);
+  float sunBeam = smoothstep(1.3, 0.1, length((uv - sunOrigin) * aspect));
   float dapple = mix(0.25, 1.0, shadow) * sunBeam;
 
   // Paper fiber grain
@@ -86,7 +87,7 @@ export default function BackgroundShader() {
             <ShaderMount
                 key={isDark ? "dark" : "light"}
                 fragmentShader={SUNPRINT_FRAGMENT_SHADER}
-                speed={0.55}
+                speed={1.0}
                 uniforms={{
                     u_colorBack: isDark ? [0.004, 0.075, 0.06, 1] : [0.965, 0.98, 0.975, 1],
                     u_colorWash: isDark ? [0.02, 0.22, 0.17, 1] : [0.8, 0.9, 0.87, 1],
