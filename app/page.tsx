@@ -5,7 +5,6 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cooper } from "./fonts";
 import { SiteHeader } from "@/components/SiteHeader";
-import BackgroundShader from "@/components/BackgroundShader";
 import { BrandFlower } from "@/components/BrandFlower";
 import { ShaderBrandFlower } from "@/components/ShaderBrandFlower";
 import { Button } from "@/components/ui/button";
@@ -157,7 +156,6 @@ export default function Home() {
         ========================================================================
       */}
       <div className="relative overflow-hidden">
-        <BackgroundShader />
         <PetalCatchOverlay
           isActive={petalGame.isActive}
           completed={petalGame.completed}
