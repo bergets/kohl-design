@@ -23,6 +23,7 @@ import {
   type Endorsement,
 } from "@/components/EndorsementSwitcher";
 import { ScrollSettle } from "@/components/ScrollSettle";
+import { HomeCanvas } from "@/components/HomeCanvas";
 import { playTactileClick } from "@/lib/tactile-sound";
 import { ArrowUpRight } from "lucide-react";
 
@@ -113,6 +114,7 @@ export default function Home() {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const petalGame = usePetalCatchGame();
+  const [viewMode, setViewMode] = React.useState<"read" | "canvas">("read");
 
   return (
     <div ref={containerRef} className="relative z-10 w-full min-h-dvh flex flex-col">
@@ -134,7 +136,20 @@ export default function Home() {
             <span className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-700 dark:text-[#A8E3D2] tabular-nums">
               {String(petalGame.score).padStart(2, "0")} · {Math.ceil(petalGame.timeLeft)}s
             </span>
-          ) : null
+          ) : (
+            <Tabs
+              value={viewMode}
+              onValueChange={(value) => {
+                playTactileClick();
+                setViewMode(value as "read" | "canvas");
+              }}
+            >
+              <TabsList variant="tactile" size="sm">
+                <TabsTrigger value="read">Read</TabsTrigger>
+                <TabsTrigger value="canvas">Canvas</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          )
         }
         rightSlot={
           petalGame.isActive && !petalGame.completed ? (
@@ -149,6 +164,25 @@ export default function Home() {
         }
       />
 
+      {viewMode === "canvas" ? (
+        <main className="relative flex-1">
+          <PetalCatchOverlay
+            isActive={petalGame.isActive}
+            completed={petalGame.completed}
+            onCatch={petalGame.handleCatch}
+          />
+          <HomeCanvas
+            notes={HOME_NOTES}
+            chapters={DIRECTORY_CHAPTERS}
+            endorsements={ENDORSEMENTS}
+            isPetalGameActive={petalGame.isActive}
+            onTogglePetalGame={() =>
+              petalGame.isActive ? petalGame.stop() : petalGame.start()
+            }
+          />
+        </main>
+      ) : (
+      <>
       <main className="flex-1">
 
       {/* 
@@ -674,6 +708,8 @@ export default function Home() {
           </nav>
         </div>
       </footer>
+      </>
+      )}
     </div>
   );
 }
