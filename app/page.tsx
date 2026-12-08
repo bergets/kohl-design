@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cooper } from "./fonts";
 import { SiteHeader } from "@/components/SiteHeader";
+import { ExploreSheet } from "@/components/ExploreSheet";
 import { BrandFlower } from "@/components/BrandFlower";
 import { ShaderBrandFlower } from "@/components/ShaderBrandFlower";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ import {
 import { ScrollSettle } from "@/components/ScrollSettle";
 import { HomeCanvas } from "@/components/HomeCanvas";
 import { playTactileClick } from "@/lib/tactile-sound";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, AlignLeft, LayoutGrid } from "lucide-react";
 
 interface ChapterItem {
   title: string;
@@ -116,6 +117,70 @@ export default function Home() {
   const petalGame = usePetalCatchGame();
   const [viewMode, setViewMode] = React.useState<"read" | "canvas">("read");
 
+  const desktopModeSwitcher = (
+    <Tabs
+      value={viewMode}
+      onValueChange={(value) => {
+        playTactileClick();
+        setViewMode(value as "read" | "canvas");
+      }}
+    >
+      <TabsList
+        variant="tactile"
+        size="default"
+        className="min-h-[44px] rounded-full bg-background/75 dark:bg-card/75 backdrop-blur-md border border-border/60 dark:border-[#3B7D6F]/50 shadow-lg p-1"
+      >
+        <TabsTrigger value="read" className="rounded-full px-4">
+          Read
+        </TabsTrigger>
+        <TabsTrigger value="canvas" className="rounded-full px-4">
+          Canvas
+        </TabsTrigger>
+      </TabsList>
+    </Tabs>
+  );
+
+  const mobileModeToggle = (
+    <Button
+      type="button"
+      variant="tactile"
+      size="icon-lg"
+      shape="pill"
+      onClick={() => {
+        playTactileClick();
+        setViewMode((prev) => (prev === "read" ? "canvas" : "read"));
+      }}
+      aria-label={viewMode === "read" ? "Switch to canvas mode" : "Switch to read mode"}
+      aria-pressed={viewMode === "canvas"}
+      className="min-h-[44px] min-w-[44px] bg-background/70 dark:bg-card/70 backdrop-blur-md border border-border/60 dark:border-[#3B7D6F]/50 shadow-lg text-pine-900 dark:text-emblem hover:text-primary dark:hover:text-white overflow-hidden"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={viewMode}
+          initial={
+            shouldReduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, filter: "blur(6px)", scale: 0.82 }
+          }
+          animate={
+            shouldReduceMotion
+              ? { opacity: 1 }
+              : { opacity: 1, filter: "blur(0px)", scale: 1 }
+          }
+          exit={
+            shouldReduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, filter: "blur(6px)", scale: 0.82 }
+          }
+          transition={{ duration: 0.16, ease: "easeOut" }}
+          className="inline-flex items-center justify-center"
+        >
+          <Icon icon={viewMode === "read" ? LayoutGrid : AlignLeft} />
+        </motion.span>
+      </AnimatePresence>
+    </Button>
+  );
+
   return (
     <div ref={containerRef} className="relative z-10 w-full min-h-dvh flex flex-col">
       <SiteHeader
@@ -136,20 +201,7 @@ export default function Home() {
             <span className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-pine-700 dark:text-[#A8E3D2] tabular-nums">
               {String(petalGame.score).padStart(2, "0")} · {Math.ceil(petalGame.timeLeft)}s
             </span>
-          ) : (
-            <Tabs
-              value={viewMode}
-              onValueChange={(value) => {
-                playTactileClick();
-                setViewMode(value as "read" | "canvas");
-              }}
-            >
-              <TabsList variant="tactile" size="sm">
-                <TabsTrigger value="read">Read</TabsTrigger>
-                <TabsTrigger value="canvas">Canvas</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          )
+          ) : null
         }
         rightSlot={
           petalGame.isActive && !petalGame.completed ? (
@@ -160,9 +212,17 @@ export default function Home() {
             >
               Stop
             </button>
-          ) : undefined
+          ) : (
+            <ExploreSheet mobileDockLeading={mobileModeToggle} />
+          )
         }
       />
+
+      {!petalGame.isActive && (
+        <div className="hidden sm:flex fixed bottom-6 left-6 md:left-12 lg:left-14 z-40">
+          {desktopModeSwitcher}
+        </div>
+      )}
 
       {viewMode === "canvas" ? (
         <main className="relative flex-1">

@@ -642,7 +642,7 @@ export function HomeCanvas({
       {/* Floating bottom canvas island: cluster focus pills + zoom/reset */}
       <div
         data-canvas-interactive="true"
-        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] inset-x-0 z-40 flex justify-center px-4 pointer-events-none"
+        className="fixed bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+3.75rem)] inset-x-0 z-30 flex justify-center px-4 sm:bottom-6 sm:inset-x-auto sm:right-6 md:right-12 lg:right-14 sm:px-0 sm:justify-end pointer-events-none"
       >
         <div className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-background/75 dark:bg-card/75 backdrop-blur-md border border-border/60 shadow-lg p-1.5 max-w-full overflow-x-auto">
           <div className="flex items-center gap-1">

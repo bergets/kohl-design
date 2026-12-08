@@ -50,7 +50,11 @@ const DESTINATIONS: NavDestination[] = [
   },
 ];
 
-export function ExploreSheet() {
+export function ExploreSheet({
+  mobileDockLeading,
+}: {
+  mobileDockLeading?: React.ReactNode;
+}) {
   const [isOpen, setIsOpen] = React.useState(false);
   const [isMobile, setIsMobile] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
@@ -152,18 +156,21 @@ export function ExploreSheet() {
                 isOpen ? "opacity-0" : "opacity-100"
               }`}
             >
-              <Button
-                type="button"
-                variant="tactile"
-                size="lg"
-                shape="pill"
-                onClick={() => setIsOpen(true)}
-                aria-expanded={isOpen}
-                aria-label="Open Explore Navigation"
-                className="pointer-events-auto min-h-[44px] px-6 bg-background/70 dark:bg-card/70 backdrop-blur-md border border-border/60 dark:border-[#3B7D6F]/50 shadow-lg text-pine-900 dark:text-emblem hover:text-primary dark:hover:text-white"
-              >
-                Explore
-              </Button>
+              <div className="pointer-events-auto flex items-center gap-2.5">
+                {mobileDockLeading}
+                <Button
+                  type="button"
+                  variant="tactile"
+                  size="lg"
+                  shape="pill"
+                  onClick={() => setIsOpen(true)}
+                  aria-expanded={isOpen}
+                  aria-label="Open Explore Navigation"
+                  className="min-h-[44px] px-6 bg-background/70 dark:bg-card/70 backdrop-blur-md border border-border/60 dark:border-[#3B7D6F]/50 shadow-lg text-pine-900 dark:text-emblem hover:text-primary dark:hover:text-white"
+                >
+                  Explore
+                </Button>
+              </div>
             </div>,
             document.body
           )
