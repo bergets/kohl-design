@@ -5,6 +5,7 @@ import Link, { type LinkProps } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 let resolvePendingTransition: (() => void) | null = null;
+let pendingTargetPath: string | null = null;
 let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
 
 function finishPendingTransition() {
@@ -12,6 +13,7 @@ function finishPendingTransition() {
     clearTimeout(fallbackTimer);
     fallbackTimer = null;
   }
+  pendingTargetPath = null;
   if (resolvePendingTransition) {
     const resolve = resolvePendingTransition;
     resolvePendingTransition = null;
@@ -27,7 +29,13 @@ export function ViewTransitionSync() {
   const pathname = usePathname();
 
   React.useLayoutEffect(() => {
-    finishPendingTransition();
+    if (!resolvePendingTransition) return;
+    if (pendingTargetPath && pathname !== pendingTargetPath) return;
+
+    const frame = requestAnimationFrame(() => {
+      finishPendingTransition();
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   return null;
@@ -68,8 +76,10 @@ export function TransitionLink({
       return;
     }
 
+    const normalizedTarget = targetHref.split(/[?#]/)[0];
+
     // Same-route click needs no transition
-    if (targetHref === pathname) {
+    if (normalizedTarget === pathname) {
       return;
     }
 
@@ -93,8 +103,9 @@ export function TransitionLink({
     doc.startViewTransition(() => {
       return new Promise<void>((resolve) => {
         resolvePendingTransition = resolve;
+        pendingTargetPath = normalizedTarget;
         // Safety fallback so a canceled or slow navigation never stalls the UI
-        fallbackTimer = setTimeout(finishPendingTransition, 1500);
+        fallbackTimer = setTimeout(finishPendingTransition, 3000);
         router.push(targetHref);
       });
     });
