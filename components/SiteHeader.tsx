@@ -27,6 +27,7 @@ export function SiteHeader({
   topBarSlot?: React.ReactNode;
 }) {
   const [isScrolled, setIsScrolled] = React.useState(false);
+  const [isPastHero, setIsPastHero] = React.useState(false);
   const [pulseKey, setPulseKey] = React.useState(0);
   const [rotation, setRotation] = React.useState(() =>
     lastFlowerPressAt > 0 && Date.now() - lastFlowerPressAt < 1500
@@ -39,6 +40,7 @@ export function SiteHeader({
   React.useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 12);
+      setIsPastHero(window.scrollY > 220);
     };
 
     handleScroll();
@@ -91,6 +93,8 @@ export function SiteHeader({
     }
   };
 
+  const showHeaderFlower = pathname !== "/" || isPastHero;
+
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
@@ -113,7 +117,13 @@ export function SiteHeader({
         <TransitionLink
           href="/"
           onClick={handleFlowerPress}
-          className="relative inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          tabIndex={showHeaderFlower ? undefined : -1}
+          aria-hidden={!showHeaderFlower}
+          className={`relative inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-300 ${
+            showHeaderFlower
+              ? "opacity-100 scale-100"
+              : "opacity-0 scale-90 pointer-events-none"
+          }`}
           aria-label="kohl.design home"
         >
           {/* Subtle botanical pulse ring on press */}
