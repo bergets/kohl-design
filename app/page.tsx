@@ -7,6 +7,7 @@ import { cooper } from "./fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import BackgroundShader from "@/components/BackgroundShader";
 import { BrandFlower } from "@/components/BrandFlower";
+import { ShaderBrandFlower } from "@/components/ShaderBrandFlower";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -190,6 +191,8 @@ export default function Home() {
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-5 sm:space-y-6 text-center flex flex-col items-center max-w-2xl mx-auto"
                 >
+                  <ShaderBrandFlower className="size-24 sm:size-28 md:size-32" />
+
                   <h1
                     className={`${cooper.className} text-4xl sm:text-5xl md:text-6xl leading-[1.04] font-normal tracking-tight text-pine-900 dark:text-white text-balance`}
                   >
@@ -252,6 +255,22 @@ export default function Home() {
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-5 sm:space-y-6 text-center flex flex-col items-center max-w-2xl mx-auto"
                 >
+                  <motion.div
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : { scale: 0.92, opacity: 0, filter: "blur(4px)" }
+                    }
+                    animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
+                    transition={{
+                      duration: 0.5,
+                      delay: shouldReduceMotion ? 0 : 0.04,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <ShaderBrandFlower className="size-24 sm:size-28 md:size-32" />
+                  </motion.div>
+
                   <h1
                     className={`${cooper.className} text-4xl sm:text-5xl md:text-6xl leading-[1.04] font-normal tracking-tight text-pine-900 dark:text-white transition-colors duration-300 text-balance`}
                   >
