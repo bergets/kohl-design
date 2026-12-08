@@ -23,6 +23,7 @@ import {
   type Endorsement,
 } from "@/components/EndorsementSwitcher";
 import { ScrollSettle } from "@/components/ScrollSettle";
+import { playTactileClick } from "@/lib/tactile-sound";
 import { ArrowUpRight } from "lucide-react";
 
 interface ChapterItem {
@@ -189,7 +190,20 @@ export default function Home() {
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-5 sm:space-y-6 text-center flex flex-col items-center max-w-2xl mx-auto"
                 >
-                  <ShaderBrandFlower className="size-24 sm:size-28 md:size-32" />
+                  <motion.button
+                    type="button"
+                    onClick={() => {
+                      playTactileClick();
+                      petalGame.start();
+                    }}
+                    whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 24, mass: 0.6 }}
+                    aria-label="Play leaf mini game again"
+                    className="rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <ShaderBrandFlower className="size-24 sm:size-28 md:size-32" />
+                  </motion.button>
 
                   <h1
                     className={`${cooper.className} text-4xl sm:text-5xl md:text-6xl leading-[1.04] font-normal tracking-tight text-pine-900 dark:text-white text-balance`}
@@ -266,7 +280,25 @@ export default function Home() {
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >
-                    <ShaderBrandFlower className="size-24 sm:size-28 md:size-32" />
+                    <motion.button
+                      type="button"
+                      onClick={() => {
+                        playTactileClick();
+                        if (petalGame.isActive) {
+                          petalGame.stop();
+                        } else {
+                          petalGame.start();
+                        }
+                      }}
+                      whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                      whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+                      transition={{ type: "spring", stiffness: 420, damping: 24, mass: 0.6 }}
+                      aria-label={petalGame.isActive ? "Stop leaf mini game" : "Start leaf mini game"}
+                      aria-pressed={petalGame.isActive}
+                      className="rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <ShaderBrandFlower className="size-24 sm:size-28 md:size-32" />
+                    </motion.button>
                   </motion.div>
 
                   <h1
