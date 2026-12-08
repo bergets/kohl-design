@@ -31,11 +31,7 @@ export function ViewTransitionSync() {
   React.useLayoutEffect(() => {
     if (!resolvePendingTransition) return;
     if (pendingTargetPath && pathname !== pendingTargetPath) return;
-
-    const frame = requestAnimationFrame(() => {
-      finishPendingTransition();
-    });
-    return () => cancelAnimationFrame(frame);
+    finishPendingTransition();
   }, [pathname]);
 
   return null;
@@ -49,11 +45,21 @@ type TransitionLinkProps = LinkProps &
 export function TransitionLink({
   href,
   onClick,
+  onMouseEnter,
+  onTouchStart,
   children,
   ...props
 }: TransitionLinkProps) {
   const router = useRouter();
   const pathname = usePathname();
+
+  const targetHref = typeof href === "string" ? href : href.pathname ?? "";
+
+  const handlePrefetch = () => {
+    if (targetHref && !targetHref.startsWith("http") && !targetHref.startsWith("#")) {
+      router.prefetch(targetHref);
+    }
+  };
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
@@ -71,7 +77,6 @@ export function TransitionLink({
       return;
     }
 
-    const targetHref = typeof href === "string" ? href : href.pathname ?? "";
     if (!targetHref || targetHref.startsWith("http") || targetHref.startsWith("#")) {
       return;
     }
@@ -104,15 +109,27 @@ export function TransitionLink({
       return new Promise<void>((resolve) => {
         resolvePendingTransition = resolve;
         pendingTargetPath = normalizedTarget;
-        // Safety fallback so a canceled or slow navigation never stalls the UI
-        fallbackTimer = setTimeout(finishPendingTransition, 3000);
+        // Short safety fallback so a slow fetch never freezes the screen
+        fallbackTimer = setTimeout(finishPendingTransition, 600);
         router.push(targetHref);
       });
     });
   };
 
   return (
-    <Link href={href} onClick={handleClick} {...props}>
+    <Link
+      href={href}
+      onClick={handleClick}
+      onMouseEnter={(e) => {
+        onMouseEnter?.(e);
+        handlePrefetch();
+      }}
+      onTouchStart={(e) => {
+        onTouchStart?.(e);
+        handlePrefetch();
+      }}
+      {...props}
+    >
       {children}
     </Link>
   );
