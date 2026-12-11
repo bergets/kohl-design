@@ -263,7 +263,7 @@ export default function Home() {
           onCatch={petalGame.handleCatch}
         />
 
-        <section className="pt-40 sm:pt-52 md:pt-60 pb-36 sm:pb-44 md:pb-52 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
+        <section className="min-h-dvh flex items-center justify-center py-24 sm:py-28 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
           {/* Hero Headline & CTA */}
           <div className="w-full relative z-10 max-w-5xl mx-auto">
             <AnimatePresence mode="wait">
