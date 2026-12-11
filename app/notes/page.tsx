@@ -14,7 +14,6 @@ interface NoteItem {
   title: string;
   href: string;
   date: string;
-  readingTime: string;
   snippet: string;
   transitionName?: string;
 }
@@ -24,7 +23,6 @@ const NOTES: NoteItem[] = [
     title: "Optimize for Now",
     href: "/notes/optimize-for-now",
     date: "Dec 4, 2026",
-    readingTime: "1 min read",
     snippet:
       "When building is cheap, you don't need to hedge for an imagined future—the cost to redo is low, and real-world learning is worth more than any sunk build cost.",
     transitionName: "note-title-optimize-for-now",
@@ -33,7 +31,6 @@ const NOTES: NoteItem[] = [
     title: "Visualise Research",
     href: "/notes/visualizing-research",
     date: "Nov 25, 2026",
-    readingTime: "3 min read",
     snippet:
       "Why LLMs shouldn't flatten interviews into markdown bullet walls—and how service design artifacts keep synthesis spatial, relational, and grounded in evidence.",
     transitionName: "note-title-visualizing-research",
@@ -42,7 +39,6 @@ const NOTES: NoteItem[] = [
     title: "The Canvas and the Harness",
     href: "/notes/canvas-and-harness",
     date: "Nov 24, 2026",
-    readingTime: "2 min read",
     snippet:
       "Why designing with coding agents works best when you pair a spatial canvas for branching with your product's design system as the harness.",
     transitionName: "note-title-canvas-and-harness",
@@ -51,7 +47,6 @@ const NOTES: NoteItem[] = [
     title: "Type Scale Modes",
     href: "/notes/type-scale-modes",
     date: "Nov 23, 2026",
-    readingTime: "2 min read",
     snippet:
       "Why one rigid type scale isn't enough, and how compact, editorial, and expressive modes let the same system fit different screens.",
     transitionName: "note-title-type-scale-modes",
@@ -60,7 +55,6 @@ const NOTES: NoteItem[] = [
     title: "Compound Design",
     href: "/notes/compound-design",
     date: "Nov 22, 2026",
-    readingTime: "2 min read",
     snippet:
       "A small skill that pulls design rules and anti-patterns out of your LLM chats and saves them to your design system, so you stop repeating yourself.",
     transitionName: "note-title-compound-design",
@@ -121,8 +115,6 @@ export default function NotesPage() {
                     </p>
                     <div className="flex items-center gap-3 pt-1 text-xs font-mono text-muted-foreground/70">
                       <span>{note.date}</span>
-                      <span>·</span>
-                      <span>{note.readingTime}</span>
                     </div>
                   </article>
                 </TransitionLink>

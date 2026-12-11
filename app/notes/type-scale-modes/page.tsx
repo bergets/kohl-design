@@ -51,7 +51,7 @@ export default function TypeScaleModesNotePage() {
             </h1>
 
             <p className="text-xs font-mono text-muted-foreground">
-              Nov 23, 2026 · 2 min read
+              Nov 23, 2026
             </p>
           </div>
 

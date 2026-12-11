@@ -32,7 +32,7 @@ export default function OptimizeForNowNotePage() {
               </h1>
 
               <p className="text-xs font-mono text-muted-foreground">
-                Dec 4, 2026 · 1 min read
+                Dec 4, 2026
               </p>
             </div>
 

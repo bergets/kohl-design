@@ -75,7 +75,7 @@ export default function CompoundDesignNotePage() {
               </h1>
 
               <p className="text-xs font-mono text-muted-foreground">
-                <time dateTime="2026-11-22">Nov 22, 2026</time> · 2 min read ·{" "}
+                <time dateTime="2026-11-22">Nov 22, 2026</time> ·{" "}
                 <a
                   href="/skills/compound-design/SKILL.md"
                   className="underline underline-offset-4 hover:text-foreground transition-colors"

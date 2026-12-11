@@ -33,7 +33,7 @@ export default function VisualizingResearchNotePage() {
               </h1>
 
               <p className="text-xs font-mono text-muted-foreground">
-                Nov 25, 2026 · 3 min read
+                Nov 25, 2026
               </p>
             </div>
 

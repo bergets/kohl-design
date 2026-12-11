@@ -33,7 +33,7 @@ export default function CanvasAndHarnessNotePage() {
             </h1>
 
             <p className="text-xs font-mono text-muted-foreground">
-              Nov 24, 2026 · 2 min read
+              Nov 24, 2026
             </p>
           </div>
 
