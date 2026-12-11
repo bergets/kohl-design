@@ -41,6 +41,14 @@ const PROJECTS = [
     external: true,
     icon: "/logos/kohlala-icon.svg",
   },
+  {
+    title: "Kohlio",
+    meta: "Kids’ quotes & memories",
+    description:
+      "Save and revisit the funny things your kids say and little memories worth keeping.",
+    href: "https://kohl-quotes.vercel.app/",
+    external: true,
+  },
 ];
 
 export default function ProjectsPage() {

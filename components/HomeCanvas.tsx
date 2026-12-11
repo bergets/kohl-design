@@ -489,6 +489,15 @@ export function HomeCanvas({
                   >
                     Kohlala
                   </a>
+                  ,{" "}
+                  <a
+                    href="https://kohl-quotes.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 decoration-pine-400/50 hover:decoration-foreground"
+                  >
+                    Kohlio
+                  </a>
                   , and{" "}
                   <Link
                     href="/design-system"

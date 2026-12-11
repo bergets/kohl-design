@@ -555,6 +555,15 @@ export default function Home() {
                     >
                       Kohlala
                     </a>
+                    ,{" "}
+                    <a
+                      href="https://kohl-quotes.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-pine-400/50 dark:decoration-[#8AD0BE]/40 hover:decoration-foreground transition-colors"
+                    >
+                      Kohlio
+                    </a>
                     , and{" "}
                     <Link
                       href="/design-system"
