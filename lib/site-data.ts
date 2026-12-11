@@ -57,6 +57,22 @@ export interface NoteEntry {
 
 export const NOTES_DATA: NoteEntry[] = [
   {
+    slug: "prune-mercilessly",
+    title: "Prune Mercilessly",
+    href: "/notes/prune-mercilessly",
+    dateISO: "2026-12-11",
+    displayDate: "Dec 11, 2026",
+    readingTime: "1 min read",
+    snippet:
+      "When building is cheap, output is easy—what matters is defining the outcome, checking if a feature earns its place, and cutting it if it doesn't.",
+    markdownBody: [
+      "Defining the outcome is even more important now that you can build almost anything. Output—features, flows, small additions—is cheap.",
+      "Knowing whether what you built actually achieves the outcome you wanted is another thing. And when it doesn't—which is completely fine—it should be cut.",
+      "When adding stuff is this easy, keeping what doesn't work isn't harmless. Leave enough un-cut features behind, and you quietly end up with a product that has too many features to actually use.",
+      "Read the note at https://kohl.design/notes/prune-mercilessly.",
+    ].join("\n\n"),
+  },
+  {
     slug: "optimize-for-now",
     title: "Optimize for Now",
     href: "/notes/optimize-for-now",

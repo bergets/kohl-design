@@ -71,6 +71,12 @@ interface HomeNoteItem {
 
 const HOME_NOTES: HomeNoteItem[] = [
   {
+    title: "Prune Mercilessly",
+    date: "Dec 11, 2026",
+    href: "/notes/prune-mercilessly",
+    transitionName: "note-title-prune-mercilessly",
+  },
+  {
     title: "Optimize for Now",
     date: "Dec 4, 2026",
     href: "/notes/optimize-for-now",

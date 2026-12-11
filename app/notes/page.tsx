@@ -20,6 +20,14 @@ interface NoteItem {
 
 const NOTES: NoteItem[] = [
   {
+    title: "Prune Mercilessly",
+    href: "/notes/prune-mercilessly",
+    date: "Dec 11, 2026",
+    snippet:
+      "When building is cheap, output is easy—what matters is defining the outcome, checking if a feature earns its place, and cutting it if it doesn't.",
+    transitionName: "note-title-prune-mercilessly",
+  },
+  {
     title: "Optimize for Now",
     href: "/notes/optimize-for-now",
     date: "Dec 4, 2026",
