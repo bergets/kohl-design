@@ -48,6 +48,7 @@ const PROJECTS = [
       "Save and revisit the funny things your kids say and little memories worth keeping.",
     href: "https://kohl-quotes.vercel.app/",
     external: true,
+    icon: "/logos/kohlio-icon.svg",
   },
 ];
 
