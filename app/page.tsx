@@ -25,7 +25,7 @@ import {
 } from "@/components/EndorsementSwitcher";
 import { ScrollSettle } from "@/components/ScrollSettle";
 import { HomeCanvas } from "@/components/HomeCanvas";
-import { HeroSpec } from "@/components/HeroSpec";
+import { PageSpec } from "@/components/PageSpec";
 import { playTactileClick } from "@/lib/tactile-sound";
 import { ArrowUpRight, AlignLeft, Layers, LayoutGrid } from "lucide-react";
 
@@ -202,7 +202,12 @@ export default function Home() {
   );
 
   return (
-    <div ref={containerRef} className="relative z-10 w-full min-h-dvh flex flex-col">
+    <div
+      ref={containerRef}
+      className={`relative z-10 w-full min-h-dvh flex flex-col ${
+        viewMode === "spec" ? "dark bg-[#011D18] text-[#F2F7F5]" : ""
+      }`}
+    >
       <SiteHeader
         position="fixed"
         topBarSlot={
@@ -261,6 +266,25 @@ export default function Home() {
             }
           />
         </main>
+      ) : viewMode === "spec" && !petalGame.completed ? (
+        <main className="relative flex-1">
+          <PetalCatchOverlay
+            isActive={petalGame.isActive}
+            completed={petalGame.completed}
+            onCatch={petalGame.handleCatch}
+          />
+          <PageSpec
+            notes={HOME_NOTES}
+            chapters={DIRECTORY_CHAPTERS}
+            endorsements={ENDORSEMENTS}
+            isPetalGameActive={petalGame.isActive}
+            petalScore={petalGame.score}
+            petalTimeLeft={petalGame.timeLeft}
+            petalCompleted={petalGame.completed}
+            onStartPetalGame={petalGame.start}
+            onStopPetalGame={petalGame.stop}
+          />
+        </main>
       ) : (
       <>
       <main className="flex-1">
@@ -277,14 +301,6 @@ export default function Home() {
           onCatch={petalGame.handleCatch}
         />
 
-        {viewMode === "spec" && !petalGame.completed ? (
-          <HeroSpec
-            isPlaying={petalGame.isActive}
-            onPlay={() =>
-              petalGame.isActive ? petalGame.stop() : petalGame.start()
-            }
-          />
-        ) : (
         <section className="min-h-dvh flex items-center justify-center py-24 sm:py-28 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
           {/* Hero Headline & CTA */}
           <div className="w-full relative z-10 max-w-5xl mx-auto">
@@ -483,7 +499,6 @@ export default function Home() {
             </AnimatePresence>
           </div>
         </section>
-        )}
       </div>
 
       {/* 
