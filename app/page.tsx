@@ -25,8 +25,9 @@ import {
 } from "@/components/EndorsementSwitcher";
 import { ScrollSettle } from "@/components/ScrollSettle";
 import { HomeCanvas } from "@/components/HomeCanvas";
+import { HeroSpec } from "@/components/HeroSpec";
 import { playTactileClick } from "@/lib/tactile-sound";
-import { ArrowUpRight, AlignLeft, LayoutGrid } from "lucide-react";
+import { ArrowUpRight, AlignLeft, Layers, LayoutGrid } from "lucide-react";
 
 interface ChapterItem {
   title: string;
@@ -121,14 +122,14 @@ export default function Home() {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const petalGame = usePetalCatchGame();
-  const [viewMode, setViewMode] = React.useState<"read" | "canvas">("read");
+  const [viewMode, setViewMode] = React.useState<"read" | "canvas" | "spec">("read");
 
   const desktopModeSwitcher = (
     <Tabs
       value={viewMode}
       onValueChange={(value) => {
         playTactileClick();
-        setViewMode(value as "read" | "canvas");
+        setViewMode(value as "read" | "canvas" | "spec");
       }}
     >
       <TabsList
@@ -142,9 +143,15 @@ export default function Home() {
         <TabsTrigger value="canvas" className="rounded-full px-4">
           Canvas
         </TabsTrigger>
+        <TabsTrigger value="spec" className="rounded-full px-4">
+          Spec
+        </TabsTrigger>
       </TabsList>
     </Tabs>
   );
+
+  const nextMobileMode =
+    viewMode === "read" ? "canvas" : viewMode === "canvas" ? "spec" : "read";
 
   const mobileModeToggle = (
     <Button
@@ -154,10 +161,9 @@ export default function Home() {
       shape="pill"
       onClick={() => {
         playTactileClick();
-        setViewMode((prev) => (prev === "read" ? "canvas" : "read"));
+        setViewMode(nextMobileMode);
       }}
-      aria-label={viewMode === "read" ? "Switch to canvas mode" : "Switch to read mode"}
-      aria-pressed={viewMode === "canvas"}
+      aria-label={`Switch to ${nextMobileMode} mode`}
       className="min-h-[44px] min-w-[44px] bg-background/70 dark:bg-card/70 backdrop-blur-md border border-border/60 dark:border-[#3B7D6F]/50 shadow-lg text-pine-900 dark:text-emblem hover:text-primary dark:hover:text-white overflow-hidden"
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -181,7 +187,15 @@ export default function Home() {
           transition={{ duration: 0.16, ease: "easeOut" }}
           className="inline-flex items-center justify-center"
         >
-          <Icon icon={viewMode === "read" ? LayoutGrid : AlignLeft} />
+          <Icon
+            icon={
+              viewMode === "read"
+                ? LayoutGrid
+                : viewMode === "canvas"
+                ? Layers
+                : AlignLeft
+            }
+          />
         </motion.span>
       </AnimatePresence>
     </Button>
@@ -263,6 +277,14 @@ export default function Home() {
           onCatch={petalGame.handleCatch}
         />
 
+        {viewMode === "spec" && !petalGame.completed ? (
+          <HeroSpec
+            isPlaying={petalGame.isActive}
+            onPlay={() =>
+              petalGame.isActive ? petalGame.stop() : petalGame.start()
+            }
+          />
+        ) : (
         <section className="min-h-dvh flex items-center justify-center py-24 sm:py-28 w-full px-6 sm:px-8 md:px-12 lg:px-14 relative">
           {/* Hero Headline & CTA */}
           <div className="w-full relative z-10 max-w-5xl mx-auto">
@@ -461,6 +483,7 @@ export default function Home() {
             </AnimatePresence>
           </div>
         </section>
+        )}
       </div>
 
       {/* 

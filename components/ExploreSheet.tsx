@@ -344,7 +344,7 @@ export function ExploreSheet({
 
                         <div className="relative z-10 mb-0.5">
                           <span
-                            className={`${cooper.className} text-xl font-normal tracking-tight transition-colors ${
+                            className={`font-sans text-base font-medium tracking-[-0.01em] transition-colors ${
                               isActive
                                 ? "text-primary dark:text-[#FCD3D6]"
                                 : "text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-[#FCD3D6]"
