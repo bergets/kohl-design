@@ -202,12 +202,7 @@ export default function Home() {
   );
 
   return (
-    <div
-      ref={containerRef}
-      className={`relative z-10 w-full min-h-dvh flex flex-col ${
-        viewMode === "spec" ? "dark bg-[#011D18] text-[#F2F7F5]" : ""
-      }`}
-    >
+    <div ref={containerRef} className="relative z-10 w-full min-h-dvh flex flex-col">
       <SiteHeader
         position="fixed"
         topBarSlot={

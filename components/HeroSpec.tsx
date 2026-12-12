@@ -88,34 +88,49 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
       <div
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative w-full max-w-5xl rounded-[var(--radius-lg)] border border-[#8AD0BE]/30 bg-[#011D18] text-[#F2F7F5] shadow-2xl overflow-hidden"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(138, 208, 190, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(138, 208, 190, 0.07) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }}
+        className="relative w-full max-w-5xl rounded-[var(--radius-lg)] border border-pine-700/25 dark:border-[#8AD0BE]/30 bg-white/80 dark:bg-[#011D18] text-pine-900 dark:text-[#F2F7F5] shadow-xl dark:shadow-2xl overflow-hidden backdrop-blur-xs"
       >
+        {/* Adaptive blueprint grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 dark:hidden"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(0, 82, 67, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 82, 67, 0.06) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden dark:block"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(138, 208, 190, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(138, 208, 190, 0.07) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+
         {/* Top technical bar */}
-        <div className="flex items-center justify-between gap-4 px-5 sm:px-7 py-3.5 border-b border-[#8AD0BE]/20 font-mono text-[11px] tracking-[0.12em] text-[#8AD0BE]/90">
+        <div className="relative z-10 flex items-center justify-between gap-4 px-5 sm:px-7 py-3.5 border-b border-pine-700/15 dark:border-[#8AD0BE]/20 font-mono text-[11px] tracking-[0.12em] text-pine-700 dark:text-[#8AD0BE]/90">
           <div className="flex items-center gap-2.5">
-            <span className="inline-block size-2 rounded-full border border-[#8AD0BE]" />
+            <span className="inline-block size-2 rounded-full border border-pine-700 dark:border-[#8AD0BE]" />
             <span>SPEC 01 · KOHL.DESIGN HERO</span>
           </div>
-          <span className="hidden sm:inline text-[#8AD0BE]/65 tabular-nums">
+          <span className="hidden sm:inline text-pine-700/70 dark:text-[#8AD0BE]/65 tabular-nums">
             {activeLayer.spec}
           </span>
         </div>
 
         {/* Main Blueprint Body */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center px-5 sm:px-8 md:px-10 py-8 sm:py-12">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center px-5 sm:px-8 md:px-10 py-8 sm:py-12">
           {/* Left: Annotated Hero Type & CTA */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="relative pl-4 border-l border-dashed border-[#8AD0BE]/35 space-y-3">
-              <div className="font-mono text-[10px] tracking-[0.14em] text-[#8AD0BE]/70">
+            <div className="relative pl-4 border-l border-dashed border-pine-700/35 dark:border-[#8AD0BE]/35 space-y-3">
+              <div className="font-mono text-[10px] tracking-[0.14em] text-pine-700/75 dark:text-[#8AD0BE]/70">
                 DISPLAY · COOPER · LEADING 1.04
               </div>
               <h1
-                className={`${cooper.className} text-3xl sm:text-4xl md:text-5xl leading-[1.04] font-normal tracking-tight text-white text-balance`}
+                className={`${cooper.className} text-3xl sm:text-4xl md:text-5xl leading-[1.04] font-normal tracking-tight text-pine-900 dark:text-white text-balance`}
               >
                 Exceed expectations
                 <br />
@@ -123,21 +138,17 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
               </h1>
             </div>
 
-            <p className="text-sm sm:text-base leading-relaxed text-[#A8E3D2]/85 max-w-md text-pretty">
+            <p className="text-sm sm:text-base leading-relaxed text-pine-800/85 dark:text-[#A8E3D2]/85 max-w-md text-pretty">
               Turning messy workflows into calm, dependable software, built with care.
             </p>
 
             {/* Annotated CTA */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
-              <div className="relative inline-flex p-1.5 border border-dashed border-[#8AD0BE]/40 rounded-[calc(var(--radius)+4px)]">
-                <span className="hidden sm:block absolute -top-2.5 left-2 px-1 bg-[#011D18] font-mono text-[10px] text-[#8AD0BE]/75">
+              <div className="relative inline-flex p-1.5 border border-dashed border-pine-700/35 dark:border-[#8AD0BE]/40 rounded-[calc(var(--radius)+4px)]">
+                <span className="hidden sm:block absolute -top-2.5 left-2 px-1 bg-white dark:bg-[#011D18] font-mono text-[10px] text-pine-700/80 dark:text-[#8AD0BE]/75">
                   44px touch
                 </span>
-                <Button
-                  asChild
-                  size="default"
-                  className="bg-[#005243] hover:bg-[#056553] text-white border border-[#8AD0BE]/30"
-                >
+                <Button asChild size="default" variant="default">
                   <a
                     href="https://linkedin.com/in/henrikkohl"
                     target="_blank"
@@ -151,13 +162,13 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
             </div>
 
             {/* Layer legend */}
-            <div className="pt-2 border-t border-[#8AD0BE]/15 space-y-1.5">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#FCD3D6]">
+            <div className="pt-2 border-t border-pine-700/15 dark:border-[#8AD0BE]/15 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-xs text-primary dark:text-[#FCD3D6]">
                 <span>{activeLayer.index}</span>
                 <span>·</span>
                 <span>{activeLayer.name}</span>
               </div>
-              <p className="text-xs text-[#A8E3D2]/75 leading-relaxed max-w-md">
+              <p className="text-xs text-pine-700/80 dark:text-[#A8E3D2]/75 leading-relaxed max-w-md">
                 {activeLayer.detail}
               </p>
             </div>
@@ -180,7 +191,7 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                   y1="24"
                   x2="100"
                   y2="256"
-                  stroke="#8AD0BE"
+                  className="stroke-pine-700 dark:stroke-[#8AD0BE]"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                 />
@@ -218,13 +229,14 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                       aria-label={`Inspect layer ${layer.index}: ${layer.name}`}
                       style={{
                         transform: `translateZ(${zOffset}px)`,
-                        transition: "transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms ease",
+                        transition:
+                          "transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms ease",
                       }}
                       className={cn(
-                        "absolute inset-0 rounded-2xl border flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCD3D6]",
+                        "absolute inset-0 rounded-2xl border flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         isActive
-                          ? "border-[#FCD3D6]/80 bg-[#005243]/28 opacity-100 shadow-[0_0_24px_rgba(138,208,190,0.18)]"
-                          : "border-[#8AD0BE]/30 bg-[#011D18]/75 opacity-60 hover:opacity-90"
+                          ? "border-primary/75 dark:border-[#FCD3D6]/80 bg-pine-100/70 dark:bg-[#005243]/28 opacity-100 shadow-lg"
+                          : "border-pine-700/25 dark:border-[#8AD0BE]/30 bg-white/80 dark:bg-[#011D18]/75 opacity-65 hover:opacity-95"
                       )}
                     >
                       {/* Layer index tag */}
@@ -232,8 +244,8 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                         className={cn(
                           "absolute -top-2.5 -left-2.5 px-1.5 py-0.5 rounded font-mono text-[10px] border",
                           isActive
-                            ? "bg-[#FCD3D6] text-[#011D18] border-[#FCD3D6]"
-                            : "bg-[#011D18] text-[#8AD0BE] border-[#8AD0BE]/40"
+                            ? "bg-primary text-primary-foreground border-primary dark:bg-[#FCD3D6] dark:text-[#011D18] dark:border-[#FCD3D6]"
+                            : "bg-white text-pine-700 border-pine-700/30 dark:bg-[#011D18] dark:text-[#8AD0BE] dark:border-[#8AD0BE]/40"
                         )}
                       >
                         {layer.index}
@@ -246,7 +258,7 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                             cy="256"
                             r="224"
                             fill="none"
-                            stroke="#8AD0BE"
+                            className="stroke-pine-700 dark:stroke-[#8AD0BE]"
                             strokeWidth="2"
                             strokeDasharray="8 8"
                             opacity="0.45"
@@ -254,7 +266,11 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                           <path
                             d={BRAND_FLOWER_OUTER_PATH}
                             fill="none"
-                            stroke={isActive ? "#FCD3D6" : "#8AD0BE"}
+                            className={
+                              isActive
+                                ? "stroke-primary dark:stroke-[#FCD3D6]"
+                                : "stroke-pine-700 dark:stroke-[#8AD0BE]"
+                            }
                             strokeWidth="3.5"
                           />
                         </svg>
@@ -269,7 +285,7 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                               y1="256"
                               x2="256"
                               y2="46"
-                              stroke="#8AD0BE"
+                              className="stroke-pine-700 dark:stroke-[#8AD0BE]"
                               strokeWidth="1.5"
                               strokeDasharray="5 6"
                               opacity="0.45"
@@ -279,7 +295,11 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                           <path
                             d={BRAND_FLOWER_CORE_PATH}
                             fill="none"
-                            stroke={isActive ? "#FCD3D6" : "#8AD0BE"}
+                            className={
+                              isActive
+                                ? "stroke-primary dark:stroke-[#FCD3D6]"
+                                : "stroke-pine-700 dark:stroke-[#8AD0BE]"
+                            }
                             strokeWidth="4"
                           />
                         </svg>
@@ -296,7 +316,11 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                                 y1="18"
                                 x2={x - 18}
                                 y2="182"
-                                stroke={isActive ? "#FCD3D6" : "#8AD0BE"}
+                                className={
+                                  isActive
+                                    ? "stroke-primary dark:stroke-[#FCD3D6]"
+                                    : "stroke-pine-700 dark:stroke-[#8AD0BE]"
+                                }
                                 strokeWidth={i % 2 === 0 ? "1.6" : "0.9"}
                                 opacity={i % 2 === 0 ? "0.85" : "0.45"}
                               />
@@ -308,11 +332,11 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                       {layer.id === "tokens" && (
                         <div className="flex flex-col items-center gap-3 p-4">
                           <div className="flex items-center gap-2">
-                            <span className="size-6 rounded-full bg-[#005243] border border-[#8AD0BE]/50" />
-                            <span className="size-6 rounded-full bg-[#8AD0BE] border border-white/20" />
-                            <span className="size-6 rounded-full bg-[#FCD3D6] border border-white/20" />
+                            <span className="size-6 rounded-full bg-[#005243] border border-pine-900/20 dark:border-[#8AD0BE]/50" />
+                            <span className="size-6 rounded-full bg-[#8AD0BE] border border-pine-900/15 dark:border-white/20" />
+                            <span className="size-6 rounded-full bg-[#FCD3D6] border border-pine-900/15 dark:border-white/20" />
                           </div>
-                          <span className="font-mono text-[10px] tracking-[0.12em] text-[#A8E3D2]">
+                          <span className="font-mono text-[10px] tracking-[0.12em] text-pine-700 dark:text-[#A8E3D2]">
                             PINE · MINT · BLUSH
                           </span>
                         </div>
@@ -326,16 +350,16 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
         </div>
 
         {/* Bottom-left Pocket Plate Stepper (01 / 04 · < Play >) */}
-        <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-7 py-4 border-t border-[#8AD0BE]/20 bg-[#011612]/60">
-          <div className="inline-flex items-stretch border border-[#8AD0BE]/35 rounded-[var(--radius)] overflow-hidden bg-[#011D18]/90">
-            <div className="flex items-center px-3 py-1.5 border-r border-[#8AD0BE]/25 font-mono text-xs text-[#8AD0BE] tabular-nums">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-5 sm:px-7 py-4 border-t border-pine-700/15 dark:border-[#8AD0BE]/20 bg-pine-50/70 dark:bg-[#011612]/60">
+          <div className="inline-flex items-stretch border border-pine-700/25 dark:border-[#8AD0BE]/35 rounded-[var(--radius)] overflow-hidden bg-white dark:bg-[#011D18]/90">
+            <div className="flex items-center px-3 py-1.5 border-r border-pine-700/15 dark:border-[#8AD0BE]/25 font-mono text-xs text-pine-700 dark:text-[#8AD0BE] tabular-nums">
               {activeLayer.index} / 0{SPEC_LAYERS.length}
             </div>
             <button
               type="button"
               onClick={() => handleStep(-1)}
               aria-label="Previous spec layer"
-              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 text-[#A8E3D2] hover:bg-[#8AD0BE]/15 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCD3D6]"
+              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 text-pine-700 dark:text-[#A8E3D2] hover:bg-pine-100 dark:hover:bg-[#8AD0BE]/15 hover:text-pine-900 dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Icon icon={ChevronLeft} size="sm" />
             </button>
@@ -345,7 +369,7 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                 playTactileClick();
                 onPlay();
               }}
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 bg-[#F2F7F5] text-[#011D18] hover:bg-[#FCD3D6] font-mono text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCD3D6]"
+              className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 bg-primary text-primary-foreground hover:bg-pine-700 dark:bg-[#F2F7F5] dark:text-[#011D18] dark:hover:bg-[#FCD3D6] font-mono text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Icon icon={Play} size="xs" />
               <span>{isPlaying ? "Stop" : "Play"}</span>
@@ -354,13 +378,13 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
               type="button"
               onClick={() => handleStep(1)}
               aria-label="Next spec layer"
-              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 text-[#A8E3D2] hover:bg-[#8AD0BE]/15 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCD3D6]"
+              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 text-pine-700 dark:text-[#A8E3D2] hover:bg-pine-100 dark:hover:bg-[#8AD0BE]/15 hover:text-pine-900 dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Icon icon={ChevronRight} size="sm" />
             </button>
           </div>
 
-          <span className="font-mono text-[11px] text-[#8AD0BE]/70">
+          <span className="font-mono text-[11px] text-pine-700/70 dark:text-[#8AD0BE]/70">
             Click any layer to inspect · Play launches petal catch
           </span>
         </div>
