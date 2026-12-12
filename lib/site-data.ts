@@ -57,6 +57,22 @@ export interface NoteEntry {
 
 export const NOTES_DATA: NoteEntry[] = [
   {
+    slug: "software-is-a-commodity",
+    title: "Software Is a Commodity",
+    href: "/notes/software-is-a-commodity",
+    dateISO: "2026-12-12",
+    displayDate: "Dec 12, 2026",
+    readingTime: "1 min read",
+    snippet:
+      "When software itself is a commodity, the only lasting value a SaaS product brings is the expertise encoded inside it—and users only adopt it if they believe in you.",
+    markdownBody: [
+      "Software itself is a commodity now. Screens, workflows, and integrations used to be hard enough that shipping working software was a moat. When building is cheap, the mechanics of software are table stakes.",
+      "That leaves SaaS with one real source of value: the expertise encoded inside it. Not the software, but how it instructs the user to think—through opinionated defaults, constraints, and a clear point of view on how the work should be done.",
+      "And in a world where anyone can build their own tools, people will only use yours if they believe in you. When the code is easy to replicate, your worldview, taste, and domain judgment are the product.",
+      "Read the note at https://kohl.design/notes/software-is-a-commodity.",
+    ].join("\n\n"),
+  },
+  {
     slug: "prune-mercilessly",
     title: "Prune Mercilessly",
     href: "/notes/prune-mercilessly",
