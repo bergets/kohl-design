@@ -8,6 +8,14 @@ export interface PlaygroundExperiment {
 
 export const PLAYGROUND_EXPERIMENTS: PlaygroundExperiment[] = [
   {
+    slug: "paper-lantern",
+    title: "Paper flower lantern",
+    summary:
+      "Procedural pleated paper rosette in WebGL 2 with internal bulb scattering and lighting rigs.",
+    status: "Prototype",
+    href: "/playground/paper-lantern",
+  },
+  {
     slug: "shaders",
     title: "Shader studies",
     summary:
