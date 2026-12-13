@@ -73,14 +73,15 @@ const BG_FS = `#version 300 es
   uniform float uGlow;
   uniform float uHaloAlpha;
   uniform float uIsLight;
-  uniform vec2 uTilt;
+  uniform vec2 uLanternPos;
+  uniform float uCordBend;
 
   void main() {
     vec2 uv = vUv;
     float aspect = uResolution.x / max(uResolution.y, 1.0);
     vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
-    vec2 center = vec2(uTilt.x * 0.04, -uTilt.y * 0.03);
+    vec2 center = uLanternPos;
     float d = length(p - center);
 
     // Soft radial aura that fades cleanly to 0 before the canvas edges
@@ -88,12 +89,22 @@ const BG_FS = `#version 300 es
     float halo = (exp(-d * 3.2) * 0.65 + exp(-d * 7.0) * 0.35) * edgeFade * uHaloAlpha * uGlow;
     vec3 glowCol = mix(uBulbDeep, uBulbCore, smoothstep(0.45, 0.0, d));
 
-    // White hanging cord extending to the top of the page
-    float cordX = abs(p.x - center.x * 0.5);
-    float cordBody = smoothstep(0.0032, 0.0012, cordX) * step(center.y + 0.25, p.y);
-    float cordOutline = smoothstep(0.0052, 0.0030, cordX) * step(center.y + 0.25, p.y) * (1.0 - cordBody);
+    // White hanging cord pinned at ceiling (x=0, y=0.55) and attached to swaying lantern hub
+    vec2 topAnchor = vec2(0.0, 0.55);
+    vec2 botAnchor = center + vec2(0.0, 0.14);
+    float spanY = max(topAnchor.y - botAnchor.y, 0.001);
+    float cordT = clamp((topAnchor.y - p.y) / spanY, 0.0, 1.0);
 
-    float cordGlow = exp(-max(p.y - (center.y + 0.25), 0.0) * 4.0) * 0.25 * uGlow;
+    // Gentle bow/lag along the middle of the cord as the lantern swings
+    float bend = sin(cordT * 3.14159265) * uCordBend;
+    float cordCenterX = mix(topAnchor.x, botAnchor.x, cordT) + bend;
+
+    float cordX = abs(p.x - cordCenterX);
+    float inSpan = step(botAnchor.y, p.y) * step(p.y, topAnchor.y);
+    float cordBody = smoothstep(0.0032, 0.0012, cordX) * inSpan;
+    float cordOutline = smoothstep(0.0052, 0.0030, cordX) * inSpan * (1.0 - cordBody);
+
+    float cordGlow = exp(-max(p.y - botAnchor.y, 0.0) * 4.0) * 0.25 * uGlow;
     vec3 cordCol = mix(vec3(0.97, 0.96, 0.94), uBulbCore, clamp(cordGlow, 0.0, 0.45));
 
     // Faint edge contrast on light backgrounds so the white cord stays legible
@@ -359,7 +370,7 @@ function perspective(fovY: number, aspect: number, near: number, far: number) {
   ]);
 }
 
-function modelMatrix(rx: number, ry: number, rz: number, tz: number) {
+function modelMatrix(rx: number, ry: number, rz: number, tx: number, ty: number, tz: number) {
   const cx = Math.cos(rx), sx = Math.sin(rx);
   const cy = Math.cos(ry), sy = Math.sin(ry);
   const cz = Math.cos(rz), sz = Math.sin(rz);
@@ -381,7 +392,7 @@ function modelMatrix(rx: number, ry: number, rz: number, tz: number) {
       m00, m10, m20, 0,
       m01, m11, m21, 0,
       m02, m12, m22, 0,
-      0, 0, tz, 1,
+      tx, ty, tz, 1,
     ]),
     mat3: new Float32Array([m00, m10, m20, m01, m11, m21, m02, m12, m22]),
   };
@@ -513,6 +524,7 @@ export function PaperLanternPlayground() {
     observer.observe(canvas);
     resize();
 
+    let prevSwayYaw = yaw;
     let rafId = 0;
     const render = (ms: number) => {
       const t = ms * 0.001;
@@ -531,14 +543,31 @@ export function PaperLanternPlayground() {
       yaw += (targetYaw - yaw) * 0.08;
       pitch += (targetPitch - pitch) * 0.08;
 
-      const swayYaw = yaw + Math.sin(t * 0.55) * 0.09;
-      const swayPitch = pitch + Math.cos(t * 0.42) * 0.04;
-      const swayRoll = Math.sin(t * 0.35) * 0.03;
+      const swayYaw = yaw + Math.sin(t * 0.55) * 0.11;
+      const swayPitch = pitch + Math.cos(t * 0.42) * 0.045;
+      const swayRoll = -swayYaw * 0.22 + Math.sin(t * 0.35) * 0.03;
+
+      const yawVel = swayYaw - prevSwayYaw;
+      prevSwayYaw = swayYaw;
+
+      const aspect = canvas.width / Math.max(canvas.height, 1);
+      const fovY = 0.68;
+      const dist = aspect < 0.9 ? -3.1 : -2.65;
+
+      // Pendulum arc in world space so the lantern actually swings from the cord
+      const worldX = Math.sin(swayYaw) * 0.28;
+      const worldY = -0.05 + (1.0 - Math.cos(swayYaw)) * 0.08 - Math.sin(swayPitch) * 0.1;
+
+      // Project world center into BG_FS coordinate space: (uv - 0.5) * vec2(aspect, 1.0)
+      const f = 1.0 / Math.tan(fovY * 0.5);
+      const lanternBgX = (worldX * f) / (2.0 * -dist);
+      const lanternBgY = (worldY * f) / (2.0 * -dist);
+      const cordBend = Math.max(-0.045, Math.min(0.045, -yawVel * 1.4 - swayYaw * 0.025));
 
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-      // 1. Transparent halo + white cord blended directly onto the page background
+      // 1. Transparent halo + swinging white cord blended directly onto the page background
       gl.disable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -549,7 +578,8 @@ export function PaperLanternPlayground() {
       gl.uniform1f(gl.getUniformLocation(bgProg, "uGlow"), activeGlow);
       gl.uniform1f(gl.getUniformLocation(bgProg, "uHaloAlpha"), rig.haloAlpha);
       gl.uniform1f(gl.getUniformLocation(bgProg, "uIsLight"), isLight ? 1.0 : 0.0);
-      gl.uniform2f(gl.getUniformLocation(bgProg, "uTilt"), swayYaw, swayPitch);
+      gl.uniform2f(gl.getUniformLocation(bgProg, "uLanternPos"), lanternBgX, lanternBgY);
+      gl.uniform1f(gl.getUniformLocation(bgProg, "uCordBend"), cordBend);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       // 2. Opaque 3D pleated paper lantern
@@ -558,10 +588,8 @@ export function PaperLanternPlayground() {
       gl.useProgram(lanternProg);
       gl.bindVertexArray(vao);
 
-      const aspect = canvas.width / Math.max(canvas.height, 1);
-      const proj = perspective(0.68, aspect, 0.1, 10.0);
-      const dist = aspect < 0.9 ? -3.1 : -2.65;
-      const model = modelMatrix(swayPitch, swayYaw, swayRoll, dist);
+      const proj = perspective(fovY, aspect, 0.1, 10.0);
+      const model = modelMatrix(swayPitch, swayYaw, swayRoll, worldX, worldY, dist);
 
       gl.uniformMatrix4fv(gl.getUniformLocation(lanternProg, "uProj"), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(lanternProg, "uModel"), false, model.mat4);
