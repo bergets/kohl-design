@@ -2,59 +2,54 @@
 
 import * as React from "react";
 import { ArrowLeft } from "lucide-react";
+import { useTheme } from "next-themes";
 import { cooper } from "@/app/fonts";
 import { TransitionLink } from "@/components/TransitionLink";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 
 type RigKey = "candle" | "dawn" | "midnight" | "studio";
 
 interface LightingRig {
   label: string;
-  bgTop: [number, number, number];
-  bgBottom: [number, number, number];
   bulbCore: [number, number, number];
   bulbDeep: [number, number, number];
   paperTint: [number, number, number];
   ambientSky: [number, number, number];
+  haloAlpha: number;
 }
 
 const RIGS: Record<RigKey, LightingRig> = {
   candle: {
     label: "Candle",
-    bgTop: [0.27, 0.34, 0.43],
-    bgBottom: [0.40, 0.46, 0.54],
     bulbCore: [1.0, 0.91, 0.65],
     bulbDeep: [1.0, 0.56, 0.14],
     paperTint: [1.0, 0.96, 0.89],
-    ambientSky: [0.46, 0.50, 0.58],
+    ambientSky: [0.68, 0.66, 0.64],
+    haloAlpha: 0.42,
   },
   dawn: {
     label: "Dawn",
-    bgTop: [0.34, 0.38, 0.52],
-    bgBottom: [0.64, 0.54, 0.60],
     bulbCore: [1.0, 0.93, 0.78],
     bulbDeep: [0.98, 0.58, 0.38],
     paperTint: [1.0, 0.97, 0.94],
-    ambientSky: [0.58, 0.54, 0.64],
+    ambientSky: [0.74, 0.70, 0.74],
+    haloAlpha: 0.38,
   },
   midnight: {
     label: "Midnight",
-    bgTop: [0.06, 0.08, 0.13],
-    bgBottom: [0.12, 0.15, 0.22],
     bulbCore: [1.0, 0.84, 0.48],
     bulbDeep: [0.95, 0.42, 0.08],
     paperTint: [0.99, 0.93, 0.82],
-    ambientSky: [0.18, 0.22, 0.30],
+    ambientSky: [0.42, 0.45, 0.52],
+    haloAlpha: 0.52,
   },
   studio: {
     label: "Studio",
-    bgTop: [0.96, 0.94, 0.90],
-    bgBottom: [0.89, 0.86, 0.81],
-    bulbCore: [1.0, 0.92, 0.76],
+    bulbCore: [1.0, 0.94, 0.78],
     bulbDeep: [0.98, 0.68, 0.32],
     paperTint: [1.0, 0.99, 0.96],
-    ambientSky: [0.88, 0.85, 0.80],
+    ambientSky: [0.90, 0.88, 0.84],
+    haloAlpha: 0.28,
   },
 };
 
@@ -73,44 +68,42 @@ const BG_FS = `#version 300 es
   out vec4 outColor;
 
   uniform vec2 uResolution;
-  uniform vec3 uBgTop;
-  uniform vec3 uBgBottom;
   uniform vec3 uBulbCore;
   uniform vec3 uBulbDeep;
   uniform float uGlow;
+  uniform float uHaloAlpha;
+  uniform float uIsLight;
   uniform vec2 uTilt;
-  uniform float uTime;
-
-  float hash(vec2 p) {
-    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-  }
 
   void main() {
     vec2 uv = vUv;
     float aspect = uResolution.x / max(uResolution.y, 1.0);
     vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
-    vec3 sky = mix(uBgBottom, uBgTop, smoothstep(0.0, 1.0, uv.y));
-
     vec2 center = vec2(uTilt.x * 0.04, -uTilt.y * 0.03);
     float d = length(p - center);
 
-    float halo1 = exp(-d * 2.6) * 0.48 * uGlow;
-    float halo2 = exp(-d * 6.5) * 0.42 * uGlow;
+    // Soft radial aura that fades cleanly to 0 before the canvas edges
+    float edgeFade = smoothstep(0.56, 0.18, d);
+    float halo = (exp(-d * 3.2) * 0.65 + exp(-d * 7.0) * 0.35) * edgeFade * uHaloAlpha * uGlow;
     vec3 glowCol = mix(uBulbDeep, uBulbCore, smoothstep(0.45, 0.0, d));
-    sky += glowCol * (halo1 * 0.55 + halo2 * 0.45);
 
-    // Warm white hanging cord catching a hint of lantern glow near the base
+    // White hanging cord extending to the top of the page
     float cordX = abs(p.x - center.x * 0.5);
-    float cordMask = smoothstep(0.0032, 0.0012, cordX) * step(center.y + 0.25, p.y);
+    float cordBody = smoothstep(0.0032, 0.0012, cordX) * step(center.y + 0.25, p.y);
+    float cordOutline = smoothstep(0.0052, 0.0030, cordX) * step(center.y + 0.25, p.y) * (1.0 - cordBody);
+
     float cordGlow = exp(-max(p.y - (center.y + 0.25), 0.0) * 4.0) * 0.25 * uGlow;
-    vec3 cordCol = mix(vec3(0.94, 0.93, 0.91), uBulbCore, clamp(cordGlow, 0.0, 0.45));
-    sky = mix(sky, cordCol, cordMask * 0.92);
+    vec3 cordCol = mix(vec3(0.97, 0.96, 0.94), uBulbCore, clamp(cordGlow, 0.0, 0.45));
 
-    float grain = (hash(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.018;
-    sky += grain;
+    // Faint edge contrast on light backgrounds so the white cord stays legible
+    float outlineAlpha = cordOutline * mix(0.08, 0.18, uIsLight);
+    vec3 outlineCol = vec3(0.35, 0.33, 0.30);
 
-    outColor = vec4(sky, 1.0);
+    float alpha = clamp(halo + cordBody * 0.95 + outlineAlpha, 0.0, 1.0);
+    vec3 rgb = glowCol * halo + cordCol * (cordBody * 0.95) + outlineCol * outlineAlpha;
+
+    outColor = vec4(rgb, alpha);
   }
 `;
 
@@ -396,14 +389,25 @@ function modelMatrix(rx: number, ry: number, rz: number, tz: number) {
 
 export function PaperLanternPlayground() {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
+  const { resolvedTheme } = useTheme();
   const [rigKey, setRigKey] = React.useState<RigKey>("candle");
   const [glow, setGlow] = React.useState(1.25);
   const [foldPass, setFoldPass] = React.useState(false);
 
-  const stateRef = React.useRef({ rigKey, glow, foldPass });
+  const stateRef = React.useRef({
+    rigKey,
+    glow,
+    foldPass,
+    isLight: resolvedTheme !== "dark",
+  });
   React.useEffect(() => {
-    stateRef.current = { rigKey, glow, foldPass };
-  }, [rigKey, glow, foldPass]);
+    stateRef.current = {
+      rigKey,
+      glow,
+      foldPass,
+      isLight: resolvedTheme !== "dark",
+    };
+  }, [rigKey, glow, foldPass, resolvedTheme]);
 
   React.useEffect(() => {
     const canvas = canvasRef.current;
@@ -411,7 +415,8 @@ export function PaperLanternPlayground() {
 
     const gl = canvas.getContext("webgl2", {
       antialias: true,
-      alpha: false,
+      alpha: true,
+      premultipliedAlpha: true,
       powerPreference: "high-performance",
     });
     if (!gl) return;
@@ -511,7 +516,12 @@ export function PaperLanternPlayground() {
     let rafId = 0;
     const render = (ms: number) => {
       const t = ms * 0.001;
-      const { rigKey: activeRig, glow: activeGlow, foldPass: activeFold } = stateRef.current;
+      const {
+        rigKey: activeRig,
+        glow: activeGlow,
+        foldPass: activeFold,
+        isLight,
+      } = stateRef.current;
       const rig = RIGS[activeRig];
 
       if (!dragging) {
@@ -525,20 +535,26 @@ export function PaperLanternPlayground() {
       const swayPitch = pitch + Math.cos(t * 0.42) * 0.04;
       const swayRoll = Math.sin(t * 0.35) * 0.03;
 
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      // 1. Transparent halo + white cord blended directly onto the page background
       gl.disable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.useProgram(bgProg);
       gl.uniform2f(gl.getUniformLocation(bgProg, "uResolution"), canvas.width, canvas.height);
-      gl.uniform3fv(gl.getUniformLocation(bgProg, "uBgTop"), rig.bgTop);
-      gl.uniform3fv(gl.getUniformLocation(bgProg, "uBgBottom"), rig.bgBottom);
       gl.uniform3fv(gl.getUniformLocation(bgProg, "uBulbCore"), rig.bulbCore);
       gl.uniform3fv(gl.getUniformLocation(bgProg, "uBulbDeep"), rig.bulbDeep);
       gl.uniform1f(gl.getUniformLocation(bgProg, "uGlow"), activeGlow);
+      gl.uniform1f(gl.getUniformLocation(bgProg, "uHaloAlpha"), rig.haloAlpha);
+      gl.uniform1f(gl.getUniformLocation(bgProg, "uIsLight"), isLight ? 1.0 : 0.0);
       gl.uniform2f(gl.getUniformLocation(bgProg, "uTilt"), swayYaw, swayPitch);
-      gl.uniform1f(gl.getUniformLocation(bgProg, "uTime"), t);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
+      // 2. Opaque 3D pleated paper lantern
+      gl.disable(gl.BLEND);
       gl.enable(gl.DEPTH_TEST);
-      gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.useProgram(lanternProg);
       gl.bindVertexArray(vao);
 
@@ -578,34 +594,34 @@ export function PaperLanternPlayground() {
   }, []);
 
   return (
-    <div className="my-auto py-8 sm:py-12 w-full max-w-5xl mx-auto space-y-6">
-      <div className="space-y-2">
-        <TransitionLink
-          href="/projects"
-          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-        >
-          <ArrowLeft className="size-3.5" />
-          Back to playground
-        </TransitionLink>
-        <h1 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-foreground`}>
-          Paper flower lantern
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground max-w-[62ch]">
-          Procedural pleated paper rosette with internal bulb scattering and independent lighting rigs. Drag the lantern to tilt it.
-        </p>
+    <div className="w-full max-w-5xl mx-auto flex flex-col gap-6 pb-8">
+      <div className="relative w-full h-[52vh] min-h-[340px] max-h-[560px]">
+        <canvas
+          ref={canvasRef}
+          className="block w-full h-full cursor-grab active:cursor-grabbing touch-none"
+          aria-label="Interactive WebGL 2 pleated paper flower lantern"
+        />
       </div>
 
-      <Card variant="default" className="p-0 overflow-hidden gap-0">
-        <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-muted">
-          <canvas
-            ref={canvasRef}
-            className="block w-full h-full cursor-grab active:cursor-grabbing touch-none"
-            aria-label="Interactive WebGL 2 pleated paper flower lantern"
-          />
+      <div className="border-t border-border/60 pt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-2">
+          <TransitionLink
+            href="/projects"
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          >
+            <ArrowLeft className="size-3.5" />
+            Back to playground
+          </TransitionLink>
+          <h1 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-foreground`}>
+            Paper flower lantern
+          </h1>
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-[58ch]">
+            Procedural pleated paper rosette with internal bulb scattering. Drag the lantern to tilt it.
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-t border-border/60 bg-card">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Lighting rig">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lighting rig">
             {(Object.keys(RIGS) as RigKey[]).map((key) => {
               const active = rigKey === key;
               return (
@@ -623,33 +639,31 @@ export function PaperLanternPlayground() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span>Glow</span>
-              <input
-                type="range"
-                min={0.5}
-                max={2.0}
-                step={0.05}
-                value={glow}
-                onChange={(e) => setGlow(parseFloat(e.target.value))}
-                className="w-24 accent-primary cursor-pointer min-h-[44px] sm:min-h-0"
-                aria-label="Bulb glow intensity"
-              />
-            </label>
+          <label className="flex items-center gap-2 text-xs text-muted-foreground pl-1">
+            <span>Glow</span>
+            <input
+              type="range"
+              min={0.5}
+              max={2.0}
+              step={0.05}
+              value={glow}
+              onChange={(e) => setGlow(parseFloat(e.target.value))}
+              className="w-20 accent-primary cursor-pointer min-h-[44px] sm:min-h-0"
+              aria-label="Bulb glow intensity"
+            />
+          </label>
 
-            <Button
-              type="button"
-              size="sm"
-              variant={foldPass ? "secondary" : "outline"}
-              onClick={() => setFoldPass((v) => !v)}
-              className="relative after:absolute after:-inset-1.5 after:content-['']"
-            >
-              {foldPass ? "Hide folds" : "Inspect folds"}
-            </Button>
-          </div>
+          <Button
+            type="button"
+            size="sm"
+            variant={foldPass ? "secondary" : "outline"}
+            onClick={() => setFoldPass((v) => !v)}
+            className="relative after:absolute after:-inset-1.5 after:content-['']"
+          >
+            {foldPass ? "Hide folds" : "Inspect folds"}
+          </Button>
         </div>
-      </Card>
+      </div>
     </div>
   );
 }
