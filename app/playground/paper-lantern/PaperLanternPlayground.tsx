@@ -84,10 +84,11 @@ const BG_FS = `#version 300 es
     vec2 center = uLanternPos;
     float d = length(p - center);
 
-    // Soft radial aura that fades cleanly to 0 before the canvas edges
-    float edgeFade = smoothstep(0.56, 0.18, d);
-    float halo = (exp(-d * 3.2) * 0.65 + exp(-d * 7.0) * 0.35) * edgeFade * uHaloAlpha * uGlow;
-    vec3 glowCol = mix(uBulbDeep, uBulbCore, smoothstep(0.45, 0.0, d));
+    // Soft radial aura that widens and brightens as uGlow increases
+    float edgeFade = smoothstep(0.92, 0.14, d);
+    float glowCurve = uGlow * (0.65 + 0.35 * uGlow);
+    float halo = (exp(-d * 2.2) * 0.65 + exp(-d * 5.8) * 0.35) * edgeFade * uHaloAlpha * glowCurve;
+    vec3 glowCol = mix(uBulbDeep, uBulbCore, smoothstep(0.55, 0.0, d));
 
     // White hanging cord pinned at ceiling (x=0, y=0.55) and attached to swaying lantern hub
     vec2 topAnchor = vec2(0.0, 0.55);
@@ -621,15 +622,31 @@ export function PaperLanternPlayground() {
     };
   }, []);
 
+  const activeRig = RIGS[rigKey];
+  const ambientStrength = Math.max(0, Math.min(1, (glow - 0.45) / 1.55));
+  const coreRgb = activeRig.bulbCore.map((c) => Math.round(c * 255)).join(", ");
+  const deepRgb = activeRig.bulbDeep.map((c) => Math.round(c * 255)).join(", ");
+  const isLightMode = resolvedTheme !== "dark";
+  const washAlpha = (isLightMode ? 0.14 : 0.24) * Math.pow(ambientStrength, 1.15);
+  const roomAlpha = (isLightMode ? 0.08 : 0.14) * Math.pow(ambientStrength, 1.35);
+
   return (
-    <div className="w-full max-w-5xl mx-auto flex flex-col gap-6 pb-8">
-      <div className="relative w-full h-[52vh] min-h-[340px] max-h-[560px]">
-        <canvas
-          ref={canvasRef}
-          className="block w-full h-full cursor-grab active:cursor-grabbing touch-none"
-          aria-label="Interactive WebGL 2 pleated paper flower lantern"
-        />
-      </div>
+    <>
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 pointer-events-none transition-[background] duration-200"
+        style={{
+          background: `radial-gradient(circle at 50% 34%, rgba(${coreRgb}, ${(washAlpha * 1.15).toFixed(3)}) 0%, rgba(${deepRgb}, ${(washAlpha * 0.55).toFixed(3)}) 42%, rgba(${coreRgb}, ${roomAlpha.toFixed(3)}) 100%)`,
+        }}
+      />
+      <div className="w-full max-w-5xl mx-auto flex flex-col gap-6 pb-8">
+        <div className="relative w-full h-[52vh] min-h-[340px] max-h-[560px]">
+          <canvas
+            ref={canvasRef}
+            className="block w-full h-full cursor-grab active:cursor-grabbing touch-none"
+            aria-label="Interactive WebGL 2 pleated paper flower lantern"
+          />
+        </div>
 
       <div className="border-t border-border/60 pt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
@@ -692,6 +709,7 @@ export function PaperLanternPlayground() {
           </Button>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
