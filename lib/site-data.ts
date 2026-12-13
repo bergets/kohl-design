@@ -214,6 +214,22 @@ export const SKILLS_DATA: SkillEntry[] = [
     installCommand: "npx skills@latest add emilkowalski/skills",
   },
   {
+    name: "stageshow",
+    description:
+      "Builds faux product UI as still illustrations or animated cursor demos—simplified, framed, and verified frame-by-frame.",
+    href: "https://benji.org/stageshow",
+    external: true,
+    installCommand: "npx skills add benjitaylor/skills --skill stageshow",
+  },
+  {
+    name: "icon-design",
+    description:
+      "Matches your app's product icons, audits SVG folders, or draws crisp custom icon sets verified at UI sizes.",
+    href: "https://github.com/Jaksenc/icon-design",
+    external: true,
+    installCommand: "npx skills add Jaksenc/icon-design -g",
+  },
+  {
     name: "emil-design-eng",
     description: "Design engineering craft, tactile micro-interactions, and web animation sensibilities.",
     href: "https://aiforui.dev/skills",
