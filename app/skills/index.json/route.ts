@@ -3,7 +3,7 @@ import { SITE_URL, SKILLS_DATA } from "@/lib/site-data";
 export function GET() {
   const payload = {
     site: SITE_URL,
-    updated: "2026-12-01",
+    updated: "2026-12-13",
     skills: SKILLS_DATA,
   };
 

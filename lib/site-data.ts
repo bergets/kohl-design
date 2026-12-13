@@ -206,16 +206,26 @@ export const SKILLS_DATA: SkillEntry[] = [
     installCommand: "npx skills add bergets/skills",
   },
   {
+    name: "aiforui.dev/skills",
+    description:
+      "21 open-source UI and animation skills by Emil Kowalski for design engineering, motion, gestures, and mobile feel.",
+    href: "https://aiforui.dev/skills",
+    external: true,
+    installCommand: "npx skills@latest add emilkowalski/skills",
+  },
+  {
     name: "emil-design-eng",
     description: "Design engineering craft, tactile micro-interactions, and web animation sensibilities.",
-    href: "https://emilkowal.ski",
+    href: "https://aiforui.dev/skills",
     external: true,
+    installCommand: "npx skills@latest add emilkowalski/skills",
   },
   {
     name: "apple-design",
     description: "Human Interface Guidelines for clarity, deference, depth, and native touch ergonomics.",
-    href: "https://developer.apple.com/design",
+    href: "https://aiforui.dev/skills",
     external: true,
+    installCommand: "npx skills@latest add emilkowalski/skills",
   },
   {
     name: "pen-dev",
@@ -226,14 +236,16 @@ export const SKILLS_DATA: SkillEntry[] = [
   {
     name: "animate",
     description: "Spring physics, layout transitions, and reduced-motion-safe choreography with Motion.",
-    href: "https://motion.dev",
+    href: "https://aiforui.dev/skills",
     external: true,
+    installCommand: "npx skills@latest add emilkowalski/skills",
   },
   {
     name: "mobile-native",
     description: "PWA, safe-area insets, 44px touch targets, and mobile-native feel on the web.",
-    href: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps",
+    href: "https://aiforui.dev/skills",
     external: true,
+    installCommand: "npx skills@latest add emilkowalski/skills",
   },
   {
     name: "better-typography",
@@ -250,8 +262,9 @@ export const SKILLS_DATA: SkillEntry[] = [
   {
     name: "ask-sonner",
     description: "Opinionated toast notification patterns and stacking feedback ergonomics.",
-    href: "https://sonner.emilkowal.ski",
+    href: "https://aiforui.dev/skills",
     external: true,
+    installCommand: "npx skills@latest add emilkowalski/skills",
   },
 ];
 
