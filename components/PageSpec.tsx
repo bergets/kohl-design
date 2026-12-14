@@ -14,6 +14,12 @@ import {
 import { PetalCatchControl } from "@/components/PetalCatchGame";
 import { TransitionLink } from "@/components/TransitionLink";
 import { Icon } from "@/components/ui/icon";
+import {
+  HandArrow,
+  HandAsterisk,
+  HandNote,
+  HandUnderline,
+} from "@/components/SpecAnnotations";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export interface SpecChapterItem {
@@ -219,11 +225,16 @@ export function PageSpec({
                     Lately I&apos;ve been exploring{" "}
                     <Link
                       href="/notes/compound-design"
-                      className="underline underline-offset-4 decoration-pine-500/45 dark:decoration-[#8AD0BE]/45 hover:decoration-foreground transition-colors"
+                      className="relative inline-block underline underline-offset-4 decoration-pine-500/45 dark:decoration-[#8AD0BE]/45 hover:decoration-foreground transition-colors"
                     >
                       compound design
+                      <HandUnderline className="-mt-1 h-2.5" delay={0.3} />
                     </Link>
                     : turning UI critiques into durable rules that humans and coding agents can build from.
+                    <span className="hidden sm:inline-flex items-center gap-1 ml-2 align-middle">
+                      <HandAsterisk className="size-3.5" delay={0.4} />
+                      <HandNote rotate={-1.5}>the main thread</HandNote>
+                    </span>
                   </p>
                 </TabsContent>
               </Tabs>
@@ -241,7 +252,12 @@ export function PageSpec({
           <div className="w-full max-w-2xl mx-auto space-y-6">
             <div className="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.12em] text-pine-700/75 dark:text-[#8AD0BE]/75">
               <span>03 · ENDORSEMENTS</span>
-              <span>ARIA-LIVE POLITE</span>
+              <span className="flex items-center gap-2">
+                <HandNote rotate={-2} className="hidden sm:inline-block">
+                  real quotes
+                </HandNote>
+                <span>ARIA-LIVE POLITE</span>
+              </span>
             </div>
 
             <div className="rounded-[var(--radius-lg)] border border-dashed border-pine-700/25 dark:border-[#8AD0BE]/30 bg-white/75 dark:bg-[#011612]/65 p-6 sm:p-8 backdrop-blur-xs">
@@ -261,9 +277,15 @@ export function PageSpec({
               <span>{notes.length} ENTRIES · VIEW-TRANSITION</span>
             </div>
 
-            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
-              Notes
-            </h2>
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+                Notes
+              </h2>
+              <div className="hidden sm:flex items-center gap-1.5">
+                <HandArrow direction="left" className="w-8 h-4" delay={0.3} />
+                <HandNote rotate={1.5}>short &amp; opinionated</HandNote>
+              </div>
+            </div>
 
             <div className="border-t border-dashed border-pine-700/25 dark:border-[#8AD0BE]/30 divide-y divide-dashed divide-pine-700/20 dark:divide-[#8AD0BE]/25">
               {notes.map((note) => (

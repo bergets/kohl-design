@@ -10,6 +10,7 @@ import {
 } from "@/components/botanicals/brand-flower-path";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { HandArrow, HandNote, HandUnderline } from "@/components/SpecAnnotations";
 import { playTactileClick } from "@/lib/tactile-sound";
 import { cn } from "@/lib/utils";
 
@@ -134,8 +135,14 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
               >
                 Exceed expectations
                 <br />
-                It’s great business
+                <span className="relative inline-block">
+                  It’s great business
+                  <HandUnderline className="-mt-0.5" delay={0.2} />
+                </span>
               </h1>
+              <HandNote rotate={-2.5} className="hidden sm:inline-block pt-0.5">
+                tight leading — feels editorial
+              </HandNote>
             </div>
 
             <p className="text-sm sm:text-base leading-relaxed text-pine-800/85 dark:text-[#A8E3D2]/85 max-w-md text-pretty">
@@ -143,7 +150,7 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
             </p>
 
             {/* Annotated CTA */}
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <div className="relative inline-flex p-1.5 border border-dashed border-pine-700/35 dark:border-[#8AD0BE]/40 rounded-[calc(var(--radius)+4px)]">
                 <span className="hidden sm:block absolute -top-2.5 left-2 px-1 bg-white dark:bg-[#011D18] font-mono text-[10px] text-pine-700/80 dark:text-[#8AD0BE]/75">
                   44px touch
@@ -158,6 +165,10 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
                     <Icon icon={ArrowUpRight} />
                   </a>
                 </Button>
+              </div>
+              <div className="hidden sm:flex items-center gap-1.5">
+                <HandArrow direction="left" className="w-10 h-5" delay={0.35} />
+                <HandNote rotate={1.5}>thumb-friendly</HandNote>
               </div>
             </div>
 
@@ -180,6 +191,10 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
               className="relative w-64 h-72 sm:w-80 sm:h-80 flex items-center justify-center"
               style={{ perspective: "960px" }}
             >
+              <div className="hidden sm:flex items-center gap-1.5 absolute -top-2 right-0">
+                <HandArrow direction="up-left" className="w-9 h-6 rotate-180" delay={0.45} />
+                <HandNote rotate={-3}>3-layer stack</HandNote>
+              </div>
               {/* Dashed vertical axis */}
               <svg
                 aria-hidden="true"
