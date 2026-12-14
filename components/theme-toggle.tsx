@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useTheme } from "next-themes"
+import { useGlimm } from "glimm/react"
 import { Sun, Moon } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 
@@ -19,6 +20,7 @@ export function ThemeToggle({
     variant?: "tactile" | "ghost";
 }) {
     const { resolvedTheme, setTheme } = useTheme()
+    const { sweep } = useGlimm()
     const [mounted, setMounted] = React.useState(clientHydrated)
     const shouldReduceMotion = useReducedMotion()
 
@@ -41,11 +43,30 @@ export function ThemeToggle({
             ? "size-6"
             : "size-5";
 
+    const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+        const nextTheme = isDark ? "light" : "dark"
+        const rect = e.currentTarget.getBoundingClientRect()
+        const originX = Math.max(0, Math.min(1, (rect.left + rect.width / 2) / Math.max(window.innerWidth, 1)))
+        const originY = Math.max(0, Math.min(1, (rect.top + rect.height / 2) / Math.max(window.innerHeight, 1)))
+
+        sweep(() => {
+            setTheme(nextTheme)
+        }, {
+            direction: "origin",
+            origin: [originX, originY],
+            midpoint: 0.48,
+            brightness: nextTheme === "dark" ? 0.85 : 1.0,
+            palette: nextTheme === "dark"
+                ? ["#005243", "#1A5F52", "#FCD3D6"]
+                : ["#FCD3D6", "#F7E7CE", "#3B7D6F"],
+        })
+    }
+
     return (
         <Button
             variant={variant}
             size={buttonSize}
-            onClick={() => setTheme(isDark ? "light" : "dark")}
+            onClick={handleToggle}
             className={`group relative overflow-hidden ${className}`}
             aria-label="Toggle color theme"
         >

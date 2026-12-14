@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { GlimmProvider } from "glimm/next";
 import { Toaster } from "@/components/ui/sonner";
 
 import { ViewTransitionSync } from "@/components/TransitionLink";
@@ -106,9 +107,17 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <ViewTransitionSync />
-          {children}
-          <Toaster />
+          <GlimmProvider
+            palette={["#005243", "#3B7D6F", "#FCD3D6"]}
+            sweepMs={820}
+            outroMs={200}
+            bandTight={11}
+            easing="easeOutCubic"
+          >
+            <ViewTransitionSync />
+            {children}
+            <Toaster />
+          </GlimmProvider>
         </ThemeProvider>
       </body>
     </html>
