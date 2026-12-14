@@ -72,10 +72,10 @@ interface HomeNoteItem {
 
 const HOME_NOTES: HomeNoteItem[] = [
   {
-    title: "Software Is a Commodity",
+    title: "Software as a Worldview",
     date: "Dec 12, 2026",
-    href: "/notes/software-is-a-commodity",
-    transitionName: "note-title-software-is-a-commodity",
+    href: "/notes/software-as-a-worldview",
+    transitionName: "note-title-software-as-a-worldview",
   },
   {
     title: "Prune Mercilessly",

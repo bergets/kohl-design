@@ -20,12 +20,12 @@ interface NoteItem {
 
 const NOTES: NoteItem[] = [
   {
-    title: "Software Is a Commodity",
-    href: "/notes/software-is-a-commodity",
+    title: "Software as a Worldview",
+    href: "/notes/software-as-a-worldview",
     date: "Dec 12, 2026",
     snippet:
-      "When software itself is a commodity, the only lasting value a SaaS product brings is the expertise encoded inside it—and users only adopt it if they believe in you.",
-    transitionName: "note-title-software-is-a-commodity",
+      "Great software isn't just screens and workflows—it's encoded expertise, a point of view on how the work should be done.",
+    transitionName: "note-title-software-as-a-worldview",
   },
   {
     title: "Prune Mercilessly",

@@ -4,12 +4,12 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { TransitionLink } from "@/components/TransitionLink";
 
 export const metadata: Metadata = {
-  title: "Software Is a Commodity — kohl.design",
+  title: "Software as a Worldview — kohl.design",
   description:
-    "When software itself is a commodity, the only lasting value a SaaS product brings is the expertise encoded inside it—and users only adopt it if they believe in you.",
+    "Great software isn't just screens and workflows—it's encoded expertise, a point of view on how the work should be done.",
 };
 
-export default function SoftwareIsCommodityNotePage() {
+export default function SoftwareAsWorldviewNotePage() {
   return (
     <div className="min-h-dvh flex flex-col justify-between relative z-10">
       <SiteHeader />
@@ -28,7 +28,7 @@ export default function SoftwareIsCommodityNotePage() {
                 style={{ viewTransitionName: "note-title-software-is-a-commodity" }}
                 className={`${cooper.className} w-fit text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-pine-800 dark:text-crimson-100`}
               >
-                Software Is a Commodity
+                Software as a Worldview
               </h1>
 
               <p className="text-xs font-mono text-muted-foreground">
@@ -41,30 +41,33 @@ export default function SoftwareIsCommodityNotePage() {
               className="border-t border-border/60 pt-8 space-y-5 font-sans text-base text-foreground/90 leading-relaxed [&_p]:max-w-[62ch]"
             >
               <p>
-                Software itself is a commodity now. Screens, workflows, and
-                integrations used to be hard enough that shipping working
-                software was a moat. When building is cheap, the mechanics of
-                software are table stakes.
-              </p>
-
-              <p>
-                That leaves SaaS with one real source of value:{" "}
+                The best software doesn&apos;t just store your data or automate
+                clicks. It encodes a{" "}
                 <strong className="font-semibold text-foreground">
-                  the expertise encoded inside it
+                  worldview
                 </strong>
-                . Not the software, but how it instructs the user to
-                think—through opinionated defaults, constraints, and a clear
-                point of view on how the work should be done.
+                —a clear, opinionated point of view on how the work should be
+                done.
               </p>
 
               <p>
-                And in a world where anyone can build their own tools, people
-                will only use yours if they{" "}
+                Through defaults, constraints, and vocabulary, great products
+                teach you how to think. What you&apos;re really adopting
+                isn&apos;t the code or the interface, but the{" "}
+                <strong className="font-semibold text-foreground">
+                  expertise encoded inside it
+                </strong>
+                .
+              </p>
+
+              <p>
+                And when anyone can piece together generic screens and
+                workflows, people only stick with a product if they{" "}
                 <strong className="font-semibold text-foreground">
                   believe in you
                 </strong>
-                . When the code is easy to replicate, your worldview, taste, and
-                domain judgment are the product.
+                —your taste, your domain judgment, and the way of working your
+                tool represents.
               </p>
             </div>
           </article>

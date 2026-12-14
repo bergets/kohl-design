@@ -57,19 +57,19 @@ export interface NoteEntry {
 
 export const NOTES_DATA: NoteEntry[] = [
   {
-    slug: "software-is-a-commodity",
-    title: "Software Is a Commodity",
-    href: "/notes/software-is-a-commodity",
+    slug: "software-as-a-worldview",
+    title: "Software as a Worldview",
+    href: "/notes/software-as-a-worldview",
     dateISO: "2026-12-12",
     displayDate: "Dec 12, 2026",
     readingTime: "1 min read",
     snippet:
-      "When software itself is a commodity, the only lasting value a SaaS product brings is the expertise encoded inside it—and users only adopt it if they believe in you.",
+      "Great software isn't just screens and workflows—it's encoded expertise, a point of view on how the work should be done.",
     markdownBody: [
-      "Software itself is a commodity now. Screens, workflows, and integrations used to be hard enough that shipping working software was a moat. When building is cheap, the mechanics of software are table stakes.",
-      "That leaves SaaS with one real source of value: the expertise encoded inside it. Not the software, but how it instructs the user to think—through opinionated defaults, constraints, and a clear point of view on how the work should be done.",
-      "And in a world where anyone can build their own tools, people will only use yours if they believe in you. When the code is easy to replicate, your worldview, taste, and domain judgment are the product.",
-      "Read the note at https://kohl.design/notes/software-is-a-commodity.",
+      "The best software doesn't just store your data or automate clicks. It encodes a worldview—a clear, opinionated point of view on how the work should be done.",
+      "Through defaults, constraints, and vocabulary, great products teach you how to think. What you're really adopting isn't the code or the interface, but the expertise encoded inside it.",
+      "And when anyone can piece together generic screens and workflows, people only stick with a product if they believe in you—your taste, your domain judgment, and the way of working your tool represents.",
+      "Read the note at https://kohl.design/notes/software-as-a-worldview.",
     ].join("\n\n"),
   },
   {
