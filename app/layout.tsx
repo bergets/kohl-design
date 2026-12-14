@@ -108,11 +108,11 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <GlimmProvider
-            palette={["#005243", "#3B7D6F", "#FCD3D6"]}
-            sweepMs={820}
-            outroMs={200}
-            bandTight={11}
-            easing="easeOutCubic"
+            palette={["#011D18", "#005243", "#0B3B31"]}
+            sweepMs={1250}
+            outroMs={320}
+            bandTight={9}
+            easing="easeInOutCubic"
           >
             <ViewTransitionSync />
             {children}

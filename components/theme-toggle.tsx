@@ -54,11 +54,15 @@ export function ThemeToggle({
         }, {
             direction: "origin",
             origin: [originX, originY],
-            midpoint: 0.48,
-            brightness: nextTheme === "dark" ? 0.85 : 1.0,
+            sweepMs: 1250,
+            outroMs: 320,
+            bandTight: 9,
+            easing: "easeInOutCubic",
+            midpoint: 0.5,
+            brightness: nextTheme === "dark" ? 0.55 : 1.05,
             palette: nextTheme === "dark"
-                ? ["#005243", "#1A5F52", "#FCD3D6"]
-                : ["#FCD3D6", "#F7E7CE", "#3B7D6F"],
+                ? ["#011D18", "#003B30", "#0A5244"]
+                : ["#FAF7F2", "#F7E7CE", "#FCD3D6"],
         })
     }
 
