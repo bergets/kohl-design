@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { GlimmProvider } from "glimm/next";
+import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "@/components/ui/sonner";
 
 import { ViewTransitionSync } from "@/components/TransitionLink";
@@ -119,6 +120,7 @@ export default function RootLayout({
             <Toaster />
           </GlimmProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
