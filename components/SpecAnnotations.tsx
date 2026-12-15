@@ -162,3 +162,70 @@ export function HandAsterisk({
     </svg>
   );
 }
+
+export function HandCircle({
+  className,
+  delay = 0.25,
+}: {
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 120 48"
+      preserveAspectRatio="none"
+      className={cn(
+        "pointer-events-none block absolute -inset-x-2 -inset-y-1 w-[calc(100%+16px)] h-[calc(100%+8px)]",
+        INK_CLASS,
+        className
+      )}
+    >
+      <SketchPath
+        d="M 16 10 C 44 2, 92 4, 108 16 C 118 24, 106 38, 76 42 C 42 46, 12 38, 8 24 C 6 16, 20 8, 36 7"
+        delay={delay}
+        strokeWidth={1.5}
+      />
+    </svg>
+  );
+}
+
+export function HandCheck({
+  className,
+  delay = 0.25,
+}: {
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={cn("pointer-events-none block size-4", INK_CLASS, className)}
+    >
+      <SketchPath d="M 4 13 L 9.5 18.5 L 20 6" delay={delay} />
+    </svg>
+  );
+}
+
+export function HandBracket({
+  className,
+  delay = 0.2,
+}: {
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 80"
+      preserveAspectRatio="none"
+      className={cn("pointer-events-none block w-4 h-16", INK_CLASS, className)}
+    >
+      <SketchPath
+        d="M 4 4 C 12 4, 11 18, 11 32 C 11 37, 15 40, 18 40 C 15 40, 11 43, 11 48 C 11 62, 12 76, 4 76"
+        delay={delay}
+      />
+    </svg>
+  );
+}

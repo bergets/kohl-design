@@ -10,7 +10,7 @@ import {
 } from "@/components/botanicals/brand-flower-path";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { HandArrow, HandNote, HandUnderline } from "@/components/SpecAnnotations";
+import { HandArrow, HandCircle, HandNote, HandUnderline } from "@/components/SpecAnnotations";
 import { playTactileClick } from "@/lib/tactile-sound";
 import { cn } from "@/lib/utils";
 
@@ -146,7 +146,12 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
             </div>
 
             <p className="text-sm sm:text-base leading-relaxed text-pine-800/85 dark:text-[#A8E3D2]/85 max-w-md text-pretty">
-              Turning messy workflows into calm, dependable software, built with care.
+              Turning messy workflows into{" "}
+              <span className="relative inline-block">
+                calm
+                <HandCircle delay={0.3} />
+              </span>
+              , dependable software, built with care.
             </p>
 
             {/* Annotated CTA */}
@@ -366,37 +371,43 @@ export function HeroSpec({ onPlay, isPlaying }: HeroSpecProps) {
 
         {/* Bottom-left Pocket Plate Stepper (01 / 04 · < Play >) */}
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-5 sm:px-7 py-4 border-t border-pine-700/15 dark:border-[#8AD0BE]/20 bg-pine-50/70 dark:bg-[#011612]/60">
-          <div className="inline-flex items-stretch border border-pine-700/25 dark:border-[#8AD0BE]/35 rounded-[var(--radius)] overflow-hidden bg-white dark:bg-[#011D18]/90">
-            <div className="flex items-center px-3 py-1.5 border-r border-pine-700/15 dark:border-[#8AD0BE]/25 font-mono text-xs text-pine-700 dark:text-[#8AD0BE] tabular-nums">
-              {activeLayer.index} / 0{SPEC_LAYERS.length}
+          <div className="flex items-center gap-3">
+            <div className="inline-flex items-stretch border border-pine-700/25 dark:border-[#8AD0BE]/35 rounded-[var(--radius)] overflow-hidden bg-white dark:bg-[#011D18]/90">
+              <div className="flex items-center px-3 py-1.5 border-r border-pine-700/15 dark:border-[#8AD0BE]/25 font-mono text-xs text-pine-700 dark:text-[#8AD0BE] tabular-nums">
+                {activeLayer.index} / 0{SPEC_LAYERS.length}
+              </div>
+              <button
+                type="button"
+                onClick={() => handleStep(-1)}
+                aria-label="Previous spec layer"
+                className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 text-pine-700 dark:text-[#A8E3D2] hover:bg-pine-100 dark:hover:bg-[#8AD0BE]/15 hover:text-pine-900 dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Icon icon={ChevronLeft} size="sm" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTactileClick();
+                  onPlay();
+                }}
+                className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 bg-primary text-primary-foreground hover:bg-pine-700 dark:bg-[#F2F7F5] dark:text-[#011D18] dark:hover:bg-[#FCD3D6] font-mono text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Icon icon={Play} size="xs" />
+                <span>{isPlaying ? "Stop" : "Play"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStep(1)}
+                aria-label="Next spec layer"
+                className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 border-l border-pine-700/15 dark:border-[#8AD0BE]/25 text-pine-700 dark:text-[#A8E3D2] hover:bg-pine-100 dark:hover:bg-[#8AD0BE]/15 hover:text-pine-900 dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Icon icon={ChevronRight} size="sm" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => handleStep(-1)}
-              aria-label="Previous spec layer"
-              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 text-pine-700 dark:text-[#A8E3D2] hover:bg-pine-100 dark:hover:bg-[#8AD0BE]/15 hover:text-pine-900 dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <Icon icon={ChevronLeft} size="sm" />
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                playTactileClick();
-                onPlay();
-              }}
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 bg-primary text-primary-foreground hover:bg-pine-700 dark:bg-[#F2F7F5] dark:text-[#011D18] dark:hover:bg-[#FCD3D6] font-mono text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <Icon icon={Play} size="xs" />
-              <span>{isPlaying ? "Stop" : "Play"}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleStep(1)}
-              aria-label="Next spec layer"
-              className="inline-flex items-center justify-center min-h-[36px] min-w-[36px] px-2 text-pine-700 dark:text-[#A8E3D2] hover:bg-pine-100 dark:hover:bg-[#8AD0BE]/15 hover:text-pine-900 dark:hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <Icon icon={ChevronRight} size="sm" />
-            </button>
+            <div className="hidden sm:flex items-center gap-1.5">
+              <HandArrow direction="left" className="w-8 h-4" delay={0.5} />
+              <HandNote rotate={-1.5}>step through layers</HandNote>
+            </div>
           </div>
 
           <span className="font-mono text-[11px] text-pine-700/70 dark:text-[#8AD0BE]/70">

@@ -17,6 +17,8 @@ import { Icon } from "@/components/ui/icon";
 import {
   HandArrow,
   HandAsterisk,
+  HandCheck,
+  HandCircle,
   HandNote,
   HandUnderline,
 } from "@/components/SpecAnnotations";
@@ -111,10 +113,16 @@ export function PageSpec({
                     </p>
                   </div>
 
-                  <TabsList variant="tactile" size="sm">
-                    <TabsTrigger value="bio">Bio</TabsTrigger>
-                    <TabsTrigger value="work">How I work</TabsTrigger>
-                  </TabsList>
+                  <div className="flex items-center gap-2.5">
+                    <div className="hidden sm:flex items-center gap-1">
+                      <HandNote rotate={-2}>2 lenses</HandNote>
+                      <HandArrow direction="right" className="w-6 h-3.5" delay={0.3} />
+                    </div>
+                    <TabsList variant="tactile" size="sm">
+                      <TabsTrigger value="bio">Bio</TabsTrigger>
+                      <TabsTrigger value="work">How I work</TabsTrigger>
+                    </TabsList>
+                  </div>
                 </div>
 
                 <TabsContent
@@ -151,7 +159,12 @@ export function PageSpec({
                     >
                       SD Worx
                     </a>
-                    ) working to improve mobile HR services for its 500,000 users, and worked at agencies on products for MediaTek, Libero, Vera &amp; John, and Nordnet.
+                    ) working to improve mobile HR services for its{" "}
+                    <span className="relative inline-block">
+                      500,000
+                      <HandCircle delay={0.35} />
+                    </span>{" "}
+                    users, and worked at agencies on products for MediaTek, Libero, Vera &amp; John, and Nordnet.
                   </p>
 
                   <p>
@@ -253,9 +266,10 @@ export function PageSpec({
             <div className="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.12em] text-pine-700/75 dark:text-[#8AD0BE]/75">
               <span>03 · ENDORSEMENTS</span>
               <span className="flex items-center gap-2">
-                <HandNote rotate={-2} className="hidden sm:inline-block">
-                  real quotes
-                </HandNote>
+                <span className="hidden sm:inline-flex items-center gap-1">
+                  <HandCheck className="size-3.5" delay={0.35} />
+                  <HandNote rotate={-2}>real quotes</HandNote>
+                </span>
                 <span>ARIA-LIVE POLITE</span>
               </span>
             </div>
@@ -324,9 +338,15 @@ export function PageSpec({
               <span>{chapters.length} ROUTES</span>
             </div>
 
-            <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
-              More
-            </h2>
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h2 className={`${cooper.className} text-2xl sm:text-3xl font-normal text-pine-900 dark:text-white`}>
+                More
+              </h2>
+              <div className="hidden sm:flex items-center gap-1.5">
+                <HandArrow direction="left" className="w-8 h-4" delay={0.3} />
+                <HandNote rotate={-1.5}>tools &amp; experiments</HandNote>
+              </div>
+            </div>
 
             <div className="border-t border-dashed border-pine-700/25 dark:border-[#8AD0BE]/30 divide-y divide-dashed divide-pine-700/20 dark:divide-[#8AD0BE]/25">
               {chapters.map((item) => (
@@ -398,14 +418,20 @@ export function PageSpec({
                 llms.txt
               </a>
               {!isPetalGameActive && (
-                <PetalCatchControl
-                  isActive={isPetalGameActive}
-                  score={petalScore}
-                  timeLeft={petalTimeLeft}
-                  completed={petalCompleted}
-                  onStart={onStartPetalGame}
-                  onStop={onStopPetalGame}
-                />
+                <div className="inline-flex items-center gap-1.5">
+                  <span className="hidden sm:inline-flex items-center gap-1">
+                    <HandNote rotate={-2}>mini game</HandNote>
+                    <HandArrow direction="right" className="w-5 h-3" delay={0.35} />
+                  </span>
+                  <PetalCatchControl
+                    isActive={isPetalGameActive}
+                    score={petalScore}
+                    timeLeft={petalTimeLeft}
+                    completed={petalCompleted}
+                    onStart={onStartPetalGame}
+                    onStop={onStopPetalGame}
+                  />
+                </div>
               )}
             </nav>
           </div>
