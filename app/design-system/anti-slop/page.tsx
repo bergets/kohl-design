@@ -235,6 +235,66 @@ Body: <p className="font-sans text-sm">Description text</p>`,
   <img src="" alt="" />
 </div>`,
   },
+  {
+    id: "anti-slop-plain-literal-text",
+    name: "Delete Redundant Copy, Sublabels & Separator Characters",
+    level: "NEVER",
+    summary: "Delete all text the user can act without, show each fact once per page, keep HTML inputs to 1 label (except error codes), put secondary help in tooltips, name exact button actions ('Create X', not 'Submit'), and never join words with separator characters ('word · word', 'a | b').",
+    rationale: "Redundant sublabels, tech jargon, and inline dot/pipe strings force users to parse clutter instead of acting.",
+    correct: `<div className="space-y-1.5">
+  <Label htmlFor="project-name">Project name</Label>
+  <Input id="project-name" />
+  <Button>Create project</Button>
+</div>`,
+    wrong: `<div className="space-y-1">
+  <Label>Project name</Label>
+  <p className="text-xs text-muted-foreground">Enter the slug for your project repo</p>
+  <Input />
+  <span>Active · Public · v2</span>
+  <Button>Submit</Button>
+</div>`,
+  },
+  {
+    id: "anti-slop-no-sparkles-or-dead-sections",
+    name: "No Sparkles Icon, Low-Value Data, or Dead Sections",
+    level: "NEVER",
+    summary: "Never use IconSparkles/Sparkles, unnecessary counts, timestamps, or share bars unless actionable. Hide sections that don't apply, and show an empty state with a CTA only when the user can add the missing data.",
+    rationale: "Decorative sparkles and empty placeholders add noise without helping the user complete a task.",
+    correct: `{items.length > 0 && (
+  <section className="space-y-3">
+    <h2 className="font-cooper text-2xl">Saved quotes</h2>
+    <QuoteList items={items} />
+  </section>
+)}`,
+    wrong: `<section>
+  <h2><Sparkles /> AI Summary · Updated 2m ago · 0 items</h2>
+  <p>No items yet.</p>
+</section>`,
+  },
+  {
+    id: "anti-slop-zero-layout-shift",
+    name: "Zero Layout Shift, Single Skeletons & URL State",
+    level: "MUST",
+    summary: "Reserve space for loading, hover, and selected states (never change font-weight on selection). Use one skeleton matching the final layout, never nest modals, make full rows clickable with a visible cue, cap long lists with 'Show more', and keep tabs/filters in the URL.",
+    rationale: "Stable geometry, predictable row targets, and shareable URLs make interfaces feel solid and dependable.",
+    correct: `<Link href="/notes/compound-design" className="flex items-center justify-between py-4 hover:bg-muted/40">
+  <span className="font-medium">Compound Design</span>
+  <ArrowUpRight className="size-4 text-muted-foreground" />
+</Link>`,
+    wrong: `<div className="py-4">
+  <span className={active ? "font-bold" : "font-normal"}>Compound Design</span>
+  <Link href="/notes/compound-design">Open</Link>
+</div>`,
+  },
+  {
+    id: "anti-slop-consistency-and-cleanup",
+    name: "Consistent Sibling Pages, Literal Monospace & Clean Removal",
+    level: "MUST",
+    summary: "Reuse existing components across all sibling pages, show logos instead of words for integrations when possible, reserve monospace for literal machine text (code, commands, IDs), draw charts with straight lines and square marks, and clean up obsolete plumbing when removing UI.",
+    rationale: "System-wide consistency and ruthless dead-code removal keep the codebase and interface coherent over time.",
+    correct: `<code className="font-mono text-xs">npm run build</code>`,
+    wrong: `<span className="font-mono text-sm">Select an option from the dropdown</span>`,
+  },
 ];
 
 export default function AntiSlopPage() {

@@ -62,6 +62,11 @@
 - **NEVER** add decorative motion clichés (pulsing dots on static labels, blinking cursors, auto-scrolling marquees, or overly bouncy overshoot springs).
 - **NEVER** write AI marketing slop (*"Supercharge"*, *"World-class"*, *"Next-generation"*, *"Not X. Y."* forced contrast, *"X theater"*, or em-dash overuse in short UI copy).
 - **NEVER** ship broken/empty `src` images, heavy text-obscuring photo washes, or `opacity: 0` elements gated on JS reveal handlers.
+- **NEVER** over-explain with redundant sublabels, duplicate facts on the same page, or codebase jargon—delete text the user can act without, keep HTML inputs to 1 label (except error codes), put secondary help in tooltips, and name exact actions on buttons (`"Create X"`, not `"Submit"`).
+- **NEVER** join words with separator characters (`word · word`, `a | b`) when layout can separate them, and **NEVER** use `Sparkles` / `IconSparkles` as a decorative icon—pick an icon that matches the meaning.
+- **NEVER** show low-value counts, timestamps, share bars, or empty sections that don't apply—hide irrelevant sections and only show an empty state with a CTA when the user can add the missing data.
+- **NEVER** cause layout shift on loading, hover, or selection (reserve space and never change `font-weight` on selection), **NEVER** nest modals, and **NEVER** chain skeletons or flash an empty state while loading (use one layout-matched skeleton).
+- **NEVER** leave obsolete plumbing or zombie code behind when deleting UI—critique, cut more, apply changes to all sibling pages, keep tabs/filters in the URL, make full rows clickable with a visible cue, cap long lists with `"Show more"`, and reserve monospace for literal machine text (code, commands, IDs).
 
 ## Verification
 Always verify changes with:
