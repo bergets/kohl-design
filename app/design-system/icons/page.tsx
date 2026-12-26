@@ -507,6 +507,45 @@ import { ArrowRight } from "reicon-react"
           </div>
         </div>
 
+        {/* Migrate from Lucide */}
+        <section className="space-y-3 pt-6 border-t border-border">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-0.5">
+              <h2 className="font-cooper text-xl sm:text-2xl font-normal text-foreground">
+                Migrate from Lucide
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                Paste this into any existing repo so your agent follows{" "}
+                <a
+                  href="/migrate-icons.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:text-foreground transition-colors"
+                >
+                  migrate-icons.md
+                </a>
+                .
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => copyToClipboard(
+                "Migrate this repository from lucide-react to reicon-react by following https://kohl.design/migrate-icons.md.",
+                "migrate-prompt"
+              )}
+              className="relative after:absolute after:-inset-2 after:content-[''] shrink-0"
+            >
+              <Icon icon={copiedIcon === "migrate-prompt" ? Check : Copy} size="xs" />
+              <span>{copiedIcon === "migrate-prompt" ? "Copied" : "Copy prompt"}</span>
+            </Button>
+          </div>
+          <pre className="rounded-xl bg-muted/50 border border-border/60 p-4 font-mono text-xs text-foreground/90 leading-relaxed whitespace-pre-wrap overflow-x-auto">
+            Migrate this repository from lucide-react to reicon-react by following https://kohl.design/migrate-icons.md.
+          </pre>
+        </section>
+
         {/* Brand Emblem, Favicon & App Icon */}
         <div className="space-y-6 pt-6 border-t border-border">
           <div className="space-y-2">
