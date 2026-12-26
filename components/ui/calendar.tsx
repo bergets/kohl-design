@@ -12,7 +12,7 @@ import {
   CalendarWeekdays as CalendarWeekdaysPrimitive,
   CalendarWeeks as CalendarWeeksPrimitive,
 } from "@ui-sdk/react/calendar"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

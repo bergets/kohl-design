@@ -141,7 +141,7 @@ export const AGENT_SPECS: Record<string, AgentSpec> = {
         code: `import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
-import { Sparkles } from "lucide-react";
+import { Sparkles } from "reicon-react";
 
 export default function Page() {
   return (
@@ -410,7 +410,7 @@ Rules:
     importStatement: `import { Badge } from "@/components/ui/badge";`,
     registryUrl: "https://kohl.design/r/badge.json",
     priorityOrder: [
-      "1. Never use emoji inside badges; use dot indicator or Lucide icons.",
+      "1. Never use emoji inside badges; use dot indicator or Reicon icons.",
       "2. Use dot={true} and pulse={true} for real-time / active states.",
       "3. font-sans only; never use font-cooper for badges.",
     ],
@@ -523,7 +523,7 @@ Rules:
         description: "Composable InputGroup with search icon prefix",
         code: `import { Input, InputGroup, InputAddon } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Search } from "lucide-react";
+import { Search } from "reicon-react";
 
 export function SearchField() {
   return (
@@ -787,7 +787,7 @@ Rules:
         title: "Single Toggle Button",
         description: "Standalone two-state toggle with icon",
         code: `import { Toggle } from "@/components/ui/toggle";
-import { Bookmark } from "lucide-react";
+import { Bookmark } from "reicon-react";
 
 export function BookmarkToggle() {
   return (
@@ -801,7 +801,7 @@ export function BookmarkToggle() {
         title: "Text Formatting Toggle Group (Multiple)",
         description: "Multi-select toolbar toggle group",
         code: `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Bold, Italic, Underline } from "lucide-react";
+import { Bold, Italic, Underline } from "reicon-react";
 
 export function FormatToolbar() {
   return (
@@ -823,7 +823,7 @@ export function FormatToolbar() {
         title: "View Alignment Toggle Group (Single)",
         description: "Mutually exclusive single-select toggle group",
         code: `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { AlignLeft, AlignCenter, AlignRight, AlignJustify } from "lucide-react";
+import { AlignLeft, TextalignCenter as AlignCenter, AlignRight, TextalignJustifycenter as AlignJustify } from "reicon-react";
 
 export function AlignmentToggle() {
   return (
@@ -1237,7 +1237,7 @@ Rules:
     importStatement: `import { Icon } from "@/components/ui/icon";`,
     registryUrl: "https://kohl.design/r/icon.json",
     priorityOrder: [
-      "1. Always use <Icon icon={LucideIcon} /> from @/components/ui/icon.",
+      "1. Always use <Icon icon={ReiconComponent} /> from @/components/ui/icon.",
       "2. Align leading icons with items-start against wrapping text.",
       "3. NEVER use emoji as UI icons.",
     ],
@@ -1261,7 +1261,7 @@ Rules:
         title: "Standard Leading Icon Alignment",
         description: "Optical alignment with paragraph first line",
         code: `import { Icon } from "@/components/ui/icon";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "reicon-react";
 
 export function NoticeRow() {
   return (
@@ -1284,7 +1284,7 @@ Rules:
     rawMarkdown: `# Kohl Iconography Specification
 
 - **Import:** \`import { Icon } from "@/components/ui/icon";\`
-- **Standard:** 20px size, 1.5px stroke width Lucide wrapper.
+- **Standard:** 20px size, 1.5px stroke width Reicon wrapper.
 - **Rule:** \`items-start\` for multiline text alignment. No emoji.`,
   },
 

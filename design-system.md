@@ -56,7 +56,7 @@ When rules conflict, the earlier item wins:
    - **Level 3 (Recessed Well):** `<Card variant="sunken">` or `bg-muted` for code blocks and inner wells
    - **Level 4 (Frosted Glass):** `<Card variant="glass">` or `bg-background/60 dark:bg-card/60 backdrop-blur-md border border-border/50` for sticky bars and floating navigation islands
 
-6. `kohl-icon-standard` **MUST** Use the `<Icon icon={...} />` component from `@/components/ui/icon` which standardizes Lucide icons to 20×20px with 1.5px stroke width. When paired with text, align leading icons to the first line (`items-start`), never vertically centered across wrapping paragraphs.
+6. `kohl-icon-standard` **MUST** Use the `<Icon icon={...} />` component from `@/components/ui/icon` which standardizes Reicon icons to 20×20px with 1.5px stroke width. When paired with text, align leading icons to the first line (`items-start`), never vertically centered across wrapping paragraphs.
    - **Correct:** `<Icon icon={Sparkles} intent="primary" />`
    - **Correct:** `<div className="flex items-start gap-2.5"><Icon icon={Info} className="mt-0.5" /><p>{longText}</p></div>`
 
@@ -103,7 +103,7 @@ The bad habits of generated AI interfaces to avoid, and what to do instead.
    - *Rationale:* Content that hides until scrolled slows people down and frustrates reading.
 
 7. `anti-slop-no-emoji` **NEVER** Use emoji as UI icons, button accents, or section markers.
-   - *Rationale:* Emoji render inconsistently across platforms and degrade a professional software interface into a chat thread. Use `<Icon icon={...} />` with Lucide icons.
+   - *Rationale:* Emoji render inconsistently across platforms and degrade a professional software interface into a chat thread. Use `<Icon icon={...} />` with Reicon icons.
 
 8. `anti-slop-no-fake-data` **SHOULD** Populate UI examples with realistic, believable domain data (real names, exact times, realistic durations) rather than `John Doe`, `Lorem Ipsum`, or `$1,234.56`.
 
@@ -178,7 +178,7 @@ Every view follows this standard structure:
 | Create a clickable, interactive item | `<Card variant="interactive">` |
 | Highlight key action on the screen | `<Button variant="default">` (Pine) or `<Button variant="accent">` (Crimson) |
 | Show status / categories | `<Badge variant="default" dot pulse>` (Active) or `<Badge variant="editorial">` |
-| Display an icon | `<Icon icon={LucideIcon} intent="primary" size={20} />` |
+| Display an icon | `<Icon icon={ReiconComponent} intent="primary" size={20} />` |
 | Show loading in a button | `<Button loading={isLoading}>Save</Button>` |
 | Recessed well for code or data | `<Card variant="sunken">` |
 
@@ -265,7 +265,7 @@ Every component in Kohl Design is available through the custom shadcn registry:
 | **Modal Drawer** | `npx shadcn@latest add https://kohl.design/r/modal-drawer.json` | Responsive `Drawer` (mobile) / `Dialog` (desktop) composite |
 | **Tabs** | `npx shadcn@latest add https://kohl.design/r/tabs.json` | `default` (segmented pill), `underline` (editorial line), `pills` (filter chips) |
 | **Label** | `npx shadcn@latest add https://kohl.design/r/label.json` | Accessible Radix UI Label |
-| **Icon** | `npx shadcn@latest add https://kohl.design/r/icon.json` | Standardized 20px / 1.5px stroke width Lucide wrapper |
+| **Icon** | `npx shadcn@latest add https://kohl.design/r/icon.json` | Standardized 20px / 1.5px stroke width Reicon wrapper |
 | **BrandFlower** | `npx shadcn@latest add https://kohl.design/r/brand-flower.json` | Official floral vector mark |
 | **Theme** | `npx shadcn@latest add https://kohl.design/r/theme.json` | Tailwind CSS v4 design tokens and CSS variables |
 | **Utils** | `npx shadcn@latest add https://kohl.design/r/utils.json` | `cn()` helper (`clsx` + `tailwind-merge`) |

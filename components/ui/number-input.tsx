@@ -11,7 +11,7 @@ import {
   NumberInputScrubAreaCursor as NumberInputScrubAreaCursorPrimitive,
 } from "@ui-sdk/react/number-input"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Minus, MoveHorizontal, Plus } from "lucide-react"
+import { Minus, ArrowSwapHorizontal as MoveHorizontal, Plus } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

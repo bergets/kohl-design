@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import { ArrowUpRight, RotateLeft as RotateCcw, SearchZoomIn as ZoomIn, SearchZoomOut as ZoomOut } from "reicon-react";
 import { cooper } from "@/app/fonts";
 import { ShaderBrandFlower } from "@/components/ShaderBrandFlower";
 import { SignatureStamp } from "@/components/HomePersonalTouches";

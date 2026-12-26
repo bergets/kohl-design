@@ -4,7 +4,7 @@ import { cooper } from "@/app/fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ScrollSettle } from "@/components/ScrollSettle";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "reicon-react";
 
 export const metadata: Metadata = {
   title: "About — kohl.design",

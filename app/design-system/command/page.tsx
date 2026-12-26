@@ -9,7 +9,7 @@ import {
   Settings,
   Sparkles,
   User,
-} from "lucide-react"
+} from "reicon-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import {

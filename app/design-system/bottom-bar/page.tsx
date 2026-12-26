@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CalendarDays, Check, Copy, Home, MoreHorizontal, Plus, Shapes } from "lucide-react"
+import { CalendarDays, Check, Copy, Home, MoreH as MoreHorizontal, Plus, Shapes } from "reicon-react"
 import {
   BottomBar,
   BottomBarAction,
@@ -21,7 +21,7 @@ const USAGE_CODE = `import {
   BottomBarTab,
   BottomBarAction,
 } from "@/components/ui/bottom-bar"
-import { Home, CalendarDays, Shapes, MoreHorizontal } from "lucide-react"
+import { Home, CalendarDays, Shapes, MoreH as MoreHorizontal } from "reicon-react"
 
 export function MobileNav({ activeTab, onSelect, onAdd }) {
   return (
@@ -29,16 +29,16 @@ export function MobileNav({ activeTab, onSelect, onAdd }) {
       <BottomBarDock>
         <BottomBarList>
           <BottomBarTab active={activeTab === "home"} aria-label="Home" onClick={() => onSelect("home")}>
-            <Home strokeWidth={activeTab === "home" ? 1.75 : 1.5} fill={activeTab === "home" ? "currentColor" : "none"} />
+            <Home weight={activeTab === "home" ? "Filled" : "Outline"} />
           </BottomBarTab>
           <BottomBarTab active={activeTab === "timeline"} aria-label="Timeline" onClick={() => onSelect("timeline")}>
-            <CalendarDays strokeWidth={activeTab === "timeline" ? 1.75 : 1.5} />
+            <CalendarDays weight={activeTab === "timeline" ? "Filled" : "Outline"} />
           </BottomBarTab>
           <BottomBarTab active={activeTab === "activities"} aria-label="Activities" onClick={() => onSelect("activities")}>
-            <Shapes strokeWidth={activeTab === "activities" ? 1.75 : 1.5} fill={activeTab === "activities" ? "currentColor" : "none"} />
+            <Shapes weight={activeTab === "activities" ? "Filled" : "Outline"} />
           </BottomBarTab>
           <BottomBarTab active={activeTab === "more"} aria-label="More" onClick={() => onSelect("more")}>
-            <MoreHorizontal strokeWidth={activeTab === "more" ? 1.75 : 1.5} />
+            <MoreHorizontal weight={activeTab === "more" ? "Filled" : "Outline"} />
           </BottomBarTab>
         </BottomBarList>
         <BottomBarAction aria-label="Add entry" onClick={onAdd} />
@@ -103,8 +103,7 @@ export default function BottomBarDocsPage() {
                     onClick={() => setActiveTab("home")}
                   >
                     <Home
-                      strokeWidth={activeTab === "home" ? 1.75 : 1.5}
-                      fill={activeTab === "home" ? "currentColor" : "none"}
+                      weight={activeTab === "home" ? "Filled" : "Outline"}
                       aria-hidden="true"
                     />
                   </BottomBarTab>
@@ -114,7 +113,7 @@ export default function BottomBarDocsPage() {
                     onClick={() => setActiveTab("timeline")}
                   >
                     <CalendarDays
-                      strokeWidth={activeTab === "timeline" ? 1.75 : 1.5}
+                      weight={activeTab === "timeline" ? "Filled" : "Outline"}
                       aria-hidden="true"
                     />
                   </BottomBarTab>
@@ -124,8 +123,7 @@ export default function BottomBarDocsPage() {
                     onClick={() => setActiveTab("activities")}
                   >
                     <Shapes
-                      strokeWidth={activeTab === "activities" ? 1.75 : 1.5}
-                      fill={activeTab === "activities" ? "currentColor" : "none"}
+                      weight={activeTab === "activities" ? "Filled" : "Outline"}
                       aria-hidden="true"
                     />
                   </BottomBarTab>
@@ -135,7 +133,7 @@ export default function BottomBarDocsPage() {
                     onClick={() => setActiveTab("more")}
                   >
                     <MoreHorizontal
-                      strokeWidth={activeTab === "more" ? 1.75 : 1.5}
+                      weight={activeTab === "more" ? "Filled" : "Outline"}
                       aria-hidden="true"
                     />
                   </BottomBarTab>

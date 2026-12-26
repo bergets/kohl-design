@@ -10,12 +10,12 @@ import {
   Layers,
   Sparkles,
   ArrowRight,
-  Split,
+  Layout as Split,
   Eye,
-  CheckCircle2,
+  CheckCircle as CheckCircle2,
   AlertTriangle,
   XCircle,
-} from "lucide-react";
+} from "reicon-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

@@ -4,14 +4,14 @@ import * as React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  CheckCircle2,
+  CheckCircle as CheckCircle2,
   Copy,
   Check,
   Layers,
   Sparkles,
   ShieldCheck,
-  PanelsTopLeft,
-} from "lucide-react";
+  Layout as PanelsTopLeft,
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 
 export default function SurfacesShowcasePage() {

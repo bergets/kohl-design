@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, Check, Copy, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, Check, Copy, RotateLeft as RotateCcw } from "reicon-react";
 import { toast } from "sonner";
 import { cooper } from "@/app/fonts";
 import { Badge } from "@/components/ui/badge";

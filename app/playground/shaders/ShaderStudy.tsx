@@ -13,7 +13,7 @@ import { cooper } from "@/app/fonts";
 import { BrandFlower } from "@/components/BrandFlower";
 import { TransitionLink } from "@/components/TransitionLink";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "reicon-react";
 
 const HERBARIUM_FRAGMENT_SHADER = `#version 300 es
 precision mediump float;

@@ -15,7 +15,7 @@ import {
   type SelectProps as SelectPrimitiveProps,
 } from "@ui-sdk/react/select"
 import { cva } from "class-variance-authority"
-import { Check, ChevronDown } from "lucide-react"
+import { Check, ChevronDown } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

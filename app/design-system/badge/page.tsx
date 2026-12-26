@@ -7,21 +7,21 @@ import {
   AlertCircle,
   ArrowLeft,
   Check,
-  CheckCircle2,
+  CheckCircle as CheckCircle2,
   Clock,
   Copy,
-  ExternalLink,
+  ArrowUpRight as ExternalLink,
   Flame,
-  GitPullRequest,
+  BranchUp as GitPullRequest,
   Moon,
-  RefreshCw,
-  RotateCcw,
+  Refresh as RefreshCw,
+  RotateLeft as RotateCcw,
   ShieldCheck,
   Sparkles,
   Sun,
   Tag,
-  Zap,
-} from "lucide-react";
+  Bolt as Zap,
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Badge, type BadgeProps } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";

@@ -12,43 +12,43 @@ import {
   ChevronLeft,
   ChevronDown,
   ChevronUp,
-  ChevronsUpDown,
+  ChevronExpandY as ChevronsUpDown,
   Compass,
-  ExternalLink,
-  MoveRight,
-  Undo2,
-  Redo2,
+  ArrowUpRight as ExternalLink,
+  ArrowRight as MoveRight,
+  Undo as Undo2,
+  Redo as Redo2,
   Plus,
   Minus,
   X,
   Check,
   Search,
-  SlidersHorizontal,
+  Sliders as SlidersHorizontal,
   Filter,
   Download,
   Upload,
-  Share2,
+  Share as Share2,
   Copy,
   Trash2,
-  Edit3,
-  RefreshCw,
-  MoreHorizontal,
-  MoreVertical,
-  LayoutGrid,
+  Edit2 as Edit3,
+  Refresh as RefreshCw,
+  MoreH as MoreHorizontal,
+  More as MoreVertical,
+  Grid as LayoutGrid,
   Layers,
-  Square,
-  Circle,
+  Stop as Square,
+  Record as Circle,
   Box,
   Maximize2,
-  Minimize2,
+  Minimize as Minimize2,
   Sidebar,
-  PanelLeft,
+  SidebarLeft as PanelLeft,
   Menu,
   Command,
   Sparkles,
-  CheckCircle2,
+  CheckCircle as CheckCircle2,
   AlertCircle,
-  Info,
+  InfoCircle as Info,
   HelpCircle,
   Clock,
   Flame,
@@ -57,7 +57,7 @@ import {
   EyeOff,
   Lock,
   Unlock,
-  Mail,
+  Envelope as Mail,
   MessageSquare,
   Send,
   Heart,
@@ -68,19 +68,19 @@ import {
   Linkedin,
   Github,
   Laptop,
-  Smartphone,
+  Mobile as Smartphone,
   Monitor,
   Moon,
   Sun,
-  Terminal,
+  BrowserTerminal as Terminal,
   Code2,
   Cpu,
   Database,
   Folder,
   FileText,
   Image,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent as ReiconComponent,
+} from "reicon-react";
 import { Icon, DEFAULT_ICON_SIZE, DEFAULT_ICON_STROKE_WIDTH } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -88,7 +88,7 @@ import { BrandFlower } from "@/components/ui/brand-flower";
 
 interface IconItem {
   name: string;
-  component: LucideIcon;
+  component: ReiconComponent;
   category: "Navigation" | "Actions" | "Interface" | "Status" | "Social" | "Media";
   keywords: string[];
 }
@@ -230,7 +230,7 @@ export default function IconsShowcasePage() {
           Iconography (1.5px)
         </h1>
         <p className="max-w-3xl text-base sm:text-lg text-muted-foreground leading-relaxed">
-          Standardized icon system for kohl.design built with Lucide. Pre-configured with a default optical size of{" "}
+          Standardized icon system for kohl.design built with Reicon. Pre-configured with a default optical size of{" "}
           <span className="font-semibold text-foreground">20×20px</span> and a graceful, refined stroke width of{" "}
           <span className="font-semibold text-foreground">1.5px</span>.
         </p>
@@ -448,7 +448,7 @@ export default function IconsShowcasePage() {
               Usage & Code Patterns
             </h2>
             <p className="text-xs text-muted-foreground">
-              How to use the default 20px / 1.5px stroke width Lucide specification in your projects.
+              How to use the default 20px / 1.5px stroke width Reicon specification in your projects.
             </p>
           </div>
 
@@ -463,13 +463,13 @@ export default function IconsShowcasePage() {
                   The Design System &lt;Icon /&gt; Component
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Wrap any Lucide icon in the design system wrapper. Automatically enforces 20x20px and 1.5px stroke width.
+                  Wrap any Reicon icon in the design system wrapper. Automatically enforces 20x20px and 1.5px stroke width.
                 </p>
               </div>
 
               <pre className="rounded-[var(--radius-sm)] bg-neutral-900 dark:bg-black p-4 text-xs font-mono text-neutral-100 overflow-x-auto leading-relaxed">
 {`import { Icon } from "@/components/ui/icon"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight, Sparkles } from "reicon-react"
 
 // Default (20px, 1.5px strokeWidth)
 <Icon icon={ArrowRight} />
@@ -479,23 +479,23 @@ import { ArrowRight, Sparkles } from "lucide-react"
               </pre>
             </div>
 
-            {/* Pattern 2: Direct Lucide */}
+            {/* Pattern 2: Direct Reicon */}
             <div className="space-y-3">
               <div className="space-y-1">
                 <span className="text-xs font-semibold text-accent uppercase tracking-wider">
                   Pattern 2
                 </span>
                 <h3 className="text-sm font-semibold text-foreground">
-                  Direct Lucide Import with System Constants
+                  Direct Reicon Import with System Constants
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Use Lucide directly while keeping consistent tokens via exported constants.
+                  Use Reicon directly while keeping consistent tokens via exported constants.
                 </p>
               </div>
 
               <pre className="rounded-[var(--radius-sm)] bg-neutral-900 dark:bg-black p-4 text-xs font-mono text-neutral-100 overflow-x-auto leading-relaxed">
 {`import { DEFAULT_ICON_SIZE, DEFAULT_ICON_STROKE_WIDTH } from "@/components/ui/icon"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight } from "reicon-react"
 
 <ArrowRight 
   size={DEFAULT_ICON_SIZE} /* 20 */

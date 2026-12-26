@@ -10,7 +10,7 @@ import {
   DialogTitle as DialogTitlePrimitive,
   DialogTrigger as DialogTriggerPrimitive,
 } from "@ui-sdk/react/dialog"
-import { X } from "lucide-react"
+import { X } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

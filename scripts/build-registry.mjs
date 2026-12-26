@@ -41,7 +41,7 @@ const registryItems = [
     dependencies: [
       "@radix-ui/react-slot",
       "class-variance-authority",
-      "lucide-react",
+      "reicon-react",
     ],
     registryDependencies: ["utils"],
     files: [
@@ -79,7 +79,7 @@ const registryItems = [
     description: "Kohl Design Badge with Pine/Crimson washes, status tones, animated pulse dots, and dismissible tags.",
     dependencies: [
       "class-variance-authority",
-      "lucide-react",
+      "reicon-react",
     ],
     registryDependencies: ["utils"],
     files: [
@@ -132,10 +132,10 @@ const registryItems = [
     name: "icon",
     type: "registry:ui",
     title: "Icon",
-    description: "Kohl Design Icon wrapper ensuring standardized 20px size and 1.5px stroke width across Lucide icons.",
+    description: "Kohl Design Icon wrapper ensuring standardized 20px size and 1.5px stroke width across Reicon icons.",
     dependencies: [
       "class-variance-authority",
-      "lucide-react",
+      "reicon-react",
     ],
     registryDependencies: ["utils"],
     files: [
@@ -249,7 +249,7 @@ const registryItems = [
     description: "Interactive, selectable, and dismissible tag chip component with checkmark feedback and ChipGroup wrapper.",
     dependencies: [
       "class-variance-authority",
-      "lucide-react",
+      "reicon-react",
     ],
     registryDependencies: ["utils"],
     files: [
@@ -285,7 +285,7 @@ const registryItems = [
     dependencies: [
       "@radix-ui/react-slot",
       "class-variance-authority",
-      "lucide-react",
+      "reicon-react",
     ],
     registryDependencies: ["utils"],
     files: [
@@ -305,7 +305,7 @@ const registryItems = [
     dependencies: [
       "@radix-ui/react-slot",
       "class-variance-authority",
-      "lucide-react",
+      "reicon-react",
     ],
     registryDependencies: ["utils"],
     files: [
@@ -322,7 +322,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Number Input",
     description: "Locale-aware numeric input with step buttons, keyboard stepping, and optional label scrubbing.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -338,7 +338,7 @@ const registryItems = [
     type: "registry:ui",
     title: "OTP Input",
     description: "One-time verification code input with paste, autofill, and slot navigation.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -354,7 +354,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Combobox",
     description: "Searchable option list supporting single or multi-select chips.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -370,7 +370,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Command",
     description: "Filterable command list and palette with keyboard navigation, groups, and shortcuts.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -386,7 +386,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Calendar",
     description: "Accessible month grid supporting single date, multiple dates, and date ranges.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -402,7 +402,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Date Picker",
     description: "Locale-aware date input paired with a Calendar popover.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -418,7 +418,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Token Input",
     description: "Rich text field mixing editable text with inline mention/tag tokens and trigger menus.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -450,7 +450,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Dialog",
     description: "Accessible modal dialog with focus trapping, backdrop, and keyboard dismissal.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -466,7 +466,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Select",
     description: "Accessible popup select supporting single or multi-select, groups, and 5-tier sizing.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "class-variance-authority", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -498,7 +498,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Checkbox",
     description: "Accessible checkbox and checkbox group with indeterminate state and 44px touch expansion.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -514,7 +514,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Menu",
     description: "Dropdown and context menu with items, checkbox/radio items, submenus, and keyboard typeahead.",
-    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "lucide-react"],
+    dependencies: ["@ui-sdk/react", "@ui-sdk/core", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {
@@ -546,7 +546,7 @@ const registryItems = [
     type: "registry:ui",
     title: "Bottom Bar",
     description: "Floating translucent glass island mobile tab bar with primary circular action button and safe-area clearance.",
-    dependencies: ["@radix-ui/react-slot", "lucide-react"],
+    dependencies: ["@radix-ui/react-slot", "reicon-react"],
     registryDependencies: ["utils"],
     files: [
       {

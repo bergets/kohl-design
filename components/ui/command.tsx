@@ -13,7 +13,7 @@ import {
   CommandSeparator as CommandSeparatorPrimitive,
   CommandShortcut as CommandShortcutPrimitive,
 } from "@ui-sdk/react/command"
-import { Search } from "lucide-react"
+import { Search } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

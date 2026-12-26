@@ -4,7 +4,7 @@ import * as React from "react";
 import {
   Copy,
   Check,
-  PanelTop,
+  SidebarTop as PanelTop,
   Keyboard,
   Layers,
   Sparkles,
@@ -13,7 +13,7 @@ import {
   User,
   Bell,
   Code2,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

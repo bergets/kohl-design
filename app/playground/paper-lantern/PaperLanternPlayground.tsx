@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "reicon-react";
 import { useTheme } from "next-themes";
 import { cooper } from "@/app/fonts";
 import { TransitionLink } from "@/components/TransitionLink";

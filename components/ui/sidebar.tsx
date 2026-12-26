@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "reicon-react";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------------------

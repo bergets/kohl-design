@@ -6,7 +6,7 @@ import {
   CheckboxGroup as CheckboxGroupPrimitive,
   CheckboxIndicator as CheckboxIndicatorPrimitive,
 } from "@ui-sdk/react/checkbox"
-import { Check, Minus } from "lucide-react"
+import { Check, Minus } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

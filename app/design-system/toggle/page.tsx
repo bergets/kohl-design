@@ -7,17 +7,17 @@ import {
   Bold,
   Italic,
   Underline,
-  Strikethrough,
+  TextX as Strikethrough,
   AlignLeft,
-  AlignCenter,
+  TextalignCenter as AlignCenter,
   AlignRight,
-  AlignJustify,
+  TextalignJustifycenter as AlignJustify,
   Bookmark,
   Pin,
   Star,
   Mic,
   MicOff,
-  Volume2,
+  VolumeHigh as Volume2,
   VolumeX,
   List,
   Grid,
@@ -26,7 +26,7 @@ import {
   Keyboard,
   Layers,
   Code2,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

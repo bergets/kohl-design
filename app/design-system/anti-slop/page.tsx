@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ShieldAlert, CheckCircle2, XCircle, ArrowRight, Sparkles } from "lucide-react";
+import { ShieldAlert, CheckCircle as CheckCircle2, XCircle, ArrowRight, Sparkles } from "reicon-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -124,7 +124,7 @@ Body: <p className="font-sans text-sm">Description text</p>`,
     name: "No Emoji in UI Controls",
     level: "NEVER",
     summary: "Never use emoji in titles, buttons, or badges.",
-    rationale: "Emoji render unpredictably across platforms and diminish professional software polish. Use standardized Lucide icons.",
+    rationale: "Emoji render unpredictably across platforms and diminish professional software polish. Use standardized Reicon icons.",
     correct: `<Button variant="default">Record nap</Button>`,
     wrong: `<Button variant="default">Record nap 💤</Button>`,
   },

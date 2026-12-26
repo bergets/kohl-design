@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "reicon-react";
 import { cooper } from "@/app/fonts";
 import {
   BRAND_FLOWER_CORE_PATH,

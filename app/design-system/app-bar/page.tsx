@@ -4,16 +4,16 @@ import * as React from "react";
 import {
   Copy,
   Check,
-  AppWindow,
+  Window as AppWindow,
   Search,
   Bell,
   Settings,
-  Baby,
+  SmileCircle as Baby,
   ChevronDown,
   Sparkles,
   Layers,
   ShieldCheck,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

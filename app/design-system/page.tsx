@@ -3,23 +3,23 @@ import Link from "next/link";
 import {
   ArrowRight,
   Layers,
-  Square,
+  Stop as Square,
   Sparkles,
-  CheckCircle2,
+  CheckCircle as CheckCircle2,
   Compass,
-  TextCursorInput,
+  TextInput as TextCursorInput,
   Tag,
   Bell,
   Code2,
   ShieldAlert,
   Palette,
-  Type,
-  PanelsTopLeft,
-  PanelTop,
-  ToggleLeft,
-  CircleUser,
-  SlidersHorizontal,
-} from "lucide-react";
+  Text as Type,
+  Layout as PanelsTopLeft,
+  SidebarTop as PanelTop,
+  ToggleOff as ToggleLeft,
+  UserCircle as CircleUser,
+  Sliders as SlidersHorizontal,
+} from "reicon-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SetupPromptCard } from "./SetupPromptCard";
@@ -238,7 +238,7 @@ export default function DesignSystemIndexPage() {
                   Iconography
                 </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Standardized Lucide wrapper enforcing optical 20px size and 1.5px stroke width.
+                  Standardized Reicon wrapper enforcing optical 20px size and 1.5px stroke width.
                 </p>
               </div>
               <div className="flex items-center gap-1.5 text-xs font-semibold text-link">

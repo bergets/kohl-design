@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Copy,
   Check,
-  Terminal,
+  BrowserTerminal as Terminal,
   ShieldAlert,
   ArrowRight,
   Code2,
@@ -14,12 +14,12 @@ import {
   Layers,
   BookOpen,
   ArrowLeft,
-  CheckCircle2,
+  CheckCircle as CheckCircle2,
   XCircle,
-  ExternalLink,
-  Bot,
+  ArrowUpRight as ExternalLink,
+  Microchip as Bot,
   User,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

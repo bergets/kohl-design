@@ -15,7 +15,7 @@ import {
   TriggerMenuList as TriggerMenuListPrimitive,
   type TriggerMenuDataItem,
 } from "@ui-sdk/react/trigger-menu"
-import { X } from "lucide-react"
+import { X } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

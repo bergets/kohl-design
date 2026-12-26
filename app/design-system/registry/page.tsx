@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Code2, Terminal, Copy, Check, ExternalLink, ArrowRight } from "lucide-react";
+import { Code2, BrowserTerminal as Terminal, Copy, Check, ArrowUpRight as ExternalLink, ArrowRight } from "reicon-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +12,7 @@ const REGISTRY_ITEMS = [
   { name: "badge", title: "Badge", description: "Status tags, animated pulse dots, dismissible pills." },
   { name: "input", title: "Input", description: "Input with leading/trailing icons, InputGroup, and addons." },
   { name: "label", title: "Label", description: "Accessible form label primitive built on Radix UI Label." },
-  { name: "icon", title: "Icon", description: "Standardized 20px / 1.5px stroke width Lucide wrapper." },
+  { name: "icon", title: "Icon", description: "Standardized 20px / 1.5px stroke width Reicon wrapper." },
   { name: "sonner", title: "Sonner Toast", description: "Toaster wrapper styled to match Kohl Design tokens." },
   { name: "tabs", title: "Tabs", description: "Accessible tabs with segmented pill, underline, and pills variants." },
   { name: "toggle", title: "Toggle", description: "Two-state button with default, outline, primary, and editorial variants." },

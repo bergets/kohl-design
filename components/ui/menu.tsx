@@ -20,7 +20,7 @@ import {
   MenuSubTrigger as MenuSubTriggerPrimitive,
   MenuTrigger as MenuTriggerPrimitive,
 } from "@ui-sdk/react/menu"
-import { Check, ChevronRight } from "lucide-react"
+import { Check, ChevronRight } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

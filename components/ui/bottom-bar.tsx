@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import { Plus } from "lucide-react"
+import { Plus } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

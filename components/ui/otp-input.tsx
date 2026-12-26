@@ -8,7 +8,7 @@ import {
   OTPInputSlot as OTPInputSlotPrimitive,
 } from "@ui-sdk/react/otp-input"
 import { cva } from "class-variance-authority"
-import { Minus } from "lucide-react"
+import { Minus } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

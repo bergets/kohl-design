@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Type, AlertCircle, Check, Copy } from "lucide-react";
+import { Text as Type, AlertCircle, Check, Copy } from "reicon-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

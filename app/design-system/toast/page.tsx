@@ -8,15 +8,15 @@ import {
   ArrowRight,
   Bell,
   Check,
-  CheckCircle2,
+  CheckCircle as CheckCircle2,
   Copy,
-  ExternalLink,
-  Info,
-  Loader2,
-  RotateCcw,
+  ArrowUpRight as ExternalLink,
+  InfoCircle as Info,
+  Loader as Loader2,
+  RotateLeft as RotateCcw,
   XCircle,
-  Zap,
-} from "lucide-react";
+  Bolt as Zap,
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
 

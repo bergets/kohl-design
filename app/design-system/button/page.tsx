@@ -8,17 +8,17 @@ import {
   ChevronRight,
   Copy,
   Download,
-  ExternalLink,
+  ArrowUpRight as ExternalLink,
   Heart,
   Plus,
-  RefreshCw,
+  Refresh as RefreshCw,
   Search,
   Send,
-  SlidersHorizontal,
+  Sliders as SlidersHorizontal,
   Sparkles,
   Trash2,
   Bookmark,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Toggle } from "@/components/ui/toggle";

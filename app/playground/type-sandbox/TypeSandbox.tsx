@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowLeftRight, Check, Copy, Grid3X3 } from "lucide-react";
+import { ArrowSwapHorizontal as ArrowLeftRight, Check, Copy, Grid3 as Grid3X3 } from "reicon-react";
 import { cooper, dmSans } from "@/app/fonts";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

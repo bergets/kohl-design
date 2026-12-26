@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useTheme } from "next-themes"
 import { useGlimm } from "glimm/react"
-import { Sun, Moon } from "lucide-react"
+import { Sun, Moon } from "reicon-react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 
 import { Button } from "@/components/ui/button"

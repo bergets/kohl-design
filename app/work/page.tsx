@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ScrollSettle } from "@/components/ScrollSettle";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "reicon-react";
 
 export const metadata: Metadata = {
   title: "Work — Henrik Kohl",

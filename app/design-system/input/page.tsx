@@ -7,21 +7,21 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  CheckCircle2,
+  CheckCircle as CheckCircle2,
   Copy,
   Eye,
   EyeOff,
   Globe,
-  KeyRound,
+  Key as KeyRound,
   Lock,
-  Mail,
+  Envelope as Mail,
   Moon,
   Search,
   Sparkles,
   Sun,
   User,
   X,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Input, InputGroup, InputAddon } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

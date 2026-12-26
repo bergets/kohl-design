@@ -7,12 +7,12 @@ import {
   Menu,
   X,
   User,
-  Bot,
+  Microchip as Bot,
   Sparkles,
   Copy,
   Check,
   ChevronDown,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useDesignSystem, BrandTheme, ViewMode } from "./DesignSystemContext";

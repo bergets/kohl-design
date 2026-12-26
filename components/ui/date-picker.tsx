@@ -17,7 +17,7 @@ import {
   DatePickerTrigger as DatePickerTriggerPrimitive,
 } from "@ui-sdk/react/date-picker"
 import { cva } from "class-variance-authority"
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from "lucide-react"
+import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

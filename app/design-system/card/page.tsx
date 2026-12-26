@@ -8,7 +8,7 @@ import {
   Copy,
   Layers,
   Sparkles,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,

@@ -49,7 +49,7 @@ In `app/globals.css`, child sizes scale proportionally from the single `--radius
 Copy these core files into any Next.js 15+ / Tailwind v4 project:
 1. `components/ui/button.tsx` — Button component with CVA and tactile micro-press.
 2. `components/ui/card.tsx` — Surface & Card component with 5 elevation variants (default, elevated, interactive, sunken, glass).
-3. `components/ui/icon.tsx` — Standardized Lucide icon component with default 20px size and 1.5px stroke width.
+3. `components/ui/icon.tsx` — Standardized Reicon icon component with default 20px size and 1.5px stroke width.
 4. `components/theme-toggle.tsx` — Minimalist dual-register theme toggle.
 5. `lib/utils.ts` — `cn()` helper combining `clsx` and `tailwind-merge`.
 6. The CSS tokens block from `app/globals.css` into your new project's `globals.css`.

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "reicon-react";
 import { cooper } from "@/app/fonts";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";

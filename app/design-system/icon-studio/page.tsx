@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy, Download, Flower2, Moon, Sun, Code2 } from "lucide-react";
+import { Check, Copy, Download, Leaf as Flower2, Moon, Sun, Code2 } from "reicon-react";
 import {
   HERBARIUM,
   ICON_PALETTES,

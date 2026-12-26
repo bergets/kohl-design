@@ -5,13 +5,13 @@ import Link from "next/link";
 import {
   Check,
   Copy,
-  GitBranch,
+  Hierarchy as GitBranch,
   Minus,
   Plus,
-  RotateCcw,
+  RotateLeft as RotateCcw,
   ThumbsDown,
   ThumbsUp,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";

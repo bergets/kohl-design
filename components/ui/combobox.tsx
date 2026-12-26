@@ -20,7 +20,7 @@ import {
   type ComboboxProps as ComboboxPrimitiveProps,
 } from "@ui-sdk/react/combobox"
 import { cva } from "class-variance-authority"
-import { Check, ChevronDown, X } from "lucide-react"
+import { Check, ChevronDown, X } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

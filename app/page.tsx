@@ -27,7 +27,7 @@ import { ScrollSettle } from "@/components/ScrollSettle";
 import { HomeCanvas } from "@/components/HomeCanvas";
 import { PageSpec } from "@/components/PageSpec";
 import { playTactileClick } from "@/lib/tactile-sound";
-import { ArrowUpRight, AlignLeft, Layers, LayoutGrid } from "lucide-react";
+import { ArrowUpRight, AlignLeft, Layers, Grid as LayoutGrid } from "reicon-react";
 
 interface ChapterItem {
   title: string;

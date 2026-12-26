@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { X, Volume2, VolumeX } from "lucide-react";
+import { X, VolumeHigh as Volume2, VolumeX } from "reicon-react";
 import { cooper } from "@/app/fonts";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";

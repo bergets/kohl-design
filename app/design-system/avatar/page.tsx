@@ -4,13 +4,13 @@ import * as React from "react";
 import {
   Copy,
   Check,
-  CircleUser,
+  UserCircle as CircleUser,
   Users,
   ShieldCheck,
   Sparkles,
   Layers,
   Sparkle,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

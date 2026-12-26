@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy, FileText, Layers } from "lucide-react";
+import { ArrowRight, Check, Copy, FileText, Layers } from "reicon-react";
 import { cooper } from "@/app/fonts";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

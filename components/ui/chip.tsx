@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { X, Check } from "lucide-react"
+import { X, Check } from "reicon-react"
 
 import { cn } from "@/lib/utils"
 

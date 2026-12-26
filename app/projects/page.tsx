@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Card } from "@/components/ui/card";
 import { ScrollSettle } from "@/components/ScrollSettle";
 import { PLAYGROUND_EXPERIMENTS } from "@/app/playground/experiments";
-import { ArrowUpRight, Gavel, GitBranch, Layers, Sparkles, Sun, Type } from "lucide-react";
+import { ArrowUpRight, Judge as Gavel, Hierarchy as GitBranch, Layers, Sparkles, Sun, Text as Type } from "reicon-react";
 
 export const metadata: Metadata = {
   title: "Side Projects & Playground — kohl.design",

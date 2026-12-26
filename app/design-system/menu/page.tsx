@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Check, Copy, Edit2, MoreHorizontal, Trash2, CopyPlus } from "lucide-react"
+import { Check, Copy, Edit2, MoreH as MoreHorizontal, Trash2, Copy as CopyPlus } from "reicon-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import {

@@ -5,16 +5,16 @@ import {
   Copy,
   Check,
   Tag,
-  SlidersHorizontal,
+  Sliders as SlidersHorizontal,
   X,
   Plus,
   Sparkles,
   ShieldCheck,
   Layers,
   Filter,
-  CheckCircle2,
+  CheckCircle as CheckCircle2,
   Code2,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

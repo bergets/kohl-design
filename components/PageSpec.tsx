@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "reicon-react";
 import { cooper } from "@/app/fonts";
 import { BrandFlower } from "@/components/BrandFlower";
 import { HeroSpec } from "@/components/HeroSpec";

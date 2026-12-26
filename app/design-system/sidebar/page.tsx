@@ -4,7 +4,7 @@ import * as React from "react";
 import {
   Copy,
   Check,
-  PanelLeft,
+  SidebarLeft as PanelLeft,
   Home,
   Clock,
   Sparkles,
@@ -14,12 +14,12 @@ import {
   Timer,
   ChevronDown,
   Globe,
-  LogOut,
+  Logout as LogOut,
   Shapes,
-  MoreHorizontal,
-  FolderKanban,
+  MoreH as MoreHorizontal,
+  Kanban as FolderKanban,
   Layers,
-} from "lucide-react";
+} from "reicon-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
