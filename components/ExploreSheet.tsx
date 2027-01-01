@@ -19,35 +19,14 @@ import {
 interface NavDestination {
   name: string;
   href: string;
-  sub: string;
 }
 
 const DESTINATIONS: NavDestination[] = [
-  {
-    name: "Work",
-    href: "/work",
-    sub: "Past roles, teams, and product work",
-  },
-  {
-    name: "Side Projects",
-    href: "/projects",
-    sub: "Experiments, playground, and the design system",
-  },
-  {
-    name: "Skills",
-    href: "/skills",
-    sub: "Prompts and workflows for coding agents",
-  },
-  {
-    name: "Notes",
-    href: "/notes",
-    sub: "Short posts and writing",
-  },
-  {
-    name: "About",
-    href: "/about",
-    sub: "Bio, tools, and colophon",
-  },
+  { name: "Work", href: "/work" },
+  { name: "Side Projects", href: "/projects" },
+  { name: "Skills", href: "/skills" },
+  { name: "Notes", href: "/notes" },
+  { name: "About", href: "/about" },
 ];
 
 export function ExploreSheet({
@@ -342,9 +321,9 @@ export function ExploreSheet({
                           />
                         )}
 
-                        <div className="relative z-10 mb-0.5">
+                        <div className="relative z-10">
                           <span
-                            className={`font-sans text-base font-medium tracking-[-0.01em] transition-colors ${
+                            className={`font-sans text-xl font-medium tracking-[-0.015em] transition-colors ${
                               isActive
                                 ? "text-primary dark:text-[#FCD3D6]"
                                 : "text-pine-900 dark:text-white group-hover:text-primary dark:group-hover:text-[#FCD3D6]"
@@ -353,10 +332,6 @@ export function ExploreSheet({
                             {dest.name}
                           </span>
                         </div>
-
-                        <p className="relative z-10 text-xs text-muted-foreground dark:text-neutral-400 line-clamp-1">
-                          {dest.sub}
-                        </p>
                       </Link>
                     </motion.div>
                   );
